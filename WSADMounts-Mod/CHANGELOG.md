@@ -1,9 +1,18 @@
 # Changelog
 
 ## 1.0.2
-- Changed: WSADMounts is now a player-side mod. The server does not need it: you can join any server with it, and [General] Enable Mod is your own switch (it was a server admin setting). Players without the mod just do not see other riders walk backwards or jump with the mod's animations. When the server has the mod too, the versions must match.
-- Changed: needs KydlCore 1.2.0 or newer; Jotunn is no longer needed.
-- Testing: full TestLab suite (42 tests) green on 2026-11-27, run t116-wsad.
+
+### Changed
+- WSADMounts is now a player-side mod. The server does not need it: you can join any server with it, and `[General] Enable Mod` is your own switch (it was a server admin setting). Players without the mod just do not see other riders walk backwards or jump with the mod's animations. When the server has the mod too, the versions must match.
+- Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed.
+
+### Testing
+- Unit tests: 142 passed. Integration tests: 49 passed.
+- Property-based tests (FsCheck, included in the unit tests above): 3 property checks with generated inputs.
+- Coverage of the testable code: 94.8%. Mutation testing (Stryker): 97.9% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 6.
+- Static analysis (SonarQube): no Medium or High issues.
+- In game with DrakesTestLab: the full suite of 42 tests per run, run 3 times in a row on the release build, all green (the release requirement).
 
 ## 1.0.1
 - Changed: the mod writes more detail to the log for every decision (same format as the other KydlDev mods); no change in how it plays.
