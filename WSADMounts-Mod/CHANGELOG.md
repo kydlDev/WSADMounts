@@ -7,12 +7,14 @@
 - Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed.
 
 ### Testing
-- Unit tests: 142 passed. Integration tests: 49 passed.
+- Unit tests: 142 passed.
+- Integration tests: 49 passed.
 - Property-based tests (FsCheck, included in the unit tests above): 3 property checks with generated inputs.
 - Coverage of the testable code: 94.8%. Mutation testing (Stryker): 97.9% of the mutants are caught by the tests.
 - Performance benchmarks (BenchmarkDotNet): 6.
 - Static analysis (SonarQube): no Medium or High issues.
-- In game with DrakesTestLab: the full suite of 42 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- TestLab tests (in game with DrakesTestLab): the full suite of 42 tests per run, run 3 times in a row on the release build, all green (the release requirement).
+- Visual tests: 0 (the mod has no icons or 3D views of its own to check).
 
 ## 1.0.1
 - Changed: the mod writes more detail to the log for every decision (same format as the other KydlDev mods); no change in how it plays.
