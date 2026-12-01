@@ -4,7 +4,7 @@
 
 ### Changed
 - WSADMounts is now a player-side mod. The server does not need it: you can join any server with it, and `[General] Enable Mod` is your own switch (it was a server admin setting). Players without the mod just do not see other riders walk backwards or jump with the mod's animations. When the server has the mod too, the versions must match.
-- Needs KydlCore 1.2.0 or newer; Jotunn is no longer needed.
+- Needs KydlCore 1.2.0 or newer.
 
 ### Testing
 - Unit tests: 142 passed.

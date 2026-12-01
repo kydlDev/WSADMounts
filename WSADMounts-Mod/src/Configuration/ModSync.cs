@@ -5,7 +5,7 @@ using WSADMounts.Bootstrap;
 namespace WSADMounts.Configuration;
 
 /// <summary>
-/// Network check through KydlCore 1.2.0's KyNetwork (ServerSync inside KydlCore; no Jotunn). ClientOnly (user 2026-11-27): the mod works on the
+/// Network check through KydlCore 1.2.0's KyNetwork (ServerSync inside KydlCore). ClientOnly (user 2026-11-27): the mod works on the
 /// player's own side, so a player with it joins a server without it; when the server has it too, the versions must be equal. NO setting is
 /// shared with the server: [General] Enable Mod is each player's own choice.
 /// </summary>
