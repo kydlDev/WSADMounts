@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes;
 using WSADMounts.Features.Riding.Domain;
 
-namespace WSADMounts.Benchmarks;
+namespace WSADMounts.Tests.Benchmarks;
 
 /// <summary>
 ///     The steering rule runs every control tick of the rider (PROJECT_RULES 30: hot path). One case per branch family;

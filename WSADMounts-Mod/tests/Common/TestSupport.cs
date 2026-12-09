@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 
-namespace WSADMounts.Tests;
+namespace WSADMounts.Tests.Common;
 
 /// <summary>
 ///     Where things are, found by walking up from the test assembly to the folder that holds Directory.Build.props.
@@ -218,18 +218,16 @@ internal static class ModAssembly
 }
 
 /// Makes the test process find game / BepInEx assemblies in the ref folder, and KydlCore.dll in KydlCore's build
-/// folder, when something asks for them.
-[SetUpFixture]
-public sealed class GameAssemblyResolver
+/// folder, when something asks for them. Each test project installs it from its own [SetUpFixture] (NUnit applies a
+/// SetUpFixture only to its own namespace and below, and this class lives in the Common namespace).
+public static class GameAssemblyResolver
 {
-    [OneTimeSetUp]
-    public void Install()
+    public static void Install()
     {
         AppDomain.CurrentDomain.AssemblyResolve += Resolve;
     }
 
-    [OneTimeTearDown]
-    public void Remove()
+    public static void Remove()
     {
         AppDomain.CurrentDomain.AssemblyResolve -= Resolve;
     }

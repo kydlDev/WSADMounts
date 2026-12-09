@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Mono.Cecil;
 using WSADMounts.Features.Riding.Domain;
+using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Integration;
 
