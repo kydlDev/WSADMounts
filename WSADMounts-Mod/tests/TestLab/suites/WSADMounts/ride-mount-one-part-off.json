@@ -1,0 +1,120 @@
+{
+  "name": "ride-mount-one-part-off",
+  "description": "User 2026-12-09: with Disable All off in \"Mount - Lox\" only the part whose box is on is off: Disable Mount Jump = Space gets you off the Lox as in the normal game, the other parts keep working",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Mounts/AdjustedMounts": "Lox"
+      },
+      "label": "the Lox is listed"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Mount - Lox/Disable All": false,
+        "Mount - Lox/Disable Mount Jump": true
+      },
+      "label": "only the jump box is on"
+    },
+    {
+      "do": "rideStart"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Jump"
+      },
+      "contains": "allows False",
+      "label": "mount jump is off for the Lox"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Controls"
+      },
+      "contains": "allows True",
+      "label": "custom controls still work on it"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Attack"
+      },
+      "contains": "allows True",
+      "label": "mount attack still works on it"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Sprint"
+      },
+      "contains": "allows True",
+      "label": "sprint still works on it"
+    },
+    {
+      "do": "backStepStart",
+      "look": "JUMP BOX ON"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.backState",
+      "contains": "back True",
+      "label": "S still steps the Lox back"
+    },
+    {
+      "do": "backStepEnd"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "back on the arena spot"
+    },
+    {
+      "do": "rideStart"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.riding",
+      "expect": "riding True",
+      "label": "riding before Space",
+      "stop": true
+    },
+    {
+      "do": "dismountedBy",
+      "button": "Jump"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "expect": "none",
+      "label": "no mount action ran"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

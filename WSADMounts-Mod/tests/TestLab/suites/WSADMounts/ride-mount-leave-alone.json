@@ -1,0 +1,109 @@
+{
+  "name": "ride-mount-leave-alone",
+  "description": "User 2026-12-09: a mount prefab typed into [Mounts] AdjustedMounts is left alone: Disable All is on from the start, so the Lox rides as in the normal game (no back step from S), and its section \"Mount - Lox\" exists",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Mounts/AdjustedMounts": "Lox"
+      },
+      "label": "the Lox is listed"
+    },
+    {
+      "do": "rideStart"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Controls"
+      },
+      "contains": "allows False",
+      "label": "custom controls are off for the listed Lox"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Jump"
+      },
+      "contains": "allows False",
+      "label": "mount jump is off for it"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Attack"
+      },
+      "contains": "allows False",
+      "label": "mount attack is off for it"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Sprint"
+      },
+      "contains": "allows False",
+      "label": "sprint is off for it"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mark",
+      "expect": "marked"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideInput",
+      "args": {
+        "x": 0,
+        "z": -1,
+        "seconds": 3,
+        "run": false
+      },
+      "expect": "armed"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.backState",
+      "notContains": "back True",
+      "label": "no back step on the listed Lox"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "still",
+        "min": 0.5
+      },
+      "expect": "ok",
+      "label": "the Lox did not move (the normal game ignores the test input)"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

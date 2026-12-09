@@ -81,7 +81,7 @@ internal static class MountTuning
     /// <summary>The ridden mount: nothing to do while its values are the wanted ones, else tune it again.</summary>
     private static bool UpdateRidden(Sadle saddle, Character mount)
     {
-        RideFactors factors = Current();
+        RideFactors factors = Current(mount);
         bool unchanged = Tuned.TryGetValue(mount, out Applied applied) && applied.Factors.SameAs(factors);
         if (unchanged)
         {
@@ -138,13 +138,17 @@ internal static class MountTuning
         return !IsTuned(mount);
     }
 
-    private static RideFactors Current()
+    // a part of the mod that is off for this mount leaves the mount's own value (factor 1) in place
+    private static RideFactors Current(Character mount)
     {
+        bool controls = MountOverrides.Allows(mount, MountFunction.Controls);
+        bool jump = MountOverrides.Allows(mount, MountFunction.Jump);
         var current =
             new RideFactors(
                 ModSettings.SprintSpeedFactor.Value, ModSettings.SprintStaminaFactor.Value,
-                ModSettings.RideAccelerationFactor.Value,
-                ModSettings.RideTurnFactor.Value, ModSettings.RideJumpFactor.Value, RidingFeature.SprintOn);
+                controls ? ModSettings.RideAccelerationFactor.Value : 1f,
+                controls ? ModSettings.RideTurnFactor.Value : 1f,
+                jump ? ModSettings.RideJumpFactor.Value : 1f, RidingFeature.SprintOnFor(mount));
         if (RuleLog.IsOn())
         {
             ModLog.Every("MountTuning.Current", LogPace.Often, $"MountTuning.Current: {current}");

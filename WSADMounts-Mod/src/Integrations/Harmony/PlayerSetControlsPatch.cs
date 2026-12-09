@@ -55,8 +55,9 @@ internal static class PlayerSetControlsPatch
     private static void Take(Sadle saddle, ref bool attack, ref bool attackHold, ref bool secondaryAttack,
         ref bool secondaryAttackHold, ref bool jump, ref bool dodge, bool tertiary)
     {
-        var switches = new MountSwitches(RidingFeature.JumpOn, RidingFeature.AttackOn, RidingFeature.SteeringOn,
-            RidingFeature.AttackStyle);
+        Character mount = MountOf(saddle);
+        var switches = new MountSwitches(RidingFeature.JumpOnFor(mount), RidingFeature.AttackOnFor(mount),
+            RidingFeature.SteeringOnFor(mount), RidingFeature.AttackStyle);
         MountActionDecision decision =
             MountActionRules.Decide(new MountActionInput(jump, attack, secondaryAttack, dodge, switches, tertiary));
         if (decision.TakeJump)
@@ -81,7 +82,7 @@ internal static class PlayerSetControlsPatch
             dodge = false;
         }
 
-        bool requested = MountActions.Request(MountOf(saddle), ViewOf(saddle), decision.Action);
+        bool requested = MountActions.Request(mount, ViewOf(saddle), decision.Action);
         ModLog.Verbose(
             $"PlayerSetControlsPatch: {decision} -> requested {requested}, presses left for the game: jump {jump}, " +
             $"attack {attack}, secondary {secondaryAttack}, dodge {dodge}");

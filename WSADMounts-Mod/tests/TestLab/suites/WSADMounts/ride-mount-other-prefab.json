@@ -1,0 +1,51 @@
+{
+  "name": "ride-mount-other-prefab",
+  "description": "User 2026-12-09: a mount that is not in [Mounts] AdjustedMounts is not affected: with the Asksvin listed the Lox still steps back from S",
+  "timeout": 90,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "Mounts/AdjustedMounts": "Asksvin"
+      },
+      "label": "only the Asksvin is listed"
+    },
+    {
+      "do": "rideStart"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountAllows",
+      "args": {
+        "function": "Controls"
+      },
+      "contains": "allows True",
+      "label": "custom controls work on the unlisted Lox"
+    },
+    {
+      "do": "backStepStart",
+      "look": "UNLISTED LOX"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.backState",
+      "contains": "back True",
+      "label": "S steps the unlisted Lox back"
+    },
+    {
+      "do": "backStepEnd"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

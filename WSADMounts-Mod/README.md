@@ -12,6 +12,7 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 - **Faster sprint**: the sprint key runs faster than in the normal game and uses less saddle stamina.
 - **Better handling**: the ridden mount speeds up, slows down and turns much faster than in the normal game.
 - **Get off with Use (E)**: Space, attack and dodge no longer throw you off the mount.
+- **Leave a mount alone**: type its prefab name in `[Mounts] AdjustedMounts` and it rides as in the normal game. Each name gets a `Mount - <prefab>` section where you can switch off all of the mod for that mount, or only the controls, jump, attack or sprint.
 - **Three backward looks** (your choice, other players see it too):
   - **BackwardWalk** (default): a hand-made backward walk for the Lox, Asksvin and Moose (other mounts use ReversedWalk).
   - **ReversedWalk**: the mount's own walk played in reverse.
@@ -35,6 +36,7 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 | General | Mount Attack Keys | Cycle | Your own choice, for mounts with several attacks. Cycle: secondary attack does the other attacks in turn. OwnKeys: attack = light, secondary attack = second attack, Tertiary Attack Key = third attack |
 | General | Tertiary Attack Key | (empty) | Your own choice: the key for the third attack while Mount Attack Keys is OwnKeys (empty = none) |
 | General | Enable Mount Sprint | true | Your own choice: on = faster sprint with less stamina; off = your mount does not run at all |
+| Mounts | AdjustedMounts | (empty) | Your own choice: prefab names (comma separated) of mounts the mod leaves alone. Each name adds a `Mount - <prefab>` section with `Disable All` (on to start with) and one box each for `Disable Custom Controls`, `Disable Mount Jump`, `Disable Mount Attack`, `Disable Mount Sprint` |
 | Animation | Backward Animation | BackwardWalk | How your mount looks while it walks backwards: BackwardWalk / ReversedWalk / Moonwalk |
 | DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |
 

@@ -31,16 +31,17 @@ internal static class SadleApplyControllsPatch
     private static bool Prefix(Sadle __instance, Vector3 moveDir, Vector3 lookDir, ref bool run, bool autoRun,
         bool block, Character ___m_character, ZNetView ___m_nview)
     {
-        BlockSprint(ref run, "keys");
+        BlockSprint(ref run, "keys", ___m_character);
         bool noPlayer = Player.m_localPlayer == null || ___m_character == null;
         bool noView = ___m_nview == null || !___m_nview.IsValid();
-        bool runOriginal = !RidingFeature.SteeringOn || noPlayer || noView;
+        bool steering = RidingFeature.SteeringOnFor(___m_character);
+        bool runOriginal = !steering || noPlayer || noView;
         if (runOriginal)
         {
             if (ModLog.IsDue("SadleApplyControllsPatch.vanilla", LogPace.Seldom))
             {
                 ModLog.Verbose(
-                    $"SadleApplyControllsPatch: vanilla controls (steering on {RidingFeature.SteeringOn}, " +
+                    $"SadleApplyControllsPatch: vanilla controls (steering on {steering}, " +
                     $"player {Player.m_localPlayer != null}, view " +
                     $"valid {___m_nview != null && ___m_nview.IsValid()})");
             }
@@ -49,7 +50,7 @@ internal static class SadleApplyControllsPatch
         }
 
         bool testInput = RideTestInput.Apply(ref moveDir, ref run); // TEST ONLY, inert unless a lab test armed it
-        BlockSprint(ref run, "test input");
+        BlockSprint(ref run, "test input", ___m_character);
         MountSteerState state = MountSteering.For(__instance, ___m_character);
         RideCommand command = MountSteering.Steer(state, moveDir, lookDir, run, autoRun, block, ___m_nview.IsOwner());
 
@@ -67,9 +68,9 @@ internal static class SadleApplyControllsPatch
     ///     Enable Mount Sprint off: the mount does not run at all (user 2026-11-25, D-037), with or without the custom
     ///     controls.
     /// </summary>
-    private static void BlockSprint(ref bool run, string from)
+    private static void BlockSprint(ref bool run, string from, Character mount)
     {
-        if (run && RidingFeature.SprintBlocked)
+        if (run && RidingFeature.SprintBlockedFor(mount))
         {
             run = false;
             if (ModLog.IsDue("SadleApplyControllsPatch.noSprint", LogPace.Seldom))
