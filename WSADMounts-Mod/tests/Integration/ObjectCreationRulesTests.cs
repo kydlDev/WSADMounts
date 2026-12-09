@@ -80,7 +80,8 @@ public class ObjectCreationRulesTests
     {
         int depth = 0;
         bool inString = false;
-        for (int i = open; i < code.Length; i++)
+        string rest = null;
+        for (int i = open; i < code.Length && rest == null; i++)
         {
             char c = code[i];
             if (c == '"' && (i == 0 || code[i - 1] != '\\'))
@@ -88,22 +89,32 @@ public class ObjectCreationRulesTests
                 inString = !inString;
             }
 
-            if (!inString && (c == '(' || c == '{' || c == '['))
+            int step = inString ? 0 : BracketStep(c);
+            depth += step;
+            if (step < 0 && depth == 0)
             {
-                depth++;
-            }
-
-            if (!inString && (c == ')' || c == '}' || c == ']'))
-            {
-                depth--;
-                if (depth == 0)
-                {
-                    return code.Substring(i + 1).Trim();
-                }
+                rest = code.Substring(i + 1).Trim();
             }
         }
 
-        return "";
+        return rest ?? "";
+    }
+
+    /// +1 for an opening parenthesis, brace or bracket, -1 for a closing one, else 0.
+    private static int BracketStep(char c)
+    {
+        int step = 0;
+        if (c == '(' || c == '{' || c == '[')
+        {
+            step = 1;
+        }
+
+        if (c == ')' || c == '}' || c == ']')
+        {
+            step = -1;
+        }
+
+        return step;
     }
 
     [Test]

@@ -142,41 +142,8 @@ public class LoggingRulesTests
         var found = new List<LogStatement>();
         foreach (Match m in LogCall.Matches(text))
         {
-            int i = m.Index + m.Length, depth = 1, argStart = i;
-            bool inString = false;
-            var args = new List<string>();
-            for (; i < text.Length && depth > 0; i++)
-            {
-                char c = text[i];
-                if (c == '"' && (i == 0 || text[i - 1] != '\\'))
-                {
-                    inString = !inString;
-                    continue;
-                }
-
-                if (inString)
-                {
-                    continue;
-                }
-
-                if (c == '(' || c == '[')
-                {
-                    depth++;
-                }
-
-                if (c == ')' || c == ']')
-                {
-                    depth--;
-                }
-
-                if (c == ',' && depth == 1)
-                {
-                    args.Add(text.Substring(argStart, i - argStart));
-                    argStart = i + 1;
-                }
-            }
-
-            args.Add(text.Substring(argStart, Math.Max(0, i - 1 - argStart)));
+            int i = m.Index + m.Length;
+            List<string> args = CallArguments(text, ref i);
             string kind = m.Groups[1].Value;
             string message = kind == "Every" ? args.Last().Trim() : args[0].Trim();
             found.Add(new LogStatement
@@ -189,6 +156,56 @@ public class LoggingRulesTests
         }
 
         return found;
+    }
+
+    /// <summary>
+    ///     The arguments of the call whose opening parenthesis ends just before `i` (commas inside brackets or string
+    ///     literals do not split); `i` ends after the closing parenthesis.
+    /// </summary>
+    private static List<string> CallArguments(string text, ref int i)
+    {
+        int depth = 1, argStart = i;
+        bool inString = false;
+        var args = new List<string>();
+        for (; i < text.Length && depth > 0; i++)
+        {
+            char c = text[i];
+            bool quote = c == '"' && (i == 0 || text[i - 1] != '\\');
+            if (quote)
+            {
+                inString = !inString;
+            }
+
+            if (!quote && !inString)
+            {
+                depth += BracketStep(c);
+                if (c == ',' && depth == 1)
+                {
+                    args.Add(text.Substring(argStart, i - argStart));
+                    argStart = i + 1;
+                }
+            }
+        }
+
+        args.Add(text.Substring(argStart, Math.Max(0, i - 1 - argStart)));
+        return args;
+    }
+
+    /// <summary>+1 for an opening parenthesis or bracket, -1 for a closing one, else 0.</summary>
+    private static int BracketStep(char c)
+    {
+        int step = 0;
+        if (c == '(' || c == '[')
+        {
+            step = 1;
+        }
+
+        if (c == ')' || c == ']')
+        {
+            step = -1;
+        }
+
+        return step;
     }
 
     /// <summary>
@@ -278,87 +295,100 @@ public class LoggingRulesTests
     [Test]
     public void EveryReturn_IsLogged()
     {
-        var silent = new List<string>();
-        foreach (string f in SourceFiles())
-        {
-            string[] lines = File.ReadAllLines(f);
-            List<LogStatement> logs = LogStatements(lines);
-            foreach (Method m in Methods(f, lines))
-            {
-                for (int k = m.Open + 1; k < m.Close; k++)
-                {
-                    string code = Code(lines[k]);
-                    if (!Return.IsMatch(code) || code.Contains("yield") || code.Contains("=>"))
-                    {
-                        continue;
-                    }
-
-                    // a meaningful log call on the return's line or ending right above it (the closing braces of its
-                    // guard and blank lines in between do not count: the Rider cleanup puts the guard in a block;
-                    // user 2026-12-09)
-                    int above = LineAbove(lines, k);
-                    if (!logs.Any(s => Meaningful(s) && (s.Last == k || s.Last == above)))
-                    {
-                        silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
-                    }
-                }
-            }
-        }
-
+        var silent = SourceFiles().SelectMany(UnloggedReturns).ToList();
         Assert.That(silent, Is.Empty,
             "returns without a log call that names a value, on the line or right above it (PROJECT_RULES 8: no " +
             "method stops silently; say what is returned and why)");
     }
 
-    [Test]
-    public void EveryCatch_LogsTheExceptionItCaught()
+    /// <summary>The returns of one file that no meaningful log call covers (file:line in method).</summary>
+    private static List<string> UnloggedReturns(string f)
     {
-        var bad = new List<string>();
-        foreach (string f in SourceFiles())
+        string[] lines = File.ReadAllLines(f);
+        List<LogStatement> logs = LogStatements(lines);
+        var silent = new List<string>();
+        foreach (Method m in Methods(f, lines))
         {
-            string[] lines = File.ReadAllLines(f);
-            List<LogStatement> logs = LogStatements(lines);
-            for (int i = 0; i < lines.Length; i++)
+            for (int k = m.Open + 1; k < m.Close; k++)
             {
-                string code = Code(lines[i]);
-                Match c = Catch.Match(code);
-                if (!c.Success || !Regex.IsMatch(code, @"(^|[\s}])catch\b"))
+                if (IsValueReturn(Code(lines[k])) && !ReturnIsLogged(lines, logs, k))
                 {
-                    continue;
-                }
-
-                string variable = c.Groups[2].Value;
-                int depth = 0, end = i;
-                bool opened = false;
-                for (int j = i; j < lines.Length; j++)
-                {
-                    string body = Code(lines[j]);
-                    depth += body.Count(ch => ch == '{') - body.Count(ch => ch == '}');
-                    if (body.Contains("{"))
-                    {
-                        opened = true;
-                    }
-
-                    end = j;
-                    if (opened && depth <= 0)
-                    {
-                        break;
-                    }
-                }
-
-                bool logsIt = variable.Length > 0 && logs.Any(s => s.First >= i && s.First <= end
-                    && string.Join("\n", lines.Skip(s.First).Take(s.Last - s.First + 1)).Contains(variable));
-                if (!logsIt)
-                {
-                    bad.Add(Path.GetFileName(f) + ":" + (i + 1) + (variable.Length == 0
-                        ? " catch without a variable"
-                        : " catch (" + variable + ") does not log it"));
+                    silent.Add(Path.GetFileName(f) + ":" + (k + 1) + " in " + m.Name);
                 }
             }
         }
 
+        return silent;
+    }
+
+    private static bool IsValueReturn(string code)
+    {
+        return Return.IsMatch(code) && !code.Contains("yield") && !code.Contains("=>");
+    }
+
+    // a meaningful log call on the return's line or ending right above it (the closing braces of its guard and blank
+    // lines in between do not count: the Rider cleanup puts the guard in a block; user 2026-12-09)
+    private static bool ReturnIsLogged(string[] lines, List<LogStatement> logs, int k)
+    {
+        int above = LineAbove(lines, k);
+        return logs.Any(s => Meaningful(s) && (s.Last == k || s.Last == above));
+    }
+
+    [Test]
+    public void EveryCatch_LogsTheExceptionItCaught()
+    {
+        var bad = SourceFiles().SelectMany(BadCatches).ToList();
         Assert.That(bad, Is.Empty,
             "a catch must log the exception: catch (SpecificException ex) -> ModLog line with ex.GetType().FullName " +
             "/ ex.Message, what the code was doing and what it does instead (DIAGNOSTIC_LOGGING.md 2)");
+    }
+
+    /// <summary>The catches of one file that do not log the exception they caught.</summary>
+    private static List<string> BadCatches(string f)
+    {
+        string[] lines = File.ReadAllLines(f);
+        List<LogStatement> logs = LogStatements(lines);
+        var bad = new List<string>();
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string code = Code(lines[i]);
+            Match c = Catch.Match(code);
+            if (!c.Success || !Regex.IsMatch(code, @"(^|[\s}])catch\b"))
+            {
+                continue;
+            }
+
+            string variable = c.Groups[2].Value;
+            int end = BlockEnd(lines, i);
+            bool logsIt = variable.Length > 0 && logs.Any(s => s.First >= i && s.First <= end
+                                                                            && string.Join("\n",
+                                                                                    lines.Skip(s.First)
+                                                                                        .Take(s.Last - s.First + 1))
+                                                                                .Contains(variable));
+            if (!logsIt)
+            {
+                bad.Add(Path.GetFileName(f) + ":" + (i + 1) + (variable.Length == 0
+                    ? " catch without a variable"
+                    : " catch (" + variable + ") does not log it"));
+            }
+        }
+
+        return bad;
+    }
+
+    /// <summary>The last line of the braced block that starts on or after line `start`.</summary>
+    private static int BlockEnd(string[] lines, int start)
+    {
+        int depth = 0, end = start;
+        bool opened = false;
+        for (int j = start; j < lines.Length && !(opened && depth <= 0); j++)
+        {
+            string body = Code(lines[j]);
+            depth += body.Count(ch => ch == '{') - body.Count(ch => ch == '}');
+            opened = opened || body.Contains("{");
+            end = j;
+        }
+
+        return end;
     }
 }
