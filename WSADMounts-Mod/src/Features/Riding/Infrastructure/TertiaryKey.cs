@@ -1,5 +1,6 @@
 // TertiaryKey.cs - the mod's own Tertiary Attack Key
 
+using System.Collections.Generic;
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
@@ -26,12 +27,10 @@ internal static class TertiaryKey
         // only while the local player rides a saddle: a press on foot must not wait for the next ride
         bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
                       Player.m_localPlayer.GetDoodadController() is Sadle;
-        if (active)
-        {
-            LogHeldChanges(ModSettings.TertiaryAttackKey.Value);
-        }
-
-        if (active && KeyDown(ModSettings.TertiaryAttackKey.Value, out string source))
+        string source = null;
+        bool down = ModSettings.TertiaryAttackKey != null &&
+                    KeyDown(ModSettings.TertiaryAttackKey.Value, !active, out source);
+        if (active && down)
         {
             Pending = true;
             ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down " +
@@ -64,11 +63,14 @@ internal static class TertiaryKey
     private static bool _heldRaw, _heldGame;
 
     /// <summary>
-    ///     The key went down this frame, by Unity's raw key state or by the game's own input (ZInput, the state its
-    ///     own attack buttons use; user 2026-12-09: the raw state alone missed presses while the mount moved).
-    ///     Expected outcome: true on a press; <paramref name="source" /> says which state saw it.
+    ///     Reads the key's HELD state from Unity's raw input and from the game's own input (ZInput) every frame and
+    ///     finds the press as the change from not held to held, as the game does for its own attack buttons (user
+    ///     2026-12-09: both "went down this frame" states missed presses while the mount moved, the held state does
+    ///     not depend on which frame the press fell in). Expected outcome: true on the frame the key goes down;
+    ///     <paramref name="source" /> says which state saw it. A key already held when the ride starts is not a press
+    ///     (<paramref name="track" /> only, while no ride is active).
     /// </summary>
-    private static bool KeyDown(BepInEx.Configuration.KeyboardShortcut shortcut, out string source)
+    private static bool KeyDown(BepInEx.Configuration.KeyboardShortcut shortcut, bool track, out string source)
     {
         source = "";
         UnityEngine.KeyCode key = shortcut.MainKey;
@@ -77,35 +79,54 @@ internal static class TertiaryKey
             return false;
         }
 
-        bool raw = shortcut.IsDown();
-        bool game = ZInput.GetKeyDown(key);
+        bool raw = UnityEngine.Input.GetKey(key), game = ZInput.GetKey(key, false);
+        bool rawDown = shortcut.IsDown(), gameDown = ZInput.GetKeyDown(key, false);
         foreach (UnityEngine.KeyCode modifier in shortcut.Modifiers)
         {
-            game = game && ZInput.GetKey(modifier);
+            bool held = UnityEngine.Input.GetKey(modifier) || ZInput.GetKey(modifier, false);
+            raw = raw && held;
+            game = game && held;
+            rawDown = rawDown && held;
+            gameDown = gameDown && held;
         }
 
-        source = raw && game ? "Unity and game input" : raw ? "Unity input only" : "game input only";
-        return raw || game;
-    }
-
-    /// <summary>Logs when the key is seen held or released, by each input state (finds a state that misses it).</summary>
-    private static void LogHeldChanges(BepInEx.Configuration.KeyboardShortcut shortcut)
-    {
-        UnityEngine.KeyCode key = shortcut.MainKey;
-        if (key == UnityEngine.KeyCode.None)
-        {
-            return;
-        }
-
-        bool raw = UnityEngine.Input.GetKey(key), game = ZInput.GetKey(key);
         if (raw != _heldRaw || game != _heldGame)
         {
             ModLog.Verbose($"TertiaryKey.Poll: key {key} held: Unity input {raw}, game input {game}");
-            _heldRaw = raw;
-            _heldGame = game;
         }
-    }
 
+        bool edgeRaw = raw && !_heldRaw, edgeGame = game && !_heldGame;
+        _heldRaw = raw;
+        _heldGame = game;
+        if (track)
+        {
+            return false;
+        }
+
+        List<string> seen = new List<string>();
+        if (rawDown)
+        {
+            seen.Add("Unity key-down");
+        }
+
+        if (gameDown)
+        {
+            seen.Add("game key-down");
+        }
+
+        if (edgeRaw)
+        {
+            seen.Add("Unity held");
+        }
+
+        if (edgeGame)
+        {
+            seen.Add("game held");
+        }
+
+        source = string.Join(" + ", seen.ToArray());
+        return seen.Count > 0;
+    }
     /// <summary>
     ///     Remembers a press as if the key went down (TestLab: it fakes the game's buttons, not Unity's key state).
     ///     Expected outcome: true when the press is now remembered, false while the Tertiary Attack Key is not active.
