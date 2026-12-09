@@ -33,10 +33,10 @@ internal static class SadleUpdateRidingPatch
             __result = true;
         }
 
-        MountSteerState state =
-            __result && MountSteering.AnyBacking && ___m_character != null && MountSteering.IsBacking(___m_character)
-                ? MountSteering.Find(__instance)
-                : null;
+        bool backing = __result && MountSteering.AnyBacking && ___m_character != null;
+        MountSteerState state = backing && MountSteering.IsBacking(___m_character)
+            ? MountSteering.Find(__instance)
+            : null;
         if (state != null)
         {
             StepBack(___m_character, state);

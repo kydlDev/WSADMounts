@@ -183,7 +183,7 @@ internal static class RidingTestHooks
 
         Vector3 d = c.transform.position - _markPos;
         d.y = 0f;
-        var right = new Vector3(_markLook.z, 0f, -_markLook.x);
+        var right = Vector3.Cross(Vector3.up, _markLook);
         float along = Vector3.Dot(d, _markLook), side = Vector3.Dot(d, right);
         float seconds = Time.time - _markTime;
         bool ok;

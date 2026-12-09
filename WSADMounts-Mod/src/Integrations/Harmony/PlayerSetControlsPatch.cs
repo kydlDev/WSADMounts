@@ -32,8 +32,9 @@ internal static class PlayerSetControlsPatch
         ref bool secondaryAttackHold, ref bool jump, ref bool dodge)
     {
         bool mine = RidingFeature.Running != null && __instance == Player.m_localPlayer;
-        if (mine && (jump || attack || secondaryAttack || dodge || TertiaryKey.Pending) &&
-            __instance.GetDoodadController() is Sadle saddle)
+        bool pressed = jump || attack || secondaryAttack;
+        bool more = dodge || TertiaryKey.Pending;
+        if (mine && (pressed || more) && __instance.GetDoodadController() is Sadle saddle)
         {
             bool tertiary = TertiaryKey.Take();
             if (ModLog.IsDue("PlayerSetControlsPatch.press", LogPace.Seldom))
@@ -48,6 +49,9 @@ internal static class PlayerSetControlsPatch
         }
     }
 
+    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
+        Justification =
+            "The ref parameters mirror the game's Player.SetControls arguments, which the patch edits in place")]
     private static void Take(Sadle saddle, ref bool attack, ref bool attackHold, ref bool secondaryAttack,
         ref bool secondaryAttackHold, ref bool jump, ref bool dodge, bool tertiary)
     {

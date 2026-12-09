@@ -1,3 +1,5 @@
+// Plugin.cs - the BepInEx entry point of the mod: binds the config, installs the patches, loads the bundle
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
@@ -116,14 +118,24 @@ public class Plugin : BaseUnityPlugin, IDisposable
     /// <summary>Releases what the plugin owns: the config file watcher.</summary>
     public void Dispose()
     {
-        bool had = _cfgWatcher != null;
+        Dispose(true);
+        GC.SuppressFinalize(this);
+        string watcher = _cfgWatcher == null ? "gone" : "still set";
+        ModLog.Verbose($"Plugin.Dispose: done, finalizer suppressed (config watcher {watcher})");
+    }
+
+    /// <summary>The dispose pattern: only the managed config watcher is owned here.</summary>
+    protected virtual void Dispose(bool disposing)
+    {
+        bool had = disposing && _cfgWatcher != null;
         if (had)
         {
             _cfgWatcher.Dispose();
             _cfgWatcher = null;
         }
 
-        ModLog.Verbose($"Plugin.Dispose: config watcher {(had ? "disposed" : "was never created")}");
+        ModLog.Verbose(
+            $"Plugin.Dispose(disposing={disposing}): config watcher {(had ? "disposed" : "left as it was")}");
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
