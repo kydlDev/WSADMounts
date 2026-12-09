@@ -1,3 +1,4 @@
+// JumpClipRulesTests.cs - which mount has a jump clip, and where the clip is during a jump
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

@@ -1,3 +1,4 @@
+// MountSwitchesTests.cs - the mount-action switches keep what they were given
 using System;
 using System.Collections.Generic;
 using WSADMounts.Core;

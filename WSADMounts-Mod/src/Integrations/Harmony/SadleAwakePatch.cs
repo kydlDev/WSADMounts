@@ -1,3 +1,4 @@
+// SadleAwakePatch.cs - a saddled mount loaded on this client
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Features.Riding.Infrastructure;

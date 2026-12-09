@@ -1,3 +1,4 @@
+// RideTestStick.cs - test-only fake controller left stick
 using KydlCore.Common;
 using UnityEngine;
 

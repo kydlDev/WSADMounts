@@ -1,3 +1,4 @@
+// InGameTestsContractTests.cs - the in-game tests keep the contract that GameProbe finds them by
 using System;
 using System.Linq;
 using System.Reflection;

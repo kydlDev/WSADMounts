@@ -1,3 +1,4 @@
+// MountStop.cs - instant stop of a ridden mount
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;

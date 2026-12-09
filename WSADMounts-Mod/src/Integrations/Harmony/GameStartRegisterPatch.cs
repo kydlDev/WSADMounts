@@ -1,3 +1,4 @@
+// GameStartRegisterPatch.cs - registers the back-step RPC for every new network session
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Features.Riding.Infrastructure;

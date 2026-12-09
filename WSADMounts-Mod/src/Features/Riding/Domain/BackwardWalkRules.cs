@@ -1,3 +1,4 @@
+// BackwardWalkRules.cs - which look a back step shows, which clip plays and how the clip time steps on
 using System;
 using System.Collections.Generic;
 using WSADMounts.Core;

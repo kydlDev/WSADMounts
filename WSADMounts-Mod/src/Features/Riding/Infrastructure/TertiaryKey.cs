@@ -1,3 +1,4 @@
+// TertiaryKey.cs - the mod's own Tertiary Attack Key
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;

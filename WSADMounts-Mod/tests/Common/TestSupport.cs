@@ -1,3 +1,4 @@
+// TestSupport.cs - test paths and helpers: where things are, assembly lookup and reflection
 using System;
 using System.IO;
 using System.Reflection;

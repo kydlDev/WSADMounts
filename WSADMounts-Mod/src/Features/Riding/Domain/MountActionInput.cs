@@ -1,3 +1,4 @@
+// MountActionInput.cs - the rider's presses in one control frame and the player's switches, copied out of the game
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

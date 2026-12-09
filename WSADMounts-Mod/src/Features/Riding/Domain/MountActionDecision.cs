@@ -1,3 +1,4 @@
+// MountActionDecision.cs - the mount-action rule's answer: what the mount does and which presses to hide
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

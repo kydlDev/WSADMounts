@@ -1,3 +1,4 @@
+// Architecture.cs - which architecture this DLL is built with
 namespace WSADMounts.Core;
 
 /// <summary>

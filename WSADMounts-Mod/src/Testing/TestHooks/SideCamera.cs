@@ -1,3 +1,4 @@
+// SideCamera.cs - test-only side camera that shows a mount walking backwards
 using KydlCore.Common;
 using UnityEngine;
 

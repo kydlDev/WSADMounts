@@ -1,3 +1,4 @@
+// RideTuningRules.cs - the movement values a ridden mount gets
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

@@ -1,3 +1,4 @@
+// GameEnumsTests.cs - the mod's copies of game enums match the game
 using System;
 using System.IO;
 using System.Linq;

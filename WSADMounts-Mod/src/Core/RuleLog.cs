@@ -1,3 +1,4 @@
+// RuleLog.cs - debug logging for the pure code (Core and the features' Domain, PROJECT_RULES 8)
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;

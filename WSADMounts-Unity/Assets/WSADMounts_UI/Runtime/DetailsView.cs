@@ -1,3 +1,4 @@
+// DetailsView.cs - detail blocks
 using System.Collections.Generic;
 using KydlCore.Ui;
 using UnityEngine.UIElements;

@@ -1,3 +1,4 @@
+// RideSpeed.cs - the speed order a rider sends to a saddled mount
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>

@@ -1,3 +1,4 @@
+// ArchitectureRulesTests.cs - architecture rules (spec V2) checked on the sources
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;

@@ -1,3 +1,4 @@
+// MountActionDecisionTests.cs - whether the game still sees a press that dismounts the rider
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

@@ -1,3 +1,4 @@
+// ModelViewerRig.cs - the scene of the 3D model viewer: camera, lights and the model on its own layer
 using System;
 using System.Collections.Generic;
 using System.Globalization;

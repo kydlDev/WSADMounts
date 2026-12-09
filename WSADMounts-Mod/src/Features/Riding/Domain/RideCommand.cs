@@ -1,3 +1,4 @@
+// RideCommand.cs - the steering rule's answer for one control tick: facing, move direction and speed
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

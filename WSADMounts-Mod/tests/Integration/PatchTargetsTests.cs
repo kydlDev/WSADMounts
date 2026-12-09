@@ -1,3 +1,4 @@
+// PatchTargetsTests.cs - game-update guard on the target of every Harmony patch
 using System;
 using System.Collections.Generic;
 using System.Linq;

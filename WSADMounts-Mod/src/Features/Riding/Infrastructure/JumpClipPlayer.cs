@@ -1,3 +1,4 @@
+// JumpClipPlayer.cs - plays a mount's hand-made jump clip
 using System.Collections;
 using KydlCore.Common;
 using UnityEngine;

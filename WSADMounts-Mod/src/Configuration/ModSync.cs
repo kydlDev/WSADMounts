@@ -1,3 +1,4 @@
+// ModSync.cs - the network check through KydlCore's KyNetwork (client-only, nothing synced)
 using KydlCore.Common;
 using KydlCore.ServerSync;
 using WSADMounts.Bootstrap;

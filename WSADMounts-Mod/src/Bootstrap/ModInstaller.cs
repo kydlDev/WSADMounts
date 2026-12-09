@@ -1,3 +1,4 @@
+// ModInstaller.cs - the composition root: builds the shared services, the features and the hub page
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Core;

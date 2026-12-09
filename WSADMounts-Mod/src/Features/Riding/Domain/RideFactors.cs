@@ -1,3 +1,4 @@
+// RideFactors.cs - the ride-feel factors (dev Tunables) and whether the faster sprint is on
 using System;
 using WSADMounts.Core;
 

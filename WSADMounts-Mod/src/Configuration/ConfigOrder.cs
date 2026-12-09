@@ -1,3 +1,4 @@
+// ConfigOrder.cs - the order tag that BepInEx's Configuration Manager (F1) reads to sort the settings
 using BepInEx.Configuration;
 using KydlCore.Common;
 using WSADMounts.Core;

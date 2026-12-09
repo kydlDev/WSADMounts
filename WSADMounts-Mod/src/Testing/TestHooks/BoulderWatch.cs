@@ -1,3 +1,4 @@
+// BoulderWatch.cs - test-only watcher: did the ridden mount stand on the boulder's top
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
