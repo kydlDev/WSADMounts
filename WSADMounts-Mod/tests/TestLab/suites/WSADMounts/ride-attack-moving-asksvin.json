@@ -1,0 +1,89 @@
+{
+  "name": "ride-attack-moving-asksvin",
+  "description": "user 2026-12-09: the third attack did nothing while the mount moved (Cycle style): the Asksvin walks on and attack = Bite, secondary = Headbutt, secondary again = Pounce must all start",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Asksvin"
+    },
+    {
+      "do": "pressKey",
+      "button": "AutoRun",
+      "frames": 12
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mark",
+      "expect": "marked"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "forward",
+        "min": 1
+      },
+      "expect": "ok",
+      "label": "the mount is walking (auto-run) while the attacks are pressed"
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "Attack",
+      "expect": "LightAttack started Asksvin_Bite",
+      "label": "moving: attack = Bite"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "HeavyAttack started Asksvin_Headbutt",
+      "label": "moving: secondary = Headbutt"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "HeavyAttack started Asksvin_Pounce",
+      "label": "moving: secondary again = Pounce (third attack)"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

@@ -64,7 +64,7 @@
     {
       "do": "hook",
       "name": "WSADMounts.lastMountAction",
-      "contains": "moose_horns_sweep",
+      "contains": "TertiaryAttack started moose_horns_sweep",
       "label": "the third attack (Horn sweep) started"
     },
     {
