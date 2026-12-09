@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.3
+
+### Added
+- `[General] Mount Attack Keys` (your own choice, for mounts with more than one attack): `Cycle` is the behaviour so far (attack = light attack, secondary attack = the other attacks one after the other, one per press); `OwnKeys` gives every attack its own key: attack = light attack, secondary attack = the second attack, and the new `Tertiary Attack Key` = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has only two attacks). Default: `Cycle`.
+- `[General] Tertiary Attack Key`: the key for the third attack in the `OwnKeys` style (empty by default, so nothing changes until you pick one).
+
+### Testing
+- Unit tests: 160 passed.
+
 ## 1.0.2
 
 ### Changed

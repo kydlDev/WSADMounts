@@ -97,7 +97,7 @@ internal static class MountActions
     private static bool Perform(Character mount, MountActionKind kind, string why)
     {
         _lastItem = "-";
-        bool done = kind == MountActionKind.Jump ? DoJump(mount) : DoAttack(mount, kind == MountActionKind.HeavyAttack);
+        bool done = kind == MountActionKind.Jump ? DoJump(mount) : DoAttack(mount, kind);
         LastAction = $"{kind} {(done ? "started" : "not started")} {_lastItem}";
         ModLog.Decision($"mount action of {mount.m_name}", $"{kind} {(done ? "started" : "not started")}", why);
         return done;
@@ -169,15 +169,20 @@ internal static class MountActions
             $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
     }
 
-    private static bool DoAttack(Character mount, bool heavy)
+    private static bool DoAttack(Character mount, MountActionKind kind)
     {
         var humanoid = mount as Humanoid;
         List<ItemDrop.ItemData> attacks = AttacksOf(humanoid);
+        bool heavy = kind == MountActionKind.HeavyAttack;
         int index;
         if (heavy)
         {
             LastHeavy.TryGetValue(mount, out int last);
             index = MountActionRules.NextHeavy(attacks.Count, last);
+        }
+        else if (kind == MountActionKind.SecondaryAttack || kind == MountActionKind.TertiaryAttack)
+        {
+            index = MountActionRules.OwnKeyIndex(kind, attacks.Count);   // own keys: a fixed attack per key
         }
         else
         {
@@ -201,7 +206,7 @@ internal static class MountActions
         }
 
         string animation = item.m_shared.m_attack?.m_attackAnimation ?? "<none>";
-        ModLog.Verbose($"MountActions.DoAttack: {mount.m_name} {(heavy ? "heavy" : "light")} attack {index + 1} of {attacks.Count} '{Name(item)}' (animation {animation}), equipped {equipped}, in attack {humanoid.InAttack()} -> started {started}");
+        ModLog.Verbose($"MountActions.DoAttack: {mount.m_name} {kind} attack {index + 1} of {attacks.Count} '{Name(item)}' (animation {animation}), equipped {equipped}, in attack {humanoid.InAttack()} -> started {started}");
         return started;
     }
 

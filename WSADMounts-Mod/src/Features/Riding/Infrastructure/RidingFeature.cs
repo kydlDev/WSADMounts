@@ -1,6 +1,7 @@
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Configuration;
+using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 
@@ -26,6 +27,12 @@ internal sealed class RidingFeature : IFeature
 
     /// <summary>The local player's mount attack is on now (D-037).</summary>
     internal static bool AttackOn => Running != null && ModSettings.FeatureOn(ModSettings.MountAttackEnable);
+
+    /// <summary>How the keys of a mount with several attacks work now ([General] Mount Attack Keys).</summary>
+    internal static MountAttackStyle AttackStyle => ModSettings.AttackKeys != null ? ModSettings.AttackKeys.Value : MountAttackStyle.Cycle;
+
+    /// <summary>The Tertiary Attack Key is read now: own-keys style and the mount attack on.</summary>
+    internal static bool TertiaryKeyActive => AttackOn && AttackStyle == MountAttackStyle.OwnKeys && ModSettings.TertiaryAttackKey != null;
 
     /// <summary>The faster sprint is on now (D-037).</summary>
     internal static bool SprintOn => Running != null && ModSettings.FeatureOn(ModSettings.MountSprintEnable);

@@ -24,7 +24,7 @@ namespace WSADMounts.Bootstrap
         // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
         public const string ModGuid = "com.kydldev.WSADMounts";
         public const string ModName = "WSADMounts";
-        public const string ModVersion = "1.0.2";
+        public const string ModVersion = "1.0.3";
         public const string BundleName = "wsadmounts";
 
         internal static Plugin Instance;
@@ -91,6 +91,7 @@ namespace WSADMounts.Bootstrap
         {
             if (RuleLog.IsOn()) ModLog.Every("Plugin.Update", 2d, $"Plugin.Update: config watcher {(_cfgWatcher != null ? "polling the config file for edits" : "absent, so edits to the config file on disk are not picked up")}");
             if (_cfgWatcher != null) _cfgWatcher.Tick();
+            Features.Riding.Infrastructure.TertiaryKey.Poll();   // remembers a Tertiary Attack Key press until the next control frame
         }
 
         void OnDestroy()

@@ -4,7 +4,7 @@
   "requireMods": [
     {
       "guid": "com.kydldev.WSADMounts",
-      "minVersion": "1.0.2"
+      "minVersion": "1.0.3"
     },
     {
       "guid": "com.kydldev.KydlCore",
@@ -35,6 +35,18 @@
       "section": "General",
       "key": "Enable Mount Attack",
       "value": "true"
+    },
+    {
+      "guid": "com.kydldev.WSADMounts",
+      "section": "General",
+      "key": "Mount Attack Keys",
+      "value": "Cycle"
+    },
+    {
+      "guid": "com.kydldev.WSADMounts",
+      "section": "General",
+      "key": "Tertiary Attack Key",
+      "value": ""
     },
     {
       "guid": "com.kydldev.WSADMounts",

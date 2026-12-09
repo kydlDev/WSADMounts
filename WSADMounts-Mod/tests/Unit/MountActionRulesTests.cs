@@ -120,6 +120,86 @@ public class MountActionRulesTests
         Assert.That(text, Does.Contain("action=Jump"));
         Assert.That(text, Does.Contain("jump=True"));
         Assert.That(new MountActionInput(true, false, true, false, new MountSwitches(true, false, true)).ToString(),
-            Is.EqualTo("jump=True attack=False secondary=True dodge=False jumpOn=True attackOn=False controlsOn=True"));
+            Is.EqualTo("jump=True attack=False secondary=True dodge=False tertiary=False jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+    }
+
+    private static MountActionDecision Own(bool attack, bool secondary, bool tertiary, bool attackOn = true, MountAttackStyle style = MountAttackStyle.OwnKeys, bool jump = false) =>
+        MountActionRules.Decide(new MountActionInput(jump, attack, secondary, false, new MountSwitches(true, attackOn, true, style), tertiary));
+
+    [Test]
+    public void OwnKeys_Secondary_IsTheSecondAttack_NotTheCycle()
+    {
+        MountActionDecision d = Own(false, true, false);
+        Assert.That(d.Action, Is.EqualTo(MountActionKind.SecondaryAttack));
+        Assert.That(d.TakeSecondary, Is.True);
+        Assert.That(d.Reason, Is.EqualTo(MountActionRules.SecondaryOwn));
+    }
+
+    [Test]
+    public void OwnKeys_TertiaryKey_IsTheThirdAttack_AndNeedsNoGamePress()
+    {
+        MountActionDecision d = Own(false, false, true);
+        Assert.That(d.Action, Is.EqualTo(MountActionKind.TertiaryAttack));
+        Assert.That(d.TakeTertiary, Is.True);
+        Assert.That(d.AnyTaken, Is.False);
+        Assert.That(d.Reason, Is.EqualTo(MountActionRules.Tertiary));
+    }
+
+    [Test]
+    public void OwnKeys_AttackBeatsSecondaryBeatsTertiaryBeatsJump()
+    {
+        Assert.That(Own(true, true, true, jump: true).Action, Is.EqualTo(MountActionKind.LightAttack));
+        Assert.That(Own(false, true, true, jump: true).Action, Is.EqualTo(MountActionKind.SecondaryAttack));
+        MountActionDecision tertiaryAndJump = Own(false, false, true, jump: true);
+        Assert.That(tertiaryAndJump.Action, Is.EqualTo(MountActionKind.TertiaryAttack));
+        Assert.That(tertiaryAndJump.TakeJump, Is.True);
+    }
+
+    [Test]
+    public void TertiaryKey_IsIgnored_InTheCycleStyle_AndWhenTheMountAttackIsOff()
+    {
+        MountActionDecision cycle = Own(false, false, true, style: MountAttackStyle.Cycle);
+        Assert.That(cycle.Action, Is.EqualTo(MountActionKind.None));
+        Assert.That(cycle.TakeTertiary, Is.False);
+        Assert.That(cycle.Reason, Is.EqualTo(MountActionRules.Game));
+
+        MountActionDecision off = Own(false, true, true, attackOn: false);
+        Assert.That(off.Action, Is.EqualTo(MountActionKind.None));
+        Assert.That(off.TakeTertiary, Is.False);
+        Assert.That(off.TakeSecondary, Is.False);
+    }
+
+    [Test]
+    public void CycleStyle_Secondary_StillCyclesTheHeavyAttacks()
+    {
+        MountActionDecision d = Own(false, true, false, style: MountAttackStyle.Cycle);
+        Assert.That(d.Action, Is.EqualTo(MountActionKind.HeavyAttack));
+        Assert.That(d.Reason, Is.EqualTo(MountActionRules.Secondary));
+    }
+
+    // Lox: 2 attacks (Bite, Stomp); Moose / Asksvin: 3; a mount with one attack falls back to it on the secondary key
+    [TestCase("SecondaryAttack", 3, 1)]
+    [TestCase("SecondaryAttack", 2, 1)]
+    [TestCase("SecondaryAttack", 1, 0)]
+    [TestCase("SecondaryAttack", 0, -1)]
+    [TestCase("TertiaryAttack", 3, 2)]
+    [TestCase("TertiaryAttack", 4, 2)]
+    [TestCase("TertiaryAttack", 2, -1)]
+    [TestCase("TertiaryAttack", 0, -1)]
+    [TestCase("LightAttack", 3, -1)]
+    [TestCase("HeavyAttack", 3, -1)]
+    public void OwnKeyIndex_PicksTheAttackOfTheKey(string kindName, int count, int expected)
+    {
+        var kind = (MountActionKind)System.Enum.Parse(typeof(MountActionKind), kindName);
+
+        Assert.That(MountActionRules.OwnKeyIndex(kind, count), Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void TertiaryPress_CountsAsAPress_AndShowsInTheInputText()
+    {
+        var input = new MountActionInput(false, false, false, false, new MountSwitches(true, true, true, MountAttackStyle.OwnKeys), true);
+        Assert.That(input.AnyPress, Is.True);
+        Assert.That(input.ToString(), Does.Contain("tertiary=True"));
     }
 }

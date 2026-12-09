@@ -11,7 +11,14 @@ namespace WSADMounts.Features.Riding.Domain;
 internal static class MountActionRules
 {
     internal const string NoPress = "no press", Attack = "attack: light attack", Secondary = "secondary attack: next heavy attack",
-        Jump = "jump: the mount jumps", DodgeOnly = "dodge: no dismount, nothing else", Game = "switched off: the game's dismount";
+        Jump = "jump: the mount jumps", DodgeOnly = "dodge: no dismount, nothing else", Game = "switched off: the game's dismount",
+        SecondaryOwn = "secondary attack: the second attack (own keys)", Tertiary = "tertiary attack key: the third attack (own keys)";
+
+    /// <summary>The index of the second attack among the mount's attacks (own-keys style).</summary>
+    internal const int SecondIndex = 1;
+
+    /// <summary>The index of the third attack among the mount's attacks (own-keys style).</summary>
+    internal const int ThirdIndex = 2;
 
     /// <summary>The index of the light attack among the mount's attacks (its first attack item).</summary>
     internal const int LightIndex = 0;
@@ -27,16 +34,20 @@ internal static class MountActionRules
         bool takeSecondary = input.Secondary && on.AttackOn;
         bool takeJump = input.Jump && on.JumpOn;
         bool takeDodge = input.Dodge && on.ControlsOn;
+        bool ownKeys = on.AttackStyle == MountAttackStyle.OwnKeys;
+        bool takeTertiary = input.Tertiary && on.AttackOn && ownKeys;
 
         MountActionKind action;
         string reason;
         if (takeAttack) { action = MountActionKind.LightAttack; reason = Attack; }
+        else if (takeSecondary && ownKeys) { action = MountActionKind.SecondaryAttack; reason = SecondaryOwn; }
         else if (takeSecondary) { action = MountActionKind.HeavyAttack; reason = Secondary; }
+        else if (takeTertiary) { action = MountActionKind.TertiaryAttack; reason = Tertiary; }
         else if (takeJump) { action = MountActionKind.Jump; reason = Jump; }
         else if (takeDodge) { action = MountActionKind.None; reason = DodgeOnly; }
         else { action = MountActionKind.None; reason = input.AnyPress ? Game : NoPress; }
 
-        var result = new MountActionDecision(action, takeJump, takeAttack, takeSecondary, takeDodge, reason);
+        var result = new MountActionDecision(action, takeJump, takeAttack, takeSecondary, takeDodge, reason, takeTertiary);
         // Stryker disable once all : only decides whether the debug line is written
         if (input.AnyPress && RuleLog.IsOn()) RuleLog.Verbose($"MountActionRules.Decide: {RuleLog.Shown(input)} -> {RuleLog.Shown(result)}");
         return result;
@@ -55,6 +66,23 @@ internal static class MountActionRules
 
         // Stryker disable once all : only decides whether the debug line is written
         if (RuleLog.IsOn()) RuleLog.Verbose($"MountActionRules.NextHeavy(count={count}, last={last}) -> {result}");
+        return result;
+    }
+
+    /// <summary>
+    /// The attack an own-keys press fires, among <paramref name="count"/> attacks. Expected outcome: secondary = the second attack (index 1; the
+    /// light attack when the mount has only one attack, like <see cref="NextHeavy"/>); tertiary = the third attack (index 2), -1 when the mount
+    /// has fewer than three; -1 for any other kind or no attacks.
+    /// </summary>
+    internal static int OwnKeyIndex(MountActionKind kind, int count)
+    {
+        int result = -1;
+        if (kind == MountActionKind.SecondaryAttack && count >= 2) result = SecondIndex;
+        else if (kind == MountActionKind.SecondaryAttack && count == 1) result = LightIndex;
+        else if (kind == MountActionKind.TertiaryAttack && count >= 3) result = ThirdIndex;
+
+        // Stryker disable once all : only decides whether the debug line is written
+        if (RuleLog.IsOn()) RuleLog.Verbose($"MountActionRules.OwnKeyIndex(kind={kind}, count={count}) -> {result}");
         return result;
     }
 }

@@ -29,6 +29,11 @@ internal static class ModSettings
     public static ConfigEntry<bool> MountAttackEnable;
     public static ConfigEntry<bool> MountSprintEnable;
 
+    // How the keys of a mount with several attacks work (user 2026-12-09): Cycle = secondary attack does the other attacks in turn,
+    // OwnKeys = secondary attack = the second attack, the Tertiary Attack Key = the third attack.
+    public static ConfigEntry<MountAttackStyle> AttackKeys;
+    public static ConfigEntry<KeyboardShortcut> TertiaryAttackKey;
+
     // [Animation]
     public static ConfigEntry<BackwardAnimation> BackwardAnimationStyle;
 
@@ -86,7 +91,11 @@ internal static class ModSettings
         MountJumpEnable = c.Bind("General", "Enable Mount Jump", true,
             "Your own choice: on = Space (controller: jump) makes your mount jump while you ride it; off = Space gets you off the mount, as in the normal game. You get off with Use (E) either way.");
         MountAttackEnable = c.Bind("General", "Enable Mount Attack", true,
-            "Your own choice: on = attack makes your mount do its light attack (Lox, Asksvin: Bite; Moose: Horns) and secondary attack does its other attacks in turn (Lox: Stomp; Moose: Hooves, Horn sweep; Asksvin: Headbutt, Pounce); off = attacking gets you off the mount, as in the normal game.");
+            "Your own choice: on = attack makes your mount do its light attack (Lox, Asksvin: Bite; Moose: Horns) and secondary attack does its other attacks (Mount Attack Keys sets how; Lox: Stomp; Moose: Hooves, Horn sweep; Asksvin: Headbutt, Pounce); off = attacking gets you off the mount, as in the normal game.");
+        AttackKeys = c.Bind("General", "Mount Attack Keys", MountAttackStyle.Cycle,
+            "Your own choice, for mounts with more than one attack. Cycle: the attack key is the light attack and the secondary attack key does the other attacks one after the other, one per press. OwnKeys: every attack has its own key: attack = light attack, secondary attack = the second attack, the Tertiary Attack Key = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has no third attack). Only used while Enable Mount Attack is on.");
+        TertiaryAttackKey = c.Bind("General", "Tertiary Attack Key", KeyboardShortcut.Empty,
+            "Your own choice: the key that makes your mount do its third attack while Mount Attack Keys is OwnKeys (empty = no key, the third attack is not available). Pick a key the game does not use while you ride.");
         MountSprintEnable = c.Bind("General", "Enable Mount Sprint", true,
             "Your own choice: on = the sprint key makes your mount run faster than in the normal game and use less saddle stamina; off = your mount does not run at all, it only walks.");
         BackwardAnimationStyle = c.Bind("Animation", "Backward Animation", BackwardAnimation.BackwardWalk,
@@ -102,10 +111,12 @@ internal static class ModSettings
         MountJumpEnable.SettingChanged += (s, e) => ModLog.Info($"Config: Enable Mount Jump = {MountJumpEnable.Value}");
         MountAttackEnable.SettingChanged += (s, e) => ModLog.Info($"Config: Enable Mount Attack = {MountAttackEnable.Value}");
         MountSprintEnable.SettingChanged += (s, e) => ModLog.Info($"Config: Enable Mount Sprint = {MountSprintEnable.Value}");
+        AttackKeys.SettingChanged += (s, e) => ModLog.Info($"Config: Mount Attack Keys = {AttackKeys.Value}");
+        TertiaryAttackKey.SettingChanged += (s, e) => ModLog.Info($"Config: Tertiary Attack Key = {TertiaryAttackKey.Value}");
         BackwardAnimationStyle.SettingChanged += (s, e) => ModLog.Info($"Config: Backward Animation = {BackwardAnimationStyle.Value}");
-        ModLog.Verbose($"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, backward animation {BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
+        ModLog.Verbose($"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, attack keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Value}, backward animation {BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
         return EnableMod != null && CustomControlsEnable != null && MountJumpEnable != null && MountAttackEnable != null && MountSprintEnable != null
-            && BackwardAnimationStyle != null && DebugLog != null;
+            && AttackKeys != null && TertiaryAttackKey != null && BackwardAnimationStyle != null && DebugLog != null;
     }
 
     /// <summary>

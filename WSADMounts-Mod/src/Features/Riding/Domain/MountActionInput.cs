@@ -8,13 +8,14 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly struct MountActionInput
 {
-    internal MountActionInput(bool jump, bool attack, bool secondary, bool dodge, MountSwitches switches)
+    internal MountActionInput(bool jump, bool attack, bool secondary, bool dodge, MountSwitches switches, bool tertiary = false)
     {
         Jump = jump;
         Attack = attack;
         Secondary = secondary;
         Dodge = dodge;
         Switches = switches;
+        Tertiary = tertiary;
 
         if (RuleLog.Due("MountActionInput.ctor", 2d))
         {
@@ -37,8 +38,11 @@ internal readonly struct MountActionInput
     /// <summary>Which parts of the mod are on for this player.</summary>
     internal MountSwitches Switches { get; }
 
-    /// <summary>Any of the four presses (the patch returns at once without one).</summary>
-    internal bool AnyPress => Jump || Attack || Secondary || Dodge;
+    /// <summary>The mod's own Tertiary Attack Key was pressed (not a game button: the game never sees it).</summary>
+    internal bool Tertiary { get; }
 
-    public override string ToString() => $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} {Switches}";
+    /// <summary>Any of the five presses (the patch returns at once without one).</summary>
+    internal bool AnyPress => Jump || Attack || Secondary || Dodge || Tertiary;
+
+    public override string ToString() => $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} tertiary={Tertiary} {Switches}";
 }
