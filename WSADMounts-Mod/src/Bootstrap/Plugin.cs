@@ -9,12 +9,15 @@ using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Bootstrap;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Infrastructure;
 using WSADMounts.Ui;
 
 // Plugin.cs - the BepInEx entry point of WSADMounts: logging, config, bundle, Harmony patches and the installer
+
+[assembly: AssemblyVersion(Plugin.ModVersion + ".0")] // one source: ModVersion (Sonar S3904)
 
 namespace WSADMounts.Bootstrap;
 
