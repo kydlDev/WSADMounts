@@ -34,6 +34,7 @@ public class MountSwitchesTests
         RuleLog.DebugOn = () => true;
         try
         {
+            RuleLog.ForgetPacing();
             _ = new MountSwitches(true, false, true);
         }
         finally

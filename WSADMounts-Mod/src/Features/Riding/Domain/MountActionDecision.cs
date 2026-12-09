@@ -1,7 +1,5 @@
 // MountActionDecision.cs - the mount-action rule's answer: what the mount does and which presses to hide
 
-using System;
-using System.Collections.Generic;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -11,7 +9,7 @@ namespace WSADMounts.Features.Riding.Domain;
 ///     from the game. A press the mod keeps reaches the game, which dismounts the rider on it (vanilla
 ///     Player.SetControls).
 /// </summary>
-internal readonly struct MountActionDecision : IEquatable<MountActionDecision>
+internal readonly record struct MountActionDecision
 {
     internal MountActionDecision(MountActionKind action, bool takeJump, bool takeAttack, bool takeSecondary,
         bool takeDodge, string reason,
@@ -62,59 +60,6 @@ internal readonly struct MountActionDecision : IEquatable<MountActionDecision>
     ///     Whether the mod takes a press away from the game (the game would otherwise dismount the rider on it).
     /// </summary>
     internal bool AnyTaken => TakeJump || TakeAttack || TakeSecondary || TakeDodge;
-
-    /// <summary>Same values in every field (value equality).</summary>
-    public bool Equals(MountActionDecision other)
-    {
-        bool same = EqualityComparer<MountActionKind>.Default.Equals(Action, other.Action) &&
-                    EqualityComparer<bool>.Default.Equals(TakeJump, other.TakeJump) &&
-                    EqualityComparer<bool>.Default.Equals(TakeAttack, other.TakeAttack) &&
-                    EqualityComparer<bool>.Default.Equals(TakeSecondary, other.TakeSecondary) &&
-                    EqualityComparer<bool>.Default.Equals(TakeDodge, other.TakeDodge) &&
-                    EqualityComparer<bool>.Default.Equals(TakeTertiary, other.TakeTertiary) &&
-                    EqualityComparer<string>.Default.Equals(Reason, other.Reason);
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Every("MountActionDecision.Equals", LogPace.Often,
-                $"MountActionDecision.Equals: {same} (this={this}, other={other})");
-        }
-
-        return same;
-    }
-
-    public override bool Equals(object obj)
-    {
-        bool same = obj is MountActionDecision other && Equals(other);
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Every("MountActionDecision.Equals(object)", LogPace.Often,
-                $"MountActionDecision.Equals(object): {same} (obj={obj})");
-        }
-
-        return same;
-    }
-
-    public override int GetHashCode()
-    {
-        unchecked
-        {
-            int hash = 17;
-            hash = hash * 31 + EqualityComparer<MountActionKind>.Default.GetHashCode(Action);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(TakeJump);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(TakeAttack);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(TakeSecondary);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(TakeDodge);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(TakeTertiary);
-            hash = hash * 31 + EqualityComparer<string>.Default.GetHashCode(Reason);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MountActionDecision.GetHashCode", LogPace.Often,
-                    $"MountActionDecision.GetHashCode: {hash} (this={this})");
-            }
-
-            return hash;
-        }
-    }
 
     public override string ToString()
     {

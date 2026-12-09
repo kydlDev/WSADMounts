@@ -104,6 +104,18 @@ public static class RuleLog
     }
 
     /// <summary>
+    ///     Forgets when each key last wrote, so the next <see cref="Due" /> / <see cref="Every" /> of every key is due
+    ///     again. For tests, which check one log line and must not depend on which test ran before.
+    /// </summary>
+    public static void ForgetPacing()
+    {
+        lock (LastWritten)
+        {
+            LastWritten.Clear();
+        }
+    }
+
+    /// <summary>
     ///     A value as one short log text: line breaks become " | ", at most 160 characters (then "... (N chars)"), and
     ///     "CHECK OFF" is written "CHECK_OFF" - a logged value (a flight recorder dump, a log line passed on) must not
     ///     count as a real failed check (rule log check common.no-check-off).
