@@ -62,7 +62,18 @@ internal static class RidingTestHooks
         TestMount = Object.Instantiate(source, at, Quaternion.LookRotation(Vector3.forward));
         Character c = Mount;
         c?.SetTamed(true);
-        ZNetView view = TestMount.GetComponent<ZNetView>();
+        bool saddled = SaddleUp(TestMount);
+        string answer = $"spawned {prefab} tamed {c != null && c.IsTamed()} saddled {saddled} at {at.x:0.0},{at.z:0.0}";
+        ModLog.Info($"RidingTestHooks: {answer}");
+        return answer;
+    }
+
+    /// <summary>
+    ///     Gives the mount its saddle through the ZDO and the game's own RPC; whether it has one afterwards.
+    /// </summary>
+    private static bool SaddleUp(GameObject mount)
+    {
+        ZNetView view = mount.GetComponent<ZNetView>();
         if (view != null && view.IsValid())
         {
             view.GetZDO().Set(ZDOVars.s_haveSaddleHash, true);
@@ -70,9 +81,8 @@ internal static class RidingTestHooks
         }
 
         bool saddled = view != null && view.IsValid() && view.GetZDO().GetBool(ZDOVars.s_haveSaddleHash);
-        string answer = $"spawned {prefab} tamed {c != null && c.IsTamed()} saddled {saddled} at {at.x:0.0},{at.z:0.0}";
-        ModLog.Info($"RidingTestHooks: {answer}");
-        return answer;
+        ModLog.Verbose($"RidingTestHooks.SaddleUp({mount.name}) -> saddled {saddled}");
+        return saddled;
     }
 
     /// <summary>
@@ -186,29 +196,7 @@ internal static class RidingTestHooks
         var right = Vector3.Cross(Vector3.up, _markLook);
         float along = Vector3.Dot(d, _markLook), side = Vector3.Dot(d, right);
         float seconds = Time.time - _markTime;
-        bool ok;
-        switch (dir)
-        {
-            case "forward":
-                ok = along >= min && Mathf.Abs(side) < along;
-                break;
-            case "back":
-                ok = -along >= min && Mathf.Abs(side) < -along;
-                break;
-            case "right":
-                ok = side >= min && Mathf.Abs(along) < side;
-                break;
-            case "left":
-                ok = -side >= min && Mathf.Abs(along) < -side;
-                break;
-            case "still":
-                ok = d.magnitude <= min;
-                break;
-            default:
-                ok = false;
-                break;
-        }
-
+        bool ok = MovedThat(dir, along, side, d.magnitude, min);
         string numbers = $"along {along:0.00} m, side {side:0.00} m, total {d.magnitude:0.00} m in {seconds:0.0} s";
         if (dir == "forward" && seconds > MinWalkSeconds)
         {
@@ -218,6 +206,47 @@ internal static class RidingTestHooks
         string answer = ok ? "ok" : $"bad: {dir} >= {min:0.##} m expected - {numbers}";
         ModLog.Info($"RidingTestHooks.Moved({dir}, {min:0.##}): {(ok ? "ok" : "bad")} - {numbers}");
         return answer;
+    }
+
+    /// <summary>
+    ///     Whether the move (along, side, total metres in the camera frame of the mark) is the wanted one.
+    /// </summary>
+    private static bool MovedThat(string dir, float along, float side, float total, double min)
+    {
+        bool ok;
+        switch (dir)
+        {
+            case "forward":
+                ok = Dominant(along, side, min);
+                break;
+            case "back":
+                ok = Dominant(-along, side, min);
+                break;
+            case "right":
+                ok = Dominant(side, along, min);
+                break;
+            case "left":
+                ok = Dominant(-side, along, min);
+                break;
+            case "still":
+                ok = total <= min;
+                break;
+            default:
+                ok = false;
+                break;
+        }
+
+        ModLog.Verbose(
+            $"RidingTestHooks.MovedThat({dir}): along {along:0.00}, side {side:0.00}, total {total:0.00} -> {ok}");
+        return ok;
+    }
+
+    /// <summary>At least `min` metres along the main axis and less than that along the other one.</summary>
+    private static bool Dominant(float main, float other, double min)
+    {
+        bool result = main >= min && Mathf.Abs(other) < main;
+        ModLog.Verbose($"RidingTestHooks.Dominant(main={main:0.00}, other={other:0.00}, min={min:0.##}) -> {result}");
+        return result;
     }
 
     /// <summary>
@@ -336,14 +365,24 @@ internal static class RidingTestHooks
         float now = player != null ? player.Phase : -1f;
         float half = player != null ? player.Length * 0.5f : 0f;
         float delta = now - _phaseMark;
-        bool forwards = (delta > 0.001f && delta < half) || delta < -half;
-        bool backwards = (delta < -0.001f && delta > -half) || delta > half;
-        bool ok = player != null && _phaseMark >= 0f && (dir == "forwards" ? forwards : backwards);
+        bool ok = player != null && _phaseMark >= 0f && ClipGoes(delta, half, dir);
         string answer = ok
             ? "ok"
             : $"bad: clip time {_phaseMark:0.000} -> {now:0.000} s, wanted {dir} (player {player != null})";
         ModLog.Info($"RidingTestHooks.ClipRuns({dir}): {_phaseMark:0.000} -> {now:0.000} s -> {answer}");
         return answer;
+    }
+
+    /// <summary>
+    ///     Whether the clip time moved the wanted way: forwards (hand-made walk) or backwards (reversed walk).
+    /// </summary>
+    private static bool ClipGoes(float delta, float half, string dir)
+    {
+        bool forwards = (delta > 0.001f && delta < half) || delta < -half;
+        bool backwards = (delta < -0.001f && delta > -half) || delta > half;
+        bool result = dir == "forwards" ? forwards : backwards;
+        ModLog.Verbose($"RidingTestHooks.ClipGoes(delta={delta:0.000}, half={half:0.000}, {dir}) -> {result}");
+        return result;
     }
 
     /// <summary>

@@ -36,17 +36,7 @@ internal static class PeerRiderTestHooks
         }
 
         long mine = me.GetZDOID().UserID;
-        ZDO rider = null;
-        int characters = 0;
-        foreach (ZDO zdo in ZNet.instance.GetAllCharacterZDOS())
-        {
-            characters++;
-            if (zdo.m_uid.UserID != mine)
-            {
-                rider = zdo;
-                break;
-            }
-        }
+        ZDO rider = FindOtherPlayer(mine, out int characters);
 
         if (rider == null)
         {
@@ -64,6 +54,24 @@ internal static class PeerRiderTestHooks
             $"m), owner me {view.IsOwner()}, tracked {tracked}";
         ModLog.Info($"PeerRiderTestHooks.PeerRider: {answer}");
         return answer;
+    }
+
+    /// <summary>The first character ZDO that is not the local player's (null when there is none).</summary>
+    private static ZDO FindOtherPlayer(long mine, out int characters)
+    {
+        ZDO rider = null;
+        characters = 0;
+        foreach (ZDO zdo in ZNet.instance.GetAllCharacterZDOS())
+        {
+            characters++;
+            if (rider == null && zdo.m_uid.UserID != mine)
+            {
+                rider = zdo;
+            }
+        }
+
+        ModLog.Verbose($"PeerRiderTestHooks.FindOtherPlayer: {characters} character(s), mine {mine} -> {rider}");
+        return rider;
     }
 
     /// <summary>

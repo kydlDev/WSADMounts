@@ -42,6 +42,15 @@ internal sealed class BoulderWatch : MonoBehaviour
         _peak = Mathf.Max(_peak, p.y);
         bool grounded = _mount.IsOnGround();
         bool touchedDown = grounded && !_wasGrounded && _peak - _start > JumpHeight;
+        NoteTouchdown(p, touchedDown);
+        _wasGrounded = grounded;
+        NoteLandings(p, grounded);
+
+        ModLog.Every("BoulderWatch.Update", 1d, $"BoulderWatch: {name} y {p.y - _start:0.00} m, on ground {grounded}");
+    }
+
+    private void NoteTouchdown(Vector3 p, bool touchedDown)
+    {
         if (_touchdown.Length == 0 && touchedDown && _rocks.Count > 0)
         {
             Vector3 toMiddle = _rocks[0].center - p;
@@ -52,7 +61,12 @@ internal sealed class BoulderWatch : MonoBehaviour
             ModLog.Info($"BoulderWatch: {name} {_touchdown}");
         }
 
-        _wasGrounded = grounded;
+        ModLog.Every("BoulderWatch.NoteTouchdown", 1d,
+            $"BoulderWatch.NoteTouchdown: {name} touched down {touchedDown}");
+    }
+
+    private void NoteLandings(Vector3 p, bool grounded)
+    {
         for (int i = 0; i < _rocks.Count; i++)
         {
             Bounds r = _rocks[i];
@@ -65,7 +79,7 @@ internal sealed class BoulderWatch : MonoBehaviour
             }
         }
 
-        ModLog.Every("BoulderWatch.Update", 1d, $"BoulderWatch: {name} y {p.y - _start:0.00} m, on ground {grounded}");
+        ModLog.Every("BoulderWatch.NoteLandings", 1d, $"BoulderWatch.NoteLandings: {name} on ground {grounded}");
     }
 
     /// <summary>Whether the mount stood on top of boulder `index` (0 = the first one spawned).</summary>

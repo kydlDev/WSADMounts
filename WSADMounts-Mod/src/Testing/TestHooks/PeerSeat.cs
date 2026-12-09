@@ -79,9 +79,7 @@ internal sealed class PeerSeat : MonoBehaviour
         _saddle = GetComponentInChildren<Sadle>(true);
         Rider = rider;
         _riderId = rider != null ? rider.m_uid : ZDOID.None;
-        _riderObject = ZNetScene.instance != null && rider != null
-            ? ZNetScene.instance.FindInstance(rider.m_uid)
-            : null;
+        _riderObject = FindObject(rider);
         _animKey = _saddle != null ? ZsyncBoolKey + ZSyncAnimation.GetHash(_saddle.m_attachAnimation) : 0;
         _until = Time.time + MaxSeconds;
         bool ready = _saddle != null && _saddle.m_attachPoint != null && Rider != null;
@@ -96,6 +94,16 @@ internal sealed class PeerSeat : MonoBehaviour
             $"rider {Rider?.m_uid.ToString() ?? "<none>"}, rider object {_riderObject != null}, animation " +
             $"'{(_saddle != null ? _saddle.m_attachAnimation : "<none>")}' -> {ready}");
         return ready;
+    }
+
+    /// <summary>The rider's game object in the scene (null when she is not loaded).</summary>
+    private static GameObject FindObject(ZDO rider)
+    {
+        GameObject found = ZNetScene.instance != null && rider != null
+            ? ZNetScene.instance.FindInstance(rider.m_uid)
+            : null;
+        ModLog.Verbose($"PeerSeat.FindObject: rider {rider?.m_uid.ToString() ?? "<none>"} -> {found}");
+        return found;
     }
 
     /// <summary>
