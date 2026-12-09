@@ -2,12 +2,20 @@
 
 ## 1.0.3
 
+### Changed
+- Needs KydlCore 1.2.3 or newer (it was 1.2.0).
+- No change for players: the code behind the mod is tidier and logs more with the debug log on (throttled, so the game does not slow down).
+
 ### Added
 - `[General] Mount Attack Keys` (your own choice, for mounts with more than one attack): `Cycle` is the behaviour so far (attack = light attack, secondary attack = the other attacks one after the other, one per press); `OwnKeys` gives every attack its own key: attack = light attack, secondary attack = the second attack, and the new `Tertiary Attack Key` = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has only two attacks). Default: `Cycle`.
 - `[General] Tertiary Attack Key`: the key for the third attack in the `OwnKeys` style (empty by default, so nothing changes until you pick one).
 
 ### Testing
-- Unit tests: 160 passed.
+- Unit tests: 163 passed.
+- Integration tests: 75 passed.
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 96.8% of the mutants are caught by the tests.
+- Performance benchmarks (BenchmarkDotNet): 6, no allocations.
+- Static analysis (SonarQube): no Medium or High issues.
 
 ## 1.0.2
 

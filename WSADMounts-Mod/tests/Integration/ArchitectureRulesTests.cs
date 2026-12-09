@@ -113,7 +113,7 @@ public class ArchitectureRulesTests
         Assert.That(proj, Does.Not.Contain("KydlUseCore"),
             "the shared code lives in KydlCore.dll; the old build switch is gone");
         Assert.That(plugin, Does.Contain("[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid"));
-        // user 2026-11-27: client side mod: KyNetwork ClientOnly (KydlCore 1.2.0); nothing is shared with the server
+        // user 2026-11-27: client side mod: KyNetwork ClientOnly (KydlCore 1.2.3); nothing is shared with the server
         string sync = File.ReadAllText(Path.Combine(Src, "Configuration", "ModSync.cs"));
         Assert.That(plugin, Does.Not.Contain("NetworkCompatibility"), "the network check is ModSync.cs (KyNetwork)");
         Assert.That(sync,
