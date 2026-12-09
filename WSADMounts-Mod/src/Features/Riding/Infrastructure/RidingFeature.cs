@@ -3,7 +3,6 @@
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Configuration;
-using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
@@ -65,15 +64,7 @@ internal sealed class RidingFeature : IFeature
         ModLog.State("riding feature", "stopped", "started",
             $"Enable Mod on, custom controls {ModSettings.CustomControlsEnable?.Value}, backward " +
             $"animation {ModSettings.BackwardAnimationStyle?.Value}");
-        {
-            bool returnedAt66 = Running == this;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"RidingFeature.Start: returns {returnedAt66} (line 66)");
-            }
-
-            return returnedAt66;
-        }
+        return Running == this;
     }
 
     public bool Stop()
@@ -85,14 +76,6 @@ internal sealed class RidingFeature : IFeature
 
         ModLog.State("riding feature", "started", "stopped",
             "Enable Mod off or mod unloading: mounts ride as in the normal game");
-        {
-            bool returnedAt78 = Running == null;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"RidingFeature.Stop: returns {returnedAt78} (line 78)");
-            }
-
-            return returnedAt78;
-        }
+        return Running == null;
     }
 }

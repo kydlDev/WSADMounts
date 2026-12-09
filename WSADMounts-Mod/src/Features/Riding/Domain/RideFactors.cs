@@ -75,16 +75,7 @@ internal readonly struct RideFactors : IEquatable<RideFactors>
             RuleLog.Every("RideFactors.Near", LogPace.Often, $"RideFactors.Near(a={a}, b={b})");
         }
 
-        {
-            bool returnedAt63 = Math.Abs(a - b) < 0.00001f;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("RideFactors.Near:63", LogPace.Often,
-                    $"RideFactors.Near: returns {returnedAt63} (line 63)");
-            }
-
-            return returnedAt63;
-        }
+        return Math.Abs(a - b) < 0.00001f;
     }
 
     /// <summary>Same values in every field (value equality).</summary>

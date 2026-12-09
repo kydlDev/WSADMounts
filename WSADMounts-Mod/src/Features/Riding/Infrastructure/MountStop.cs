@@ -64,14 +64,6 @@ internal static class MountStop
         ModLog.Every("MountStop.hold", LogPace.Often,
             $"MountStop: {mount.m_name} held still (was {new Vector2(before.x, before.z).magnitude:0.00} m/s on the " +
             $"ground)");
-        {
-            bool returnedAt65 = hold;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountStop.Hold:65", LogPace.Often, $"MountStop.Hold: returns {returnedAt65} (line 65)");
-            }
-
-            return returnedAt65;
-        }
+        return hold;
     }
 }

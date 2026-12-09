@@ -53,15 +53,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
                 ModLog.Verbose($"JumpClipPlayer: {name} has no graph (ended)");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("JumpClipPlayer.Update:53", LogPace.Often,
-                        $"JumpClipPlayer.Update: returns (line 53; graph valid {_graph.IsValid()})");
-                }
-
-                return;
-            }
+            return;
         }
 
         bool onGround = OnGround();
@@ -101,16 +93,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
                 $"JumpClipPlayer.LateUpdate: {name} drew nothing - graph valid {_graph.IsValid()}, " +
                 $"animator {(_animator != null ? "present" : "missing")} (no jump clip is playing, the game's " +
                 $"own pose stays)");
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("JumpClipPlayer.LateUpdate:93", LogPace.Often,
-                        $"JumpClipPlayer.LateUpdate: returns (line 93; graph valid {_graph.IsValid()}, " +
-                        $"animator {_animator != null})");
-                }
-
-                return;
-            }
+            return;
         }
 
         // The game's Animator evaluates its controller between Update and LateUpdate and overwrote the pose we wrote in
@@ -150,16 +133,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
             ModLog.Verbose(
                 $"JumpClipPlayer.StartOn: {(mount != null ? mount.name : "<none>")} keeps the game's pose " +
                 $"(clip {clip != null}, animator {animator != null})");
-            {
-                bool returnedAt133 = clip != null && animator != null;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("JumpClipPlayer.StartOn:133", LogPace.Often,
-                        $"JumpClipPlayer.StartOn: returns {returnedAt133} (line 133)");
-                }
-
-                return returnedAt133;
-            }
+            return clip != null && animator != null;
         }
 
         BackwardWalkPlayer.StopOn(mount, "jump");
@@ -168,16 +142,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         bool playing = player._graph.IsValid() && player._graph.IsPlaying();
         ModLog.Verbose(
             $"JumpClipPlayer.StartOn: {mount.name} clip {clip.name} {clip.length:0.00} s -> playing {playing}");
-        {
-            bool returnedAt142 = playing;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("JumpClipPlayer.StartOn:142", LogPace.Often,
-                    $"JumpClipPlayer.StartOn: returns {returnedAt142} (line 142)");
-            }
-
-            return returnedAt142;
-        }
+        return playing;
     }
 
     private void Begin(Animator animator, AnimationClip clip)
@@ -238,16 +203,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
             $"JumpClipPlayer.PoseSum: {name} {bones} bone(s), rotation sum {sum:0.0000} (compared before and after " +
             $"the end of the frame to see whether something replaced our pose; 0 bones means that check can tell " +
             $"nothing)");
-        {
-            float returnedAt203 = sum;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("JumpClipPlayer.PoseSum:203", LogPace.Often,
-                    $"JumpClipPlayer.PoseSum: returns {returnedAt203} (line 203)");
-            }
-
-            return returnedAt203;
-        }
+        return sum;
     }
 
     /// <summary>

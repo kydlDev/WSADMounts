@@ -30,16 +30,7 @@ internal static class MountTuning
             ModLog.Every("MountTuning.IsTuned", LogPace.Often, $"MountTuning.IsTuned(mount={mount})");
         }
 
-        {
-            bool returnedAt24 = mount != null && Tuned.ContainsKey(mount);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountTuning.IsTuned:24", LogPace.Often,
-                    $"MountTuning.IsTuned: returns {returnedAt24} (line 24)");
-            }
-
-            return returnedAt24;
-        }
+        return mount != null && Tuned.ContainsKey(mount);
     }
 
     /// <summary>
@@ -101,16 +92,7 @@ internal static class MountTuning
                 ModLog.Verbose($"MountTuning: {mount.m_name} ridden, values unchanged ({factors})");
             }
 
-            {
-                bool returnedAt67 = applied.Factors.SameAs(factors);
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountTuning.Update:67", LogPace.Often,
-                        $"MountTuning.Update: returns {returnedAt67} (line 67)");
-                }
-
-                return returnedAt67;
-            }
+            return applied.Factors.SameAs(factors);
         }
 
         if (applied == null)
@@ -125,16 +107,7 @@ internal static class MountTuning
         Write(saddle, mount, tuned);
         ModLog.State($"ride feel of {mount.m_name}", "own values", "ridden values",
             $"{factors}: {applied.Own} -> {tuned}");
-        {
-            bool returnedAt82 = Tuned.ContainsKey(mount);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountTuning.Update:82", LogPace.Often,
-                    $"MountTuning.Update: returns {returnedAt82} (line 82)");
-            }
-
-            return returnedAt82;
-        }
+        return Tuned.ContainsKey(mount);
     }
 
     /// <summary>Gives the mount its own values back. Expected outcome: the mount is no longer tuned.</summary>
@@ -149,16 +122,7 @@ internal static class MountTuning
 
         ModLog.Verbose(
             $"MountTuning.Restore: {(mount != null ? mount.m_name : "<none>")} ({why}) -> tuned {IsTuned(mount)}");
-        {
-            bool returnedAt97 = !IsTuned(mount);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountTuning.Restore:97", LogPace.Often,
-                    $"MountTuning.Restore: returns {returnedAt97} (line 97)");
-            }
-
-            return returnedAt97;
-        }
+        return !IsTuned(mount);
     }
 
     private static RideFactors Current()
