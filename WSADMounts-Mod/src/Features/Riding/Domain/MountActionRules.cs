@@ -92,15 +92,7 @@ internal static class MountActionRules
             RuleLog.Verbose($"MountActionRules.Decide: {RuleLog.Shown(input)} -> {RuleLog.Shown(result)}");
         }
 
-        {
-            MountActionDecision returnedAt93 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"MountActionRules.Decide: returns {returnedAt93} (line 93)");
-            }
-
-            return returnedAt93;
-        }
+        return result;
     }
 
     /// <summary>
@@ -130,16 +122,7 @@ internal static class MountActionRules
             RuleLog.Verbose($"MountActionRules.NextHeavy(count={count}, last={last}) -> {result}");
         }
 
-        {
-            int returnedAt123 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MountActionRules.NextHeavy:123", LogPace.Often,
-                    $"MountActionRules.NextHeavy: returns {returnedAt123} (line 123)");
-            }
-
-            return returnedAt123;
-        }
+        return result;
     }
 
     /// <summary>
@@ -172,15 +155,6 @@ internal static class MountActionRules
             RuleLog.Verbose($"MountActionRules.OwnKeyIndex(kind={kind}, count={count}) -> {result}");
         }
 
-        {
-            int returnedAt154 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MountActionRules.OwnKeyIndex:154", LogPace.Often,
-                    $"MountActionRules.OwnKeyIndex: returns {returnedAt154} (line 154)");
-            }
-
-            return returnedAt154;
-        }
+        return result;
     }
 }

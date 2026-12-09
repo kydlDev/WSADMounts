@@ -266,16 +266,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
             ModLog.Verbose($"JumpClipPlayer.OnGround: {name} owner {owner} -> {result}");
         }
 
-        {
-            bool returnedAt222 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("JumpClipPlayer.OnGround:222", LogPace.Often,
-                    $"JumpClipPlayer.OnGround: returns {returnedAt222} (line 222)");
-            }
-
-            return returnedAt222;
-        }
+        return result;
     }
 
     private void End(string why)

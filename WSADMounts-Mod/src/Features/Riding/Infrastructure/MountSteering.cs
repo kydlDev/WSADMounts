@@ -116,16 +116,7 @@ internal static class MountSteering
             ModLog.Verbose($"MountSteering.Find: {(state == null ? "unknown saddle" : state.Facts())}");
         }
 
-        {
-            MountSteerState returnedAt82 = state;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.Find:82", LogPace.Often,
-                    $"MountSteering.Find: returns {returnedAt82} (line 82)");
-            }
-
-            return returnedAt82;
-        }
+        return state;
     }
 
     /// <summary>

@@ -37,16 +37,7 @@ internal static class JumpSync
             ModLog.Verbose($"JumpSync.Register: {(rpc == null ? "no ZRoutedRpc yet" : "ok")} -> {done}");
         }
 
-        {
-            bool returnedAt35 = done;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("JumpSync.Register:35", LogPace.Often,
-                    $"JumpSync.Register: returns {returnedAt35} (line 35)");
-            }
-
-            return returnedAt35;
-        }
+        return done;
     }
 
     /// <summary>

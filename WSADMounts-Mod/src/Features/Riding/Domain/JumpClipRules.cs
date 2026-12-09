@@ -43,16 +43,7 @@ internal static class JumpClipRules
             RuleLog.Verbose($"JumpClipRules.ClipName({prefabName}) -> '{result}'");
         }
 
-        {
-            string returnedAt44 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("JumpClipRules.ClipName:44", LogPace.Often,
-                    $"JumpClipRules.ClipName: returns {returnedAt44} (line 44)");
-            }
-
-            return returnedAt44;
-        }
+        return result;
     }
 
     /// <summary>
@@ -105,15 +96,6 @@ internal static class JumpClipRules
                 $"ground {leftGround}, {elapsed:0.00} s) -> {next:0.000} ({why})");
         }
 
-        {
-            float returnedAt97 = next;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("JumpClipRules.NextTime:97", LogPace.Often,
-                    $"JumpClipRules.NextTime: returns {returnedAt97} (line 97)");
-            }
-
-            return returnedAt97;
-        }
+        return next;
     }
 }

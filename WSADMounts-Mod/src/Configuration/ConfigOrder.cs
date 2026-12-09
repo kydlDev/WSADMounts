@@ -42,15 +42,7 @@ internal static class ConfigOrder
                 $"ConfigOrder.First: returns a description with order {FirstOrder} ({RuleLog.Shown(description)})");
         }
 
-        {
-            ConfigDescription returnedAt39 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ConfigOrder.First: returns {returnedAt39} (line 39)");
-            }
-
-            return returnedAt39;
-        }
+        return result;
     }
 
     /// <summary>The last entry of its category.</summary>
@@ -63,14 +55,6 @@ internal static class ConfigOrder
                 $"ConfigOrder.Last: returns a description with order {LastOrder} ({RuleLog.Shown(description)})");
         }
 
-        {
-            ConfigDescription returnedAt52 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ConfigOrder.Last: returns {returnedAt52} (line 52)");
-            }
-
-            return returnedAt52;
-        }
+        return result;
     }
 }

@@ -79,16 +79,7 @@ internal static class MountActions
                 $"valid {view != null && view.IsValid()} -> {ok}");
         }
 
-        {
-            bool returnedAt74 = ok;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountActions.Register:74", LogPace.Often,
-                    $"MountActions.Register: returns {returnedAt74} (line 74)");
-            }
-
-            return returnedAt74;
-        }
+        return ok;
     }
 
     /// <summary>

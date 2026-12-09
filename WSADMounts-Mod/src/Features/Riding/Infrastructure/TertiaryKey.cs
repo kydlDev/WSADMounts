@@ -41,16 +41,7 @@ internal static class TertiaryKey
             ModLog.Verbose($"TertiaryKey.Poll: key active {active}, press remembered {result} (one sample every 10 s)");
         }
 
-        {
-            bool returnedAt41 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("TertiaryKey.Poll:41", LogPace.Often,
-                    $"TertiaryKey.Poll: returns {returnedAt41} (line 41)");
-            }
-
-            return returnedAt41;
-        }
+        return result;
     }
 
     /// <summary>
@@ -67,14 +58,6 @@ internal static class TertiaryKey
                 $"(key {ModSettings.TertiaryAttackKey?.Value})");
         }
 
-        {
-            bool returnedAt58 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"TertiaryKey.Take: returns {returnedAt58} (line 58)");
-            }
-
-            return returnedAt58;
-        }
+        return result;
     }
 }
