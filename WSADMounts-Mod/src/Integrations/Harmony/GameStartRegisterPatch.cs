@@ -1,5 +1,6 @@
 // GameStartRegisterPatch.cs - registers the back-step RPC for every new network session
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Features.Riding.Infrastructure;
@@ -12,6 +13,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     (Sadle.Awake). Valheim 1.0.30.
 /// </summary>
 [HarmonyPatch(typeof(Game), "Start")]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class GameStartRegisterPatch
 {
     private static void Postfix()

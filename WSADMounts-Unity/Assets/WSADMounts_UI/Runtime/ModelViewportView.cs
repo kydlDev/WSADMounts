@@ -1,6 +1,7 @@
 // ModelViewportView.cs - a fixed-size viewport with one model in 3D
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using KydlCore.Ui;
 using UnityEngine;
@@ -14,6 +15,8 @@ namespace WSADMounts.Ui;
 ///     the mouse wheel and [+] / [-] zoom, [Reset] returns to the default view. Zoomed in, the model simply runs past
 ///     the edges. Without a scene (null) the frame only shows the title and the `unavailable` note.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
+    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class ModelViewportView
 {
     /// <summary>Gaps and sizes of the viewport (pixels).</summary>

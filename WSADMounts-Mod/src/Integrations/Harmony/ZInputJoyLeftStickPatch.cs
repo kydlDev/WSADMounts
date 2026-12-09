@@ -1,5 +1,6 @@
 // ZInputJoyLeftStickPatch.cs - test-only patch that lets a lab test fake the controller's left stick
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
@@ -14,6 +15,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     Does nothing unless a test armed <see cref="RideTestStick" />.
 /// </summary>
 [HarmonyPatch(typeof(ZInput), nameof(ZInput.GetJoyLeftStick))]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class ZInputJoyLeftStickPatch
 {
     private static void Postfix(ref Vector2 __result)

@@ -1,5 +1,6 @@
 // MountActionTestHooks.cs - testLab hooks for the mount actions and the ride feel
 
+using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Features.Riding.Infrastructure;
@@ -12,6 +13,8 @@ namespace WSADMounts.Testing.TestHooks;
 ///     its speed. Judging hooks return "ok" or "bad: ..." (the lab ignores min / max on `do: hook`), reading hooks
 ///     return short stable text. TEST ONLY.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
+    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class MountActionTestHooks
 {
     private static Character Mount =>

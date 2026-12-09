@@ -73,7 +73,7 @@ internal sealed class CodeText
             depth--;
         }
 
-        // any other character leaves the depth as it is
+        // nothing else to do: every other case needs no action any other character leaves the depth as it is
         bool closing = depth < 0;
         bool format = depth == 0 && c == ':' && !InsideBrackets();
         while (format && _i < _text.Length && _text[_i] != '}')

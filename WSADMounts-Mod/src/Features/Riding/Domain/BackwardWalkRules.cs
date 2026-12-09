@@ -64,6 +64,7 @@ internal static class BackwardWalkRules
             result = BackStepLook.BackwardWalk;
         }
 
+        // nothing else to do: every other case needs no action
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"BackwardWalkRules.PickLook(style={style}, clip loaded={handMadeClipLoaded}) -> {result}");
@@ -98,6 +99,7 @@ internal static class BackwardWalkRules
             result = -1f;
         }
 
+        // nothing else to do: every other case needs no action
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"BackwardWalkRules.PlaybackRate({look}, factor {backStepFactor:0.##}) -> {result:0.##}");
@@ -136,6 +138,7 @@ internal static class BackwardWalkRules
             {
                 loose = i;
             }
+            // nothing else to do: every other case needs no action
         }
 
         int result = exact >= 0 ? exact : loose;

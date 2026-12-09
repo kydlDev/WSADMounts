@@ -1,6 +1,7 @@
 // RideFactors.cs - the ride-feel factors (dev Tunables) and whether the faster sprint is on
 
 using System;
+using System.Collections.Generic;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -9,7 +10,7 @@ namespace WSADMounts.Features.Riding.Domain;
 ///     The ride-feel factors (dev Tunables, D-037) and whether the faster sprint is on; equal factors = nothing to
 ///     re-apply.
 /// </summary>
-internal readonly struct RideFactors
+internal readonly struct RideFactors : IEquatable<RideFactors>
 {
     internal RideFactors(float sprintSpeed, float sprintStamina, float acceleration, float turn, float jump,
         bool sprintOn)
@@ -23,7 +24,10 @@ internal readonly struct RideFactors
 
         if (RuleLog.Due("RideFactors.ctor", LogPace.Often))
         {
-            RuleLog.Verbose($"RideFactors: {RuleLog.Shown(this)} (one sample every 2 s)");
+            RuleLog.Verbose(
+                $"RideFactors: sprintSpeed={sprintSpeed}, sprintStamina={sprintStamina}, " +
+                $"acceleration={acceleration}, turn={turn}, jump={jump}, sprintOn={sprintOn} (one sample every 2 " +
+                $"s)");
         }
     }
 
@@ -79,6 +83,57 @@ internal readonly struct RideFactors
             }
 
             return returnedAt63;
+        }
+    }
+
+    /// <summary>Same values in every field (value equality).</summary>
+    public bool Equals(RideFactors other)
+    {
+        bool same = EqualityComparer<float>.Default.Equals(SprintSpeed, other.SprintSpeed) &&
+                    EqualityComparer<float>.Default.Equals(SprintStamina, other.SprintStamina) &&
+                    EqualityComparer<float>.Default.Equals(Acceleration, other.Acceleration) &&
+                    EqualityComparer<float>.Default.Equals(Turn, other.Turn) &&
+                    EqualityComparer<float>.Default.Equals(Jump, other.Jump) &&
+                    EqualityComparer<bool>.Default.Equals(SprintOn, other.SprintOn);
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideFactors.Equals", LogPace.Often,
+                $"RideFactors.Equals: {same} (this={this}, other={other})");
+        }
+
+        return same;
+    }
+
+    public override bool Equals(object obj)
+    {
+        bool same = obj is RideFactors other && Equals(other);
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideFactors.Equals(object)", LogPace.Often,
+                $"RideFactors.Equals(object): {same} (obj={obj})");
+        }
+
+        return same;
+    }
+
+    public override int GetHashCode()
+    {
+        unchecked
+        {
+            int hash = 17;
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(SprintSpeed);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(SprintStamina);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(Acceleration);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(Turn);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(Jump);
+            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(SprintOn);
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Every("RideFactors.GetHashCode", LogPace.Often,
+                    $"RideFactors.GetHashCode: {hash} (this={this})");
+            }
+
+            return hash;
         }
     }
 

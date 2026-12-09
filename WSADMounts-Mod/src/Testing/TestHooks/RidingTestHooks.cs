@@ -1,5 +1,6 @@
 // RidingTestHooks.cs - testLab hooks for the riding feature
 
+using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Configuration;
@@ -13,6 +14,8 @@ namespace WSADMounts.Testing.TestHooks;
 ///     control patch), and judge what happened. Judging hooks return "ok" or "bad: ..." (the lab compares with expect
 ///     "ok": `do: hook` ignores min / max), and log the measured numbers either way.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
+    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class RidingTestHooks
 {
     /// <summary>The spawned mount stands this far above the ground (metres).</summary>
@@ -186,12 +189,24 @@ internal static class RidingTestHooks
         bool ok;
         switch (dir)
         {
-            case "forward": ok = along >= min && Mathf.Abs(side) < along; break;
-            case "back": ok = -along >= min && Mathf.Abs(side) < -along; break;
-            case "right": ok = side >= min && Mathf.Abs(along) < side; break;
-            case "left": ok = -side >= min && Mathf.Abs(along) < -side; break;
-            case "still": ok = d.magnitude <= min; break;
-            default: ok = false; break;
+            case "forward":
+                ok = along >= min && Mathf.Abs(side) < along;
+                break;
+            case "back":
+                ok = -along >= min && Mathf.Abs(side) < -along;
+                break;
+            case "right":
+                ok = side >= min && Mathf.Abs(along) < side;
+                break;
+            case "left":
+                ok = -side >= min && Mathf.Abs(along) < -side;
+                break;
+            case "still":
+                ok = d.magnitude <= min;
+                break;
+            default:
+                ok = false;
+                break;
         }
 
         string numbers = $"along {along:0.00} m, side {side:0.00} m, total {d.magnitude:0.00} m in {seconds:0.0} s";

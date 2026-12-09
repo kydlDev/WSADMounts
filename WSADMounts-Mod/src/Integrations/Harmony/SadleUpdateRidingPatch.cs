@@ -1,5 +1,6 @@
 // SadleUpdateRidingPatch.cs - owner side: walks the ridden mount with the steering decision
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Configuration;
@@ -16,6 +17,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     1.0.21.
 /// </summary>
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.UpdateRiding))]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class SadleUpdateRidingPatch
 {
     private static void Postfix(Sadle __instance, ref bool __result, Character ___m_character, MonsterAI ___m_monsterAI)
@@ -44,6 +47,7 @@ internal static class SadleUpdateRidingPatch
                 $"SadleUpdateRidingPatch: no back step (riding {__result}, any mount " +
                 $"backing {MountSteering.AnyBacking}) - the game walks the mount");
         }
+        // nothing else to do: every other case needs no action
     }
 
     private static void StepBack(Character mount, MountSteerState state)

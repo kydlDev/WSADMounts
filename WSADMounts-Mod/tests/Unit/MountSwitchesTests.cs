@@ -42,7 +42,7 @@ public class MountSwitchesTests
             RuleLog.DebugOn = oldOn;
         }
 
-        Assert.That(lines, Has.Some.Contains("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+        Assert.That(lines, Has.Some.Contains("jump=True, attack=False, controls=True, attackStyle=Cycle"));
     }
 
     [Test]

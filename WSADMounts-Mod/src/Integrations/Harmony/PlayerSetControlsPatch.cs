@@ -1,5 +1,6 @@
 // PlayerSetControlsPatch.cs - rider side: replaces the game's player controls while the local player rides a saddle
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;
@@ -17,6 +18,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     frame: returns at once without one of the five presses (PROJECT_RULES 38). Valheim 1.0.30.
 /// </summary>
 [HarmonyPatch(typeof(Player), nameof(Player.SetControls))]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class PlayerSetControlsPatch
 {
     private static readonly AccessTools.FieldRef<Sadle, Character> MountOf =
