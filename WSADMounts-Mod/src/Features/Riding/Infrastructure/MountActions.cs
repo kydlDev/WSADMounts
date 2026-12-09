@@ -93,15 +93,7 @@ internal static class MountActions
             ModLog.Verbose(
                 $"MountActions.Request: nothing to do (kind {kind}, mount {mount != null}, view " +
                 $"valid {view != null && view.IsValid()})");
-            {
-                bool returnedAt88 = kind == MountActionKind.None;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Verbose($"MountActions.Request: returns {returnedAt88} (line 88)");
-                }
-
-                return returnedAt88;
-            }
+            return kind == MountActionKind.None;
         }
 
         if (view.IsOwner())
@@ -113,15 +105,7 @@ internal static class MountActions
         view.InvokeRPC(Rpc, (int)kind);
         ModLog.Decision($"mount action of {mount.m_name}", $"sent {kind} to the owner",
             $"owner {view.GetZDO().GetOwner()}, me {ZDOMan.GetSessionID()}");
-        {
-            bool returnedAt100 = view.IsValid();
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"MountActions.Request: returns {returnedAt100} (line 100)");
-            }
-
-            return returnedAt100;
-        }
+        return view.IsValid();
     }
 
     private static void OnRpc(Character mount, long sender, int kind)
@@ -170,16 +154,7 @@ internal static class MountActions
         ModLog.Verbose(
             $"MountActions.DoJump: {mount.m_name} on ground {onGround}, no jump under way {free} -> push " +
             $"in {ModSettings.RideJumpPushDelay.Value:0.##} s {start}");
-        {
-            bool returnedAt149 = start;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountActions.DoJump:149", LogPace.Often,
-                    $"MountActions.DoJump: returns {returnedAt149} (line 149)");
-            }
-
-            return returnedAt149;
-        }
+        return start;
     }
 
     private static IEnumerator PushAfter(Character mount, float delay)
@@ -208,15 +183,7 @@ internal static class MountActions
             ModLog.Verbose(
                 $"MountActions.Pushed: {(mount != null ? mount.m_name : "<none>")} no push (body {body != null}, on " +
                 $"ground {grounded}, {sinceGround:0.00} s since the ground)");
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountActions.Pushed:178", LogPace.Often,
-                        $"MountActions.Pushed: returns (line 178) - inputs (mount={mount})");
-                }
-
-                return;
-            }
+            return;
         }
 
         Vector3 v = body.linearVelocity;
@@ -268,16 +235,7 @@ internal static class MountActions
             ModLog.Warn(
                 $"MountActions.DoAttack: {mount.m_name} has no attack (humanoid {humanoid != null}, " +
                 $"attacks {attacks.Count})");
-            {
-                bool returnedAt230 = index >= 0 && humanoid != null;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountActions.DoAttack:230", LogPace.Often,
-                        $"MountActions.DoAttack: returns {returnedAt230} (line 230)");
-                }
-
-                return returnedAt230;
-            }
+            return index >= 0 && humanoid != null;
         }
 
         ItemDrop.ItemData item = attacks[index];
@@ -294,16 +252,7 @@ internal static class MountActions
         ModLog.Verbose(
             $"MountActions.DoAttack: {mount.m_name} {kind} attack {index + 1} of {attacks.Count} '{Name(item)}' " +
             $"(animation {animation}), equipped {equipped}, in attack {humanoid.InAttack()} -> started {started}");
-        {
-            bool returnedAt247 = started;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountActions.DoAttack:247", LogPace.Often,
-                    $"MountActions.DoAttack: returns {returnedAt247} (line 247)");
-            }
-
-            return returnedAt247;
-        }
+        return started;
     }
 
     /// <summary>
@@ -317,16 +266,7 @@ internal static class MountActions
             ModLog.Verbose(
                 $"MountActions.AttacksOf: no attacks (humanoid {humanoid != null}, default " +
                 $"items {humanoid?.m_defaultItems != null})");
-            {
-                List<ItemDrop.ItemData> returnedAt261 = result;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountActions.AttacksOf:261", LogPace.Often,
-                        $"MountActions.AttacksOf: returns {returnedAt261} (line 261)");
-                }
-
-                return returnedAt261;
-            }
+            return result;
         }
 
         List<ItemDrop.ItemData> carried = humanoid.GetInventory().GetAllItems();
@@ -349,16 +289,7 @@ internal static class MountActions
         ModLog.Verbose(
             $"MountActions.AttacksOf: {humanoid.m_name} {result.Count} attack(s) of {humanoid.m_defaultItems.Length} " +
             $"default item(s), {carried.Count} carried: {string.Join(", ", result.ConvertAll(Name).ToArray())}");
-        {
-            List<ItemDrop.ItemData> returnedAt285 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountActions.AttacksOf:285", LogPace.Often,
-                    $"MountActions.AttacksOf: returns {returnedAt285} (line 285)");
-            }
-
-            return returnedAt285;
-        }
+        return result;
     }
 
     private static string Name(ItemDrop.ItemData item)
@@ -368,16 +299,7 @@ internal static class MountActions
             ModLog.Every("MountActions.Name", LogPace.Often, $"MountActions.Name(item={item})");
         }
 
-        {
-            string returnedAt291 = item.m_dropPrefab != null ? item.m_dropPrefab.name : item.m_shared.m_name;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountActions.Name:291", LogPace.Often,
-                    $"MountActions.Name: returns {returnedAt291} (line 291)");
-            }
-
-            return returnedAt291;
-        }
+        return item.m_dropPrefab != null ? item.m_dropPrefab.name : item.m_shared.m_name;
     }
 
     private static void Prune()

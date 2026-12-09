@@ -46,8 +46,30 @@ internal static class MountActionRules
         bool ownKeys = on.AttackStyle == MountAttackStyle.OwnKeys;
         bool takeTertiary = input.Tertiary && on.AttackOn && ownKeys;
 
+        MountActionKind action = PickAttack(takeAttack, takeSecondary, takeTertiary, ownKeys, out string reason);
+        if (action == MountActionKind.None)
+        {
+            action = PickOther(input, takeJump, takeDodge, out reason);
+        }
+
+        var result =
+            new MountActionDecision(action, takeJump, takeAttack, takeSecondary, takeDodge, reason, takeTertiary);
+        // Stryker disable once all : only decides whether the debug line is written
+        if (input.AnyPress && RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"MountActionRules.Decide: {RuleLog.Shown(input)} -> {RuleLog.Shown(result)}");
+        }
+
+        return result;
+    }
+
+    /// <summary>
+    ///     The attack the presses ask for, in the order attack, own-keys secondary, heavy, tertiary; None for none.
+    /// </summary>
+    private static MountActionKind PickAttack(bool takeAttack, bool takeSecondary, bool takeTertiary, bool ownKeys,
+        out string reason)
+    {
         MountActionKind action;
-        string reason;
         if (takeAttack)
         {
             action = MountActionKind.LightAttack;
@@ -68,31 +90,43 @@ internal static class MountActionRules
             action = MountActionKind.TertiaryAttack;
             reason = Tertiary;
         }
-        else if (takeJump)
+        else
         {
-            action = MountActionKind.Jump;
+            action = MountActionKind.None;
+            reason = string.Empty;
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"MountActionRules.PickAttack: {action} ({reason})");
+        }
+
+        return action;
+    }
+
+    /// <summary>The jump, or the reason there is no action: a dodge only, a game press, or no press.</summary>
+    private static MountActionKind PickOther(MountActionInput input, bool takeJump, bool takeDodge, out string reason)
+    {
+        MountActionKind action = takeJump ? MountActionKind.Jump : MountActionKind.None;
+        if (takeJump)
+        {
             reason = Jump;
         }
         else if (takeDodge)
         {
-            action = MountActionKind.None;
             reason = DodgeOnly;
         }
         else
         {
-            action = MountActionKind.None;
             reason = input.AnyPress ? Game : NoPress;
         }
 
-        var result =
-            new MountActionDecision(action, takeJump, takeAttack, takeSecondary, takeDodge, reason, takeTertiary);
-        // Stryker disable once all : only decides whether the debug line is written
-        if (input.AnyPress && RuleLog.IsOn())
+        if (RuleLog.IsOn())
         {
-            RuleLog.Verbose($"MountActionRules.Decide: {RuleLog.Shown(input)} -> {RuleLog.Shown(result)}");
+            RuleLog.Verbose($"MountActionRules.PickOther: {action} ({reason})");
         }
 
-        return result;
+        return action;
     }
 
     /// <summary>

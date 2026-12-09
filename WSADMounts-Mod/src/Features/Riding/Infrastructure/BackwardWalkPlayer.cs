@@ -95,16 +95,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             bool none = StopOn(mount, "Moonwalk style: the game's forward walk plays");
             ModLog.Verbose(
                 $"BackwardWalkPlayer.StartOn: {mount.name} style {style} -> {look}, no clip of the mod ({none})");
-            {
-                bool returnedAt96 = none;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("BackwardWalkPlayer.StartOn:96", LogPace.Often,
-                        $"BackwardWalkPlayer.StartOn: returns {returnedAt96} (line 96)");
-                }
-
-                return returnedAt96;
-            }
+            return none;
         }
 
         BackwardWalkPlayer player = mount.GetComponent<BackwardWalkPlayer>();
@@ -125,16 +116,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         ModLog.Verbose(
             $"BackwardWalkPlayer.StartOn: {mount.name} style {style} -> {look}, playing {playing} " +
             $"(clip {player.ClipName})");
-        {
-            bool returnedAt117 = playing;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("BackwardWalkPlayer.StartOn:117", LogPace.Often,
-                    $"BackwardWalkPlayer.StartOn: returns {returnedAt117} (line 117)");
-            }
-
-            return returnedAt117;
-        }
+        return playing;
     }
 
     /// <summary>Stops the back-step look on this mount. Expected outcome: true when none plays afterwards.</summary>
@@ -150,16 +132,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         ModLog.Verbose(
             $"BackwardWalkPlayer.StopOn: {(mount != null ? mount.name : "<none>")} - {why} (was " +
             $"playing {player != null})");
-        {
-            bool returnedAt133 = player == null || !player.Playing;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("BackwardWalkPlayer.StopOn:133", LogPace.Often,
-                    $"BackwardWalkPlayer.StopOn: returns {returnedAt133} (line 133)");
-            }
-
-            return returnedAt133;
-        }
+        return player == null || !player.Playing;
     }
 
     private void Begin(BackStepLook look, AnimationClip handMade)

@@ -66,15 +66,6 @@ internal static class RideTuningRules
                 $"RideTuningRules.NotNegative(factor={factor})");
         }
 
-        {
-            float returnedAt62 = factor < 0f ? 0f : factor;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("RideTuningRules.NotNegative:62", LogPace.Often,
-                    $"RideTuningRules.NotNegative: returns {returnedAt62} (line 62)");
-            }
-
-            return returnedAt62;
-        }
+        return factor < 0f ? 0f : factor;
     }
 }

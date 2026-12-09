@@ -3,7 +3,6 @@
 using KydlCore.Common;
 using KydlCore.ServerSync;
 using WSADMounts.Bootstrap;
-using WSADMounts.Core;
 
 namespace WSADMounts.Configuration;
 
@@ -31,14 +30,6 @@ internal static class ModSync
         ModLog.Verbose(
             $"ModSync.Start: version check active for {Sync.Name} {Sync.CurrentVersion} (required on every " +
             $"player: {required}; no setting is shared with the server)");
-        {
-            bool returnedAt32 = !required;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSync.Start: returns {returnedAt32} (line 32)");
-            }
-
-            return returnedAt32;
-        }
+        return !required;
     }
 }

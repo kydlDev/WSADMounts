@@ -121,15 +121,7 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.FeatureOn(ownEnable={ownEnable})");
         }
 
-        {
-            bool returnedAt109 = On && (ownEnable == null || ownEnable.Value);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.FeatureOn: returns {returnedAt109} (line 109)");
-            }
-
-            return returnedAt109;
-        }
+        return On && (ownEnable == null || ownEnable.Value);
     }
 
     /// <summary>Expected outcome: every player entry is bound (returns that check).</summary>

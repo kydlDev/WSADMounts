@@ -42,16 +42,7 @@ internal static class MountSteering
             ModLog.Every("MountSteering.IsBacking", LogPace.Often, $"MountSteering.IsBacking(mount={mount})");
         }
 
-        {
-            bool returnedAt39 = Backing.Contains(mount);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.IsBacking:39", LogPace.Often,
-                    $"MountSteering.IsBacking: returns {returnedAt39} (line 39)");
-            }
-
-            return returnedAt39;
-        }
+        return Backing.Contains(mount);
     }
 
     /// <summary>Whether this animation sync belongs to a mount that steps back now.</summary>
@@ -62,16 +53,7 @@ internal static class MountSteering
             ModLog.Every("MountSteering.IsBacking", LogPace.Often, $"MountSteering.IsBacking(anim={anim})");
         }
 
-        {
-            bool returnedAt46 = BackingAnims.Contains(anim);
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.IsBacking:46", LogPace.Often,
-                    $"MountSteering.IsBacking: returns {returnedAt46} (line 46)");
-            }
-
-            return returnedAt46;
-        }
+        return BackingAnims.Contains(anim);
     }
 
     /// <summary>
@@ -92,16 +74,7 @@ internal static class MountSteering
 
         ModLog.Every("MountSteering.For", LogPace.Seldom,
             $"MountSteering: {States.Count} mount(s) known, {Backing.Count} stepping back");
-        {
-            MountSteerState returnedAt67 = state;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.For:67", LogPace.Often,
-                    $"MountSteering.For: returns {returnedAt67} (line 67)");
-            }
-
-            return returnedAt67;
-        }
+        return state;
     }
 
     /// <summary>
@@ -204,16 +177,7 @@ internal static class MountSteering
         ModLog.Verbose(
             $"MountSteering.Reset: {(state == null ? "unknown saddle" : Name(state.Mount))}, stepping back " +
             $"now {!stopped}");
-        {
-            bool returnedAt170 = stopped;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.Reset:170", LogPace.Often,
-                    $"MountSteering.Reset: returns {returnedAt170} (line 170)");
-            }
-
-            return returnedAt170;
-        }
+        return stopped;
     }
 
     private static void SetBack(MountSteerState state, bool back)
@@ -317,15 +281,6 @@ internal static class MountSteering
             ModLog.Every("MountSteering.Name", LogPace.Often, $"MountSteering.Name(mount={mount})");
         }
 
-        {
-            string returnedAt269 = mount != null ? $"{mount.m_name} ({mount.GetInstanceID()})" : "<none>";
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("MountSteering.Name:269", LogPace.Often,
-                    $"MountSteering.Name: returns {returnedAt269} (line 269)");
-            }
-
-            return returnedAt269;
-        }
+        return mount != null ? $"{mount.m_name} ({mount.GetInstanceID()})" : "<none>";
     }
 }
