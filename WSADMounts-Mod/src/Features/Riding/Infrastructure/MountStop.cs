@@ -48,16 +48,7 @@ internal static class MountStop
                     $"ground {mount.IsOnGround()})");
             }
 
-            {
-                bool returnedAt49 = hold;
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountStop.Hold:49", LogPace.Often,
-                        $"MountStop.Hold: returns {returnedAt49} (line 49)");
-                }
-
-                return returnedAt49;
-            }
+            return hold;
         }
 
         Vector3 before = mount.GetVelocity();

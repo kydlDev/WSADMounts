@@ -218,17 +218,12 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.Old(c={RuleLog.Shown(c)}, pairs={sectionAndKey.Length / PairSize})");
         }
 
-        // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
-        // way)
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-        var dict = orphans?.GetValue(c, null) as IDictionary;
+        IDictionary dict = OrphanedEntries(c);
         bool found = false;
         bool value = true;
         for (int i = 0; dict != null && !found && i + 1 < sectionAndKey.Length; i += PairSize)
         {
-            var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
-            found = dict.Contains(def) && bool.TryParse((dict[def] as string ?? string.Empty).Trim(), out value);
+            found = TryOrphan(dict, sectionAndKey[i], sectionAndKey[i + 1], out value);
         }
 
         bool result = !found || value;
@@ -237,14 +232,36 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.Old: returns {result} (orphan found {found})");
         }
 
-        {
-            bool returnedAt216 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModSettings.Old: returns {returnedAt216} (line 216)");
-            }
+        return result;
+    }
 
-            return returnedAt216;
+    // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same way)
+    private static IDictionary OrphanedEntries(ConfigFile c)
+    {
+        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
+            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        var dict = orphans?.GetValue(c, null) as IDictionary;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSettings.OrphanedEntries: returns {RuleLog.Shown(dict)}");
         }
+
+        return dict;
+    }
+
+    // One (section, key) pair: found when the orphan list holds it as a bool, which is then given back in value
+    private static bool TryOrphan(IDictionary dict, string section, string key, out bool value)
+    {
+        var def = new ConfigDefinition(section, key);
+        bool parsed = true;
+        bool found = dict.Contains(def) && bool.TryParse((dict[def] as string ?? string.Empty).Trim(), out parsed);
+        value = parsed;
+
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSettings.TryOrphan({section}/{key}): returns {found}");
+        }
+
+        return found;
     }
 }

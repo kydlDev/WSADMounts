@@ -35,16 +35,7 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.HandMadeClipName({prefabName}) -> '{result}'");
         }
 
-        {
-            string returnedAt33 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.HandMadeClipName:33", LogPace.Often,
-                    $"BackwardWalkRules.HandMadeClipName: returns {returnedAt33} (line 33)");
-            }
-
-            return returnedAt33;
-        }
+        return result;
     }
 
     /// <summary>
@@ -70,16 +61,7 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.PickLook(style={style}, clip loaded={handMadeClipLoaded}) -> {result}");
         }
 
-        {
-            BackStepLook returnedAt58 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.PickLook:58", LogPace.Often,
-                    $"BackwardWalkRules.PickLook: returns {returnedAt58} (line 58)");
-            }
-
-            return returnedAt58;
-        }
+        return result;
     }
 
     /// <summary>
@@ -105,16 +87,7 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.PlaybackRate({look}, factor {backStepFactor:0.##}) -> {result:0.##}");
         }
 
-        {
-            float returnedAt83 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.PlaybackRate:83", LogPace.Often,
-                    $"BackwardWalkRules.PlaybackRate: returns {returnedAt83} (line 83)");
-            }
-
-            return returnedAt83;
-        }
+        return result;
     }
 
     /// <summary>
@@ -149,16 +122,7 @@ internal static class BackwardWalkRules
                 $"-> {result}");
         }
 
-        {
-            int returnedAt117 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.PickWalkClip:117", LogPace.Often,
-                    $"BackwardWalkRules.PickWalkClip: returns {returnedAt117} (line 117)");
-            }
-
-            return returnedAt117;
-        }
+        return result;
     }
 
     /// <summary>
@@ -184,16 +148,7 @@ internal static class BackwardWalkRules
                 $"in {clipLength:0.###} s -> {result:0.###}");
         }
 
-        {
-            float returnedAt143 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.NextPhase:143", LogPace.Often,
-                    $"BackwardWalkRules.NextPhase: returns {returnedAt143} (line 143)");
-            }
-
-            return returnedAt143;
-        }
+        return result;
     }
 
     /// <summary>"Lox(Clone)" -> "Lox".</summary>
@@ -207,16 +162,7 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.PrefabName: {name} -> {result}");
         }
 
-        {
-            string returnedAt157 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.PrefabName:157", LogPace.Often,
-                    $"BackwardWalkRules.PrefabName: returns {returnedAt157} (line 157)");
-            }
-
-            return returnedAt157;
-        }
+        return result;
     }
 
     private static bool IsCopyOfWalk(string lowerName)
@@ -230,16 +176,7 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.IsCopyOfWalk({lowerName}) -> {result}");
         }
 
-        {
-            bool returnedAt171 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.IsCopyOfWalk:171", LogPace.Often,
-                    $"BackwardWalkRules.IsCopyOfWalk: returns {returnedAt171} (line 171)");
-            }
-
-            return returnedAt171;
-        }
+        return result;
     }
 
     private static bool IsCopySuffix(string rest)
@@ -252,15 +189,6 @@ internal static class BackwardWalkRules
             RuleLog.Verbose($"BackwardWalkRules.IsCopySuffix({rest}) -> {result}");
         }
 
-        {
-            bool returnedAt184 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("BackwardWalkRules.IsCopySuffix:184", LogPace.Often,
-                    $"BackwardWalkRules.IsCopySuffix: returns {returnedAt184} (line 184)");
-            }
-
-            return returnedAt184;
-        }
+        return result;
     }
 }

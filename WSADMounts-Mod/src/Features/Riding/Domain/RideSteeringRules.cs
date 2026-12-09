@@ -87,15 +87,7 @@ internal static class RideSteeringRules
                 $"- input {RuleLog.Shown(input)} -> {RuleLog.Shown(result)}");
         }
 
-        {
-            RideCommand returnedAt85 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"RideSteeringRules.Decide: returns {returnedAt85} (line 85)");
-            }
-
-            return returnedAt85;
-        }
+        return result;
         // Stryker restore all
     }
 
@@ -116,15 +108,7 @@ internal static class RideSteeringRules
                 $"autoRunPressed={input.AutoRunPressed})");
         }
 
-        {
-            bool returnedAt106 = next;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"RideSteeringRules.Cruising: returns {returnedAt106} (line 106)");
-            }
-
-            return returnedAt106;
-        }
+        return next;
     }
 
     /// <summary>
@@ -150,15 +134,7 @@ internal static class RideSteeringRules
                 $"back={back} (moveZ {input.MoveZ:0.##} vs -{BackThreshold})");
         }
 
-        {
-            RideCommand returnedAt132 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"RideSteeringRules.WithMove: returns {returnedAt132} (line 132)");
-            }
-
-            return returnedAt132;
-        }
+        return result;
     }
 
     /// <summary>
@@ -176,15 +152,7 @@ internal static class RideSteeringRules
                 $"moveZ {moveZ:0.##})");
         }
 
-        {
-            bool returnedAt150 = next;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"RideSteeringRules.BackLatch: returns {returnedAt150} (line 150)");
-            }
-
-            return returnedAt150;
-        }
+        return next;
     }
 
     /// <summary>No direction is held: cruise, run ahead, turn in place or stop, in that order.</summary>
@@ -215,14 +183,6 @@ internal static class RideSteeringRules
                 $"-> {result.Reason}");
         }
 
-        {
-            RideCommand returnedAt181 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Verbose($"RideSteeringRules.NoMove: returns {returnedAt181} (line 181)");
-            }
-
-            return returnedAt181;
-        }
+        return result;
     }
 }

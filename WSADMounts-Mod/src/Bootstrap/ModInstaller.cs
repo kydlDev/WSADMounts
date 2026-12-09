@@ -75,15 +75,7 @@ internal sealed class ModInstaller
             ModLog.Verbose($"ModInstaller.Refresh: returns {r.IsSuccess}");
         }
 
-        {
-            bool returnedAt76 = r.IsSuccess;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModInstaller.Refresh: returns {returnedAt76} (line 76)");
-            }
-
-            return returnedAt76;
-        }
+        return r.IsSuccess;
     }
 
     /// <summary>Mod unload. Expected outcome: true when every feature stopped and the hub page is gone.</summary>
@@ -108,15 +100,7 @@ internal sealed class ModInstaller
                 $"ModInstaller.Uninstall: returns {result} (features stopped {r.IsSuccess}, hub page gone {gone})");
         }
 
-        {
-            bool returnedAt101 = result;
-            if (RuleLog.IsOn())
-            {
-                ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt101} (line 101)");
-            }
-
-            return returnedAt101;
-        }
+        return result;
     }
 
     private void Add(IFeature feature)

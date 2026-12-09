@@ -35,16 +35,7 @@ internal static class RideTuningRules
                 $"RideTuningRules.Tune: own {RuleLog.Shown(own)}, {RuleLog.Shown(factors)} -> {RuleLog.Shown(result)}");
         }
 
-        {
-            RideTuning returnedAt36 = result;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("RideTuningRules.Tune:36", LogPace.Often,
-                    $"RideTuningRules.Tune: returns {returnedAt36} (line 36)");
-            }
-
-            return returnedAt36;
-        }
+        return result;
     }
 
     /// <summary>
@@ -63,16 +54,7 @@ internal static class RideTuningRules
                 $"RideTuningRules.HoldStill(ridden={ridden}, stop={stopCommand}, onGround={onGround}) -> {hold}");
         }
 
-        {
-            bool returnedAt55 = hold;
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("RideTuningRules.HoldStill:55", LogPace.Often,
-                    $"RideTuningRules.HoldStill: returns {returnedAt55} (line 55)");
-            }
-
-            return returnedAt55;
-        }
+        return hold;
     }
 
     // Stryker disable once Equality : a factor of exactly 0 stays 0 whether it is compared with "<" or "<="
