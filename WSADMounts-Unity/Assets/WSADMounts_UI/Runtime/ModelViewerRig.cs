@@ -133,13 +133,7 @@ internal sealed class ModelViewerRig : IModelScene
             return false;
         }
 
-        if (_model != null)
-        {
-            _model.SetActive(false);
-            Object.Destroy(_model);
-            _model = null;
-        } // inactive now: Destroy only happens at the frame's end
-
+        DropModel();
         _modelId = modelId;
         if (string.IsNullOrEmpty(modelId))
         {
@@ -147,17 +141,7 @@ internal sealed class ModelViewerRig : IModelScene
             return false;
         }
 
-        GameObject model = null;
-        Log("ModelViewerRig: making the model '" + modelId + "'");
-        try
-        {
-            model = _makeModel != null ? _makeModel(modelId) : null;
-        }
-        catch (Exception e)
-        {
-            Log("ModelViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
-        }
-
+        GameObject model = MakeModel(modelId);
         if (model == null)
         {
             Log("ModelViewerRig: no model for '" + modelId + "' (model maker gave null)");
@@ -180,21 +164,7 @@ internal sealed class ModelViewerRig : IModelScene
         Vector3 local = raw.size;
         // the longest side across the view (world X): Y-long models turn -90 deg around Z (top to the right), Z-long
         // ones 90 deg around Y
-        Quaternion lay = Quaternion.identity;
-        string axis = "X";
-        bool yLongest = local.y >= local.x && local.y >= local.z;
-        if (yLongest)
-        {
-            lay = Quaternion.Euler(0f, 0f, -QuarterTurn);
-            axis = "Y";
-        }
-
-        if (!yLongest && local.z >= local.x && local.z >= local.y)
-        {
-            lay = Quaternion.Euler(0f, QuarterTurn, 0f);
-            axis = "Z";
-        }
-
+        Quaternion lay = LayRotation(local, out string axis);
         _model.transform.localRotation = lay;
         Bounds laid = WorldBounds(_model);
         _model.transform.position -=
@@ -309,6 +279,56 @@ internal sealed class ModelViewerRig : IModelScene
         Log("ModelViewerRig: disposed after " + _renders + " render(s)");
     }
 
+    // Takes the shown model away (inactive at once: Destroy only happens at the frame's end).
+    private void DropModel()
+    {
+        if (_model != null)
+        {
+            _model.SetActive(false);
+            Object.Destroy(_model);
+            _model = null;
+        }
+    }
+
+    // The model from the maker, or null when there is none or the maker failed (the failure is logged).
+    private GameObject MakeModel(string modelId)
+    {
+        GameObject model = null;
+        Log("ModelViewerRig: making the model '" + modelId + "'");
+        try
+        {
+            model = _makeModel != null ? _makeModel(modelId) : null;
+        }
+        catch (Exception e)
+        {
+            Log("ModelViewerRig: making the model '" + modelId + "' failed: " + e.GetType().Name + ": " + e.Message);
+        }
+
+        return model;
+    }
+
+    // The turn that lays the longest side across the view (world X): Y-long models turn -90 deg around Z, Z-long ones
+    // 90 deg around Y. `axis` names the longest side.
+    private static Quaternion LayRotation(Vector3 local, out string axis)
+    {
+        Quaternion lay = Quaternion.identity;
+        axis = "X";
+        bool yLongest = local.y >= local.x && local.y >= local.z;
+        if (yLongest)
+        {
+            lay = Quaternion.Euler(0f, 0f, -QuarterTurn);
+            axis = "Y";
+        }
+
+        if (!yLongest && local.z >= local.x && local.z >= local.y)
+        {
+            lay = Quaternion.Euler(0f, QuarterTurn, 0f);
+            axis = "Z";
+        }
+
+        return lay;
+    }
+
     private void AddLight(Transform parent, string name, Vector3 euler, float intensity)
     {
         var go = new GameObject(name);
@@ -388,25 +408,7 @@ internal sealed class ModelViewerRig : IModelScene
         bool fog = RenderSettings.fog;
         try
         {
-            // intensities read every render: ViewerSettings can change while the view is open (Tunables in game)
-            if (_lights.Count > 0 && _lights[0] != null)
-            {
-                _lights[0].intensity = _settings.KeyLight;
-            }
-
-            if (_lights.Count > 1 && _lights[1] != null)
-            {
-                _lights[1].intensity = _settings.FillLight;
-            }
-
-            for (int i = 0; i < _lights.Count; i++)
-            {
-                if (_lights[i] != null)
-                {
-                    _lights[i].enabled = true;
-                }
-            }
-
+            SwitchLightsOn();
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight =
                 new Color(_settings.Ambient, _settings.Ambient * WarmGreen,
@@ -417,19 +419,7 @@ internal sealed class ModelViewerRig : IModelScene
         }
         finally
         {
-            int stillOn = 0;
-            for (int i = 0; i < _lights.Count; i++)
-            {
-                if (_lights[i] != null)
-                {
-                    _lights[i].enabled = false;
-                    if (_lights[i].enabled)
-                    {
-                        stillOn++;
-                    }
-                }
-            }
-
+            int stillOn = SwitchLightsOff();
             float now = Time.realtimeSinceStartup;
             if (now - _lastLightLog >= LightLogSeconds)
             {
@@ -444,6 +434,44 @@ internal sealed class ModelViewerRig : IModelScene
             RenderSettings.ambientIntensity = intensity;
             RenderSettings.fog = fog;
         }
+    }
+
+    // Intensities are read every render: ViewerSettings can change while the view is open (Tunables in game).
+    private void SwitchLightsOn()
+    {
+        if (_lights.Count > 0 && _lights[0] != null)
+        {
+            _lights[0].intensity = _settings.KeyLight;
+        }
+
+        if (_lights.Count > 1 && _lights[1] != null)
+        {
+            _lights[1].intensity = _settings.FillLight;
+        }
+
+        foreach (Light light in _lights)
+        {
+            if (light != null)
+            {
+                light.enabled = true;
+            }
+        }
+    }
+
+    // Switches the lights off again; gives how many are still on (expect 0).
+    private int SwitchLightsOff()
+    {
+        int stillOn = 0;
+        foreach (Light light in _lights)
+        {
+            if (light != null)
+            {
+                light.enabled = false;
+                stillOn += light.enabled ? 1 : 0;
+            }
+        }
+
+        return stillOn;
     }
 
     private static string F(float v)
