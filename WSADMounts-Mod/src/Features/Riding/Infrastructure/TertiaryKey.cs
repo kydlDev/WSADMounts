@@ -3,6 +3,7 @@
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
+using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 
@@ -28,6 +29,17 @@ internal static class TertiaryKey
         if (active && ModSettings.TertiaryAttackKey.Value.IsDown())
         {
             Pending = true;
+            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down, " +
+                           "press remembered for the next control frame");
+        }
+        else if (!active && ModSettings.TertiaryAttackKey != null && RidingFeature.AttackOn &&
+                 ModSettings.TertiaryAttackKey.Value.IsDown())
+        {
+            // a press that is not used: says why (own-keys style off, or no saddle controller this frame)
+            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down but " +
+                           $"is ignored (own-keys style {RidingFeature.AttackStyle == MountAttackStyle.OwnKeys}, " +
+                           $"local player {Player.m_localPlayer != null}, " +
+                           $"controller {Player.m_localPlayer?.GetDoodadController()})");
         }
 
         if (!active)

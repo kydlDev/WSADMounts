@@ -1,0 +1,89 @@
+{
+  "name": "ride-attack-moving-moose",
+  "description": "user 2026-12-09: the third attack did nothing while the mount moved (Cycle style): the Moose walks on and attack = Horns, secondary = Hooves, secondary again = Horn sweep must all start",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "pressKey",
+      "button": "AutoRun",
+      "frames": 12
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mark",
+      "expect": "marked"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "forward",
+        "min": 1
+      },
+      "expect": "ok",
+      "label": "the mount is walking (auto-run) while the attacks are pressed"
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "Attack",
+      "expect": "LightAttack started moose_horns",
+      "label": "moving: attack = Horns"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "HeavyAttack started moose_hooves",
+      "label": "moving: secondary = Hooves"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "HeavyAttack started moose_horns_sweep",
+      "label": "moving: secondary again = Horn sweep (third attack)"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

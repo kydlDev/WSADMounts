@@ -1,0 +1,115 @@
+{
+  "name": "ride-attack-ownkeys-moving-moose",
+  "description": "user 2026-12-09: the third attack (Tertiary Attack Key, own keys) did nothing while the mount moved, it had to stand still. The Moose walks on (auto-run) and every attack key must still start its attack: Horns, Hooves, Horn sweep",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "General/Mount Attack Keys": "OwnKeys"
+      }
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "pressKey",
+      "button": "AutoRun",
+      "frames": 12
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mark",
+      "expect": "marked"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "forward",
+        "min": 1
+      },
+      "expect": "ok",
+      "label": "the Moose is walking (auto-run) while the attacks are pressed"
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "Attack",
+      "expect": "LightAttack started moose_horns",
+      "label": "moving: attack = Horns"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "SecondaryAttack started moose_hooves",
+      "label": "moving: secondary attack = Hooves"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.tertiaryPress",
+      "expect": "pressed",
+      "label": "moving: the Tertiary Attack Key goes down"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "TertiaryAttack started moose_horns_sweep",
+      "label": "moving: the third attack (Horn sweep) started"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "forward",
+        "min": 1
+      },
+      "expect": "ok",
+      "label": "the Moose was still walking the whole time"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

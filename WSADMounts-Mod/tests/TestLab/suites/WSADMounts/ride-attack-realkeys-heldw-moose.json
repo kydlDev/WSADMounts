@@ -1,0 +1,135 @@
+{
+  "name": "ride-attack-realkeys-heldw-moose",
+  "description": "user 2026-12-09: W held, then the real attack / secondary attack buttons (the game input path): Horns, Hooves, Horn sweep (third attack) all start",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideInput",
+      "args": {
+        "x": 0,
+        "z": 1,
+        "seconds": 25,
+        "run": false
+      },
+      "expect": "armed",
+      "label": "W is held down for 25 s"
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mark",
+      "expect": "marked"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.moved",
+      "args": {
+        "dir": "forward",
+        "min": 1
+      },
+      "expect": "ok",
+      "label": "W is still held and the mount walks"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction"
+    },
+    {
+      "do": "pressKey",
+      "button": "Attack",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "LightAttack started moose_horns",
+      "label": "W held, real Attack button: Horns"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction"
+    },
+    {
+      "do": "pressKey",
+      "button": "SecondaryAttack",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "HeavyAttack started moose_hooves",
+      "label": "W held, real Secondary button: Hooves"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction"
+    },
+    {
+      "do": "pressKey",
+      "button": "SecondaryAttack",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "HeavyAttack started moose_horns_sweep",
+      "label": "W held, real Secondary again: Horn sweep"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}
