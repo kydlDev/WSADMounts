@@ -1,7 +1,9 @@
 // TertiaryKey.cs - the mod's own Tertiary Attack Key
 
 using System.Collections.Generic;
+using BepInEx.Configuration;
 using KydlCore.Common;
+using UnityEngine;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
@@ -15,6 +17,8 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// </summary>
 internal static class TertiaryKey
 {
+    private static bool _heldRaw, _heldGame;
+
     /// <summary>A press is remembered and not used yet (the patch returns at once without a press).</summary>
     internal static bool Pending { get; private set; }
 
@@ -60,8 +64,6 @@ internal static class TertiaryKey
         return result;
     }
 
-    private static bool _heldRaw, _heldGame;
-
     /// <summary>
     ///     Reads the key's HELD state from Unity's raw input and from the game's own input (ZInput) every frame and
     ///     finds the press as the change from not held to held, as the game does for its own attack buttons (user
@@ -70,21 +72,21 @@ internal static class TertiaryKey
     ///     <paramref name="source" /> says which state saw it. A key already held when the ride starts is not a press
     ///     (<paramref name="track" /> only, while no ride is active).
     /// </summary>
-    private static bool KeyDown(BepInEx.Configuration.KeyboardShortcut shortcut, bool track, out string source)
+    private static bool KeyDown(KeyboardShortcut shortcut, bool track, out string source)
     {
         source = "";
-        UnityEngine.KeyCode key = shortcut.MainKey;
-        if (key == UnityEngine.KeyCode.None)
+        KeyCode key = shortcut.MainKey;
+        if (key == KeyCode.None)
         {
             ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare, $"KeyDown: returns false, key {key} is not set");
             return false;
         }
 
-        bool raw = UnityEngine.Input.GetKey(key), game = ZInput.GetKey(key, false);
+        bool raw = Input.GetKey(key), game = ZInput.GetKey(key, false);
         bool rawDown = shortcut.IsDown(), gameDown = ZInput.GetKeyDown(key, false);
-        foreach (UnityEngine.KeyCode modifier in shortcut.Modifiers)
+        foreach (KeyCode modifier in shortcut.Modifiers)
         {
-            bool held = UnityEngine.Input.GetKey(modifier) || ZInput.GetKey(modifier, false);
+            bool held = Input.GetKey(modifier) || ZInput.GetKey(modifier, false);
             raw = raw && held;
             game = game && held;
             rawDown = rawDown && held;
