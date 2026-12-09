@@ -4,7 +4,7 @@
   "requireMods": [
     {
       "guid": "com.kydldev.WSADMounts",
-      "minVersion": "1.0.4"
+      "minVersion": "1.0.5"
     },
     {
       "guid": "com.kydldev.KydlCore",
@@ -154,6 +154,15 @@
     "ride-attack-lox",
     "ride-attack-moose",
     "ride-attack-ownkeys-moose",
+    "ride-attack-moving-moose",
+    "ride-attack-moving-asksvin",
+    "ride-attack-ownkeys-moving-moose",
+    "ride-attack-heldw-moose",
+    "ride-attack-heldw-asksvin",
+    "ride-attack-heldw-ownkeys-moose",
+    "ride-attack-realkeys-heldw-moose",
+    "ride-attack-key-heldw-moose",
+    "ride-attack-key-standing-moose",
     "ride-attack-asksvin",
     "ride-attack-off",
     "ride-sprint",
