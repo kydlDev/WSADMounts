@@ -13,6 +13,8 @@
 ### Testing
 - Unit tests: 163 passed.
 - Integration tests: 75 passed.
+- TestLab tests (in game with DrakesTestLab): the full suite of 43 tests per run, run 3 times in a row on the release build, all green (the new one checks the `OwnKeys` attack style on the Moose).
+- Visual tests: 0 (no icon or view changed).
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 96.8% of the mutants are caught by the tests.
 - Performance benchmarks (BenchmarkDotNet): 6, no allocations.
 - Static analysis (SonarQube): no Medium or High issues.
