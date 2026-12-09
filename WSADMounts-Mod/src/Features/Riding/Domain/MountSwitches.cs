@@ -1,7 +1,5 @@
 // MountSwitches.cs - the player's switches that decide the mount actions
 
-using System;
-using System.Collections.Generic;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -11,7 +9,7 @@ namespace WSADMounts.Features.Riding.Domain;
 ///     Enable Mount Jump, Enable Mount Attack and Enable Custom Controls (dodge never dismounts while the custom
 ///     controls are on), plus [General] Mount Attack Keys.
 /// </summary>
-internal readonly struct MountSwitches : IEquatable<MountSwitches>
+internal readonly record struct MountSwitches
 {
     internal MountSwitches(bool jump, bool attack, bool controls, MountAttackStyle attackStyle = MountAttackStyle.Cycle)
     {
@@ -39,53 +37,6 @@ internal readonly struct MountSwitches : IEquatable<MountSwitches>
 
     /// <summary>How the keys of a mount with several attacks work.</summary>
     internal MountAttackStyle AttackStyle { get; }
-
-    /// <summary>Same values in every field (value equality).</summary>
-    public bool Equals(MountSwitches other)
-    {
-        bool same = EqualityComparer<bool>.Default.Equals(JumpOn, other.JumpOn) &&
-                    EqualityComparer<bool>.Default.Equals(AttackOn, other.AttackOn) &&
-                    EqualityComparer<bool>.Default.Equals(ControlsOn, other.ControlsOn) &&
-                    EqualityComparer<MountAttackStyle>.Default.Equals(AttackStyle, other.AttackStyle);
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Every("MountSwitches.Equals", LogPace.Often,
-                $"MountSwitches.Equals: {same} (this={this}, other={other})");
-        }
-
-        return same;
-    }
-
-    public override bool Equals(object obj)
-    {
-        bool same = obj is MountSwitches other && Equals(other);
-        if (RuleLog.IsOn())
-        {
-            RuleLog.Every("MountSwitches.Equals(object)", LogPace.Often,
-                $"MountSwitches.Equals(object): {same} (obj={obj})");
-        }
-
-        return same;
-    }
-
-    public override int GetHashCode()
-    {
-        unchecked
-        {
-            int hash = 17;
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(JumpOn);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(AttackOn);
-            hash = hash * 31 + EqualityComparer<bool>.Default.GetHashCode(ControlsOn);
-            hash = hash * 31 + EqualityComparer<MountAttackStyle>.Default.GetHashCode(AttackStyle);
-            if (RuleLog.IsOn())
-            {
-                RuleLog.Every("MountSwitches.GetHashCode", LogPace.Often,
-                    $"MountSwitches.GetHashCode: {hash} (this={this})");
-            }
-
-            return hash;
-        }
-    }
 
     public override string ToString()
     {
