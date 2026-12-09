@@ -65,6 +65,8 @@ internal readonly struct RideFactors : IEquatable<RideFactors>
         return speeds && others;
     }
 
+    private const float SameWithin = 0.00001f;
+
     // A range, not exact float equality (Sonar S1244): factors closer than this are the same setting. Stryker disable
     // once Equality : a difference of exactly 0.00001 is neither a real setting change nor reachable from the config
     // (steps are 0.01 or more)
@@ -75,7 +77,7 @@ internal readonly struct RideFactors : IEquatable<RideFactors>
             RuleLog.Every("RideFactors.Near", LogPace.Often, $"RideFactors.Near(a={a}, b={b})");
         }
 
-        return Math.Abs(a - b) < 0.00001f;
+        return Math.Abs(a - b) < SameWithin;
     }
 
     /// <summary>Same values in every field (value equality).</summary>

@@ -33,19 +33,25 @@ internal static class SadleUpdateRidingPatch
             __result = true;
         }
 
-        bool backing = __result && MountSteering.AnyBacking && ___m_character != null;
-        MountSteerState state = backing && MountSteering.IsBacking(___m_character)
-            ? MountSteering.Find(__instance)
-            : null;
+        ModLog.Every("SadleUpdateRidingPatch.Postfix", LogPace.Often,
+            $"SadleUpdateRidingPatch.Postfix: ridden {ridden}, riding {__result}, mount {___m_character}");
+        ApplyBackStep(__instance, ___m_character, __result);
+    }
+
+    /// <summary>The back step of a mount whose rider holds back (the game walks every other mount).</summary>
+    private static void ApplyBackStep(Sadle saddle, Character mount, bool riding)
+    {
+        bool backing = riding && MountSteering.AnyBacking && mount != null;
+        MountSteerState state = backing && MountSteering.IsBacking(mount) ? MountSteering.Find(saddle) : null;
         if (state != null)
         {
-            StepBack(___m_character, state);
+            StepBack(mount, state);
         }
 
         if (state == null && ModLog.IsDue("SadleUpdateRidingPatch.vanilla", LogPace.Rare))
         {
             ModLog.Verbose(
-                $"SadleUpdateRidingPatch: no back step (riding {__result}, any mount " +
+                $"SadleUpdateRidingPatch: no back step (riding {riding}, any mount " +
                 $"backing {MountSteering.AnyBacking}) - the game walks the mount");
         }
     }
