@@ -1,4 +1,5 @@
 // ViewerOrbit.cs - where the viewer camera looks from
+
 using System;
 using System.Globalization;
 
@@ -40,7 +41,7 @@ internal sealed class ViewerOrbit
     /// <summary>True when two view values differ by more than rounding noise (a NaN always differs).</summary>
     private static bool Differs(float a, float b)
     {
-        return !(Math.Abs(a - b) <= 1e-6f);
+        return !(Math.Abs(a - b) <= Tiny);
     }
 
     /// Back to the default view (start yaw / pitch, zoom 1, no pan). Expected outcome: returns whether anything

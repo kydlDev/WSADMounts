@@ -1,4 +1,5 @@
 // RideCommand.cs - the steering rule's answer for one control tick: facing, move direction and speed
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -22,7 +23,7 @@ internal readonly struct RideCommand
         Cruising = cruising;
         Reason = reason;
 
-        if (RuleLog.Due("RideCommand.ctor", 2d))
+        if (RuleLog.Due("RideCommand.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"RideCommand: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -62,7 +63,7 @@ internal readonly struct RideCommand
             $"cruising={Cruising}";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideCommand.ToString", 2d, $"RideCommand.ToString: {text}");
+            RuleLog.Every("RideCommand.ToString", LogPace.Often, $"RideCommand.ToString: {text}");
         }
 
         return text;

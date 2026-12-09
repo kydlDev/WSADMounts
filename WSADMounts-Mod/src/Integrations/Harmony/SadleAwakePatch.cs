@@ -1,6 +1,8 @@
 // SadleAwakePatch.cs - a saddled mount loaded on this client
+
 using HarmonyLib;
 using KydlCore.Common;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
@@ -17,7 +19,7 @@ internal static class SadleAwakePatch
         BackwardWalkSync.Register();
         JumpSync.Register();
         BackwardWalkSync.ApplyFromZdo(___m_character);
-        ModLog.Every("SadleAwakePatch", 10d,
+        ModLog.Every("SadleAwakePatch", LogPace.Rare,
             $"SadleAwakePatch: saddle of {(___m_character != null ? ___m_character.m_name : "<none>")} loaded");
     }
 }

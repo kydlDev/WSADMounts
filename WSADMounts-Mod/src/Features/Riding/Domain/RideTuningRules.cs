@@ -1,4 +1,5 @@
 // RideTuningRules.cs - the movement values a ridden mount gets
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -38,7 +39,8 @@ internal static class RideTuningRules
             RideTuning returnedAt36 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("RideTuningRules.Tune:36", 2d, $"RideTuningRules.Tune: returns {returnedAt36} (line 36)");
+                RuleLog.Every("RideTuningRules.Tune:36", LogPace.Often,
+                    $"RideTuningRules.Tune: returns {returnedAt36} (line 36)");
             }
 
             return returnedAt36;
@@ -55,7 +57,7 @@ internal static class RideTuningRules
     {
         bool hold = ridden && stopCommand && onGround;
         // Stryker disable once all : only decides whether the debug line is written
-        if (RuleLog.Due("RideTuningRules.HoldStill", 2d))
+        if (RuleLog.Due("RideTuningRules.HoldStill", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideTuningRules.HoldStill(ridden={ridden}, stop={stopCommand}, onGround={onGround}) -> {hold}");
@@ -65,7 +67,7 @@ internal static class RideTuningRules
             bool returnedAt55 = hold;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("RideTuningRules.HoldStill:55", 2d,
+                RuleLog.Every("RideTuningRules.HoldStill:55", LogPace.Often,
                     $"RideTuningRules.HoldStill: returns {returnedAt55} (line 55)");
             }
 
@@ -78,14 +80,15 @@ internal static class RideTuningRules
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideTuningRules.NotNegative", 2d, $"RideTuningRules.NotNegative(factor={factor})");
+            RuleLog.Every("RideTuningRules.NotNegative", LogPace.Often,
+                $"RideTuningRules.NotNegative(factor={factor})");
         }
 
         {
             float returnedAt62 = factor < 0f ? 0f : factor;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("RideTuningRules.NotNegative:62", 2d,
+                RuleLog.Every("RideTuningRules.NotNegative:62", LogPace.Often,
                     $"RideTuningRules.NotNegative: returns {returnedAt62} (line 62)");
             }
 

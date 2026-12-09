@@ -1,4 +1,5 @@
 // RideTuning.cs - the movement values of a mount that the ride feel changes
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -20,7 +21,7 @@ internal readonly struct RideTuning
         RunStaminaDrain = runStaminaDrain;
         JumpForce = jumpForce;
 
-        if (RuleLog.Due("RideTuning.ctor", 2d))
+        if (RuleLog.Due("RideTuning.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"RideTuning: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -55,7 +56,7 @@ internal readonly struct RideTuning
             $"run={RunSpeed:0.##} m/s drain={RunStaminaDrain:0.##}/s jump={JumpForce:0.##} m/s";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideTuning.ToString", 2d, $"RideTuning.ToString: {text}");
+            RuleLog.Every("RideTuning.ToString", LogPace.Often, $"RideTuning.ToString: {text}");
         }
 
         return text;

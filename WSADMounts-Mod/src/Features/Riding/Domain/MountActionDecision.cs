@@ -1,4 +1,5 @@
 // MountActionDecision.cs - the mount-action rule's answer: what the mount does and which presses to hide
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -22,7 +23,7 @@ internal readonly struct MountActionDecision
         Reason = reason;
         TakeTertiary = takeTertiary;
 
-        if (RuleLog.Due("MountActionDecision.ctor", 2d))
+        if (RuleLog.Due("MountActionDecision.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"MountActionDecision: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -64,7 +65,7 @@ internal readonly struct MountActionDecision
             $"tertiary={TakeTertiary}) reason={Reason}";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("MountActionDecision.ToString", 2d, $"MountActionDecision.ToString: {text}");
+            RuleLog.Every("MountActionDecision.ToString", LogPace.Often, $"MountActionDecision.ToString: {text}");
         }
 
         return text;

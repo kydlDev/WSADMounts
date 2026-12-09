@@ -1,4 +1,5 @@
 // BackwardWalkPlayer.cs - shows a back step
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
@@ -50,7 +51,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         {
             Phase = BackwardWalkRules.NextPhase(Phase, Time.deltaTime, Length, _rate);
             _clip.SetTime(Phase);
-            ModLog.Every("BackwardWalkPlayer.Update", 2d,
+            ModLog.Every("BackwardWalkPlayer.Update", LogPace.Often,
                 $"BackwardWalkPlayer: {name} {Look} clip {ClipName} at {Phase:0.00}/{Length:0.00} s " +
                 $"(rate {_rate:0.##})");
         }
@@ -63,7 +64,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         if (_graph.IsValid())
         {
             _graph.Evaluate(0f);
-            ModLog.Every("BackwardWalkPlayer.LateUpdate", 2d,
+            ModLog.Every("BackwardWalkPlayer.LateUpdate", LogPace.Often,
                 $"BackwardWalkPlayer.LateUpdate: {name} drew {ClipName} at {Phase:0.00}/{Length:0.00} s after the " +
                 $"game's animator ran (a pose written in Update is replaced by the animator, so the clip would " +
                 $"not show)");
@@ -98,7 +99,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
                 bool returnedAt96 = none;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("BackwardWalkPlayer.StartOn:96", 2d,
+                    ModLog.Every("BackwardWalkPlayer.StartOn:96", LogPace.Often,
                         $"BackwardWalkPlayer.StartOn: returns {returnedAt96} (line 96)");
                 }
 
@@ -128,7 +129,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             bool returnedAt117 = playing;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("BackwardWalkPlayer.StartOn:117", 2d,
+                ModLog.Every("BackwardWalkPlayer.StartOn:117", LogPace.Often,
                     $"BackwardWalkPlayer.StartOn: returns {returnedAt117} (line 117)");
             }
 
@@ -153,7 +154,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             bool returnedAt133 = player == null || !player.Playing;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("BackwardWalkPlayer.StopOn:133", 2d,
+                ModLog.Every("BackwardWalkPlayer.StopOn:133", LogPace.Often,
                     $"BackwardWalkPlayer.StopOn: returns {returnedAt133} (line 133)");
             }
 
@@ -202,7 +203,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         }
 
         int index = BackwardWalkRules.PickWalkClip(Names);
-        ModLog.Every("BackwardWalkPlayer.WalkClipOf", 10d, $"BackwardWalkPlayer: walk clip {index} of {clips.Length}");
+        ModLog.Every("BackwardWalkPlayer.WalkClipOf", LogPace.Rare,
+            $"BackwardWalkPlayer: walk clip {index} of {clips.Length}");
         return index >= 0 ? clips[index] : null;
     }
 

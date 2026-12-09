@@ -1,4 +1,5 @@
 // MountSwitches.cs - the player's switches that decide the mount actions
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -17,7 +18,7 @@ internal readonly struct MountSwitches
         ControlsOn = controls;
         AttackStyle = attackStyle;
 
-        if (RuleLog.Due("MountSwitches.ctor", 2d))
+        if (RuleLog.Due("MountSwitches.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"MountSwitches: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -42,7 +43,7 @@ internal readonly struct MountSwitches
                 $"jumpOn={JumpOn} attackOn={AttackOn} controlsOn={ControlsOn} attackStyle={AttackStyle}";
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MountSwitches.ToString:40", 2d,
+                RuleLog.Every("MountSwitches.ToString:40", LogPace.Often,
                     $"MountSwitches.ToString: returns {returnedAt40} (line 40)");
             }
 

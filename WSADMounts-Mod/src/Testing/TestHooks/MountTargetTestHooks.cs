@@ -1,4 +1,5 @@
 // MountTargetTestHooks.cs - testLab hooks for "the mount's attack really hits"
+
 using KydlCore.Common;
 using UnityEngine;
 
@@ -11,6 +12,9 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal static class MountTargetTestHooks
 {
+    /// <summary>The target stands this far above the ground (metres).</summary>
+    private const float SpawnLift = 0.1f;
+
     private static Character _target;
     private static float _targetStart;
     private static float _riderStart;
@@ -39,7 +43,7 @@ internal static class MountTargetTestHooks
         Vector3 at = mount.transform.position + forward * ahead;
         if (ZoneSystem.instance != null && ZoneSystem.instance.GetGroundHeight(at, out float h))
         {
-            at.y = h + 0.1f;
+            at.y = h + SpawnLift;
         }
 
         GameObject go = Object.Instantiate(source, at, Quaternion.LookRotation(-forward));

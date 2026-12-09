@@ -1,4 +1,5 @@
 // RuleLog.cs - debug logging for the pure code (Core and the features' Domain, PROJECT_RULES 8)
+
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -14,6 +15,9 @@ namespace WSADMounts.Core;
 /// </summary>
 public static class RuleLog
 {
+    private const double MillisPerSecond = 1000d;
+    private const int MaxShownLength = 160;
+
     private static readonly Dictionary<string, long> LastWritten = new();
     private static readonly Stopwatch Clock = Stopwatch.StartNew();
 
@@ -61,7 +65,7 @@ public static class RuleLog
         long now = Clock.ElapsedMilliseconds;
         lock (LastWritten)
         {
-            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * MillisPerSecond)
             {
                 return false;
             }
@@ -88,7 +92,7 @@ public static class RuleLog
         long now = Clock.ElapsedMilliseconds;
         lock (LastWritten)
         {
-            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * 1000d)
+            if (LastWritten.TryGetValue(key, out long last) && now - last < seconds * MillisPerSecond)
             {
                 return false;
             }
@@ -108,6 +112,8 @@ public static class RuleLog
     {
         string text = value == null ? "null" : value.ToString();
         text = text.Replace("\r\n", " | ").Replace("\n", " | ").Replace("\r", " | ").Replace("CHECK OFF", "CHECK_OFF");
-        return text.Length <= 160 ? text : text.Substring(0, 160) + "... (" + text.Length + " chars)";
+        return text.Length <= MaxShownLength
+            ? text
+            : text.Substring(0, MaxShownLength) + "... (" + text.Length + " chars)";
     }
 }

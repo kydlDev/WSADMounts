@@ -1,4 +1,5 @@
 // FaqRulesTests.cs - the mod ships at least 10 FAQ files (PROJECT_RULES 41)
+
 using System.IO;
 using System.Linq;
 using WSADMounts.Tests.Common;

@@ -1,4 +1,5 @@
 // MountStop.cs - instant stop of a ridden mount
+
 using System.Reflection;
 using HarmonyLib;
 using KydlCore.Common;
@@ -40,7 +41,7 @@ internal static class MountStop
         bool hold = RideTuningRules.HoldStill(true, stop, mount.IsOnGround());
         if (!hold)
         {
-            if (ModLog.IsDue("MountStop.moving", 5d))
+            if (ModLog.IsDue("MountStop.moving", LogPace.Seldom))
             {
                 ModLog.Verbose(
                     $"MountStop: {mount.m_name} not held (saddle speed {speed}, stop {stop}, on " +
@@ -51,7 +52,8 @@ internal static class MountStop
                 bool returnedAt49 = hold;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountStop.Hold:49", 2d, $"MountStop.Hold: returns {returnedAt49} (line 49)");
+                    ModLog.Every("MountStop.Hold:49", LogPace.Often,
+                        $"MountStop.Hold: returns {returnedAt49} (line 49)");
                 }
 
                 return returnedAt49;
@@ -68,14 +70,14 @@ internal static class MountStop
 
         ai?.StopMoving();
         mount.SetMoveDir(Vector3.zero);
-        ModLog.Every("MountStop.hold", 2d,
+        ModLog.Every("MountStop.hold", LogPace.Often,
             $"MountStop: {mount.m_name} held still (was {new Vector2(before.x, before.z).magnitude:0.00} m/s on the " +
             $"ground)");
         {
             bool returnedAt65 = hold;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountStop.Hold:65", 2d, $"MountStop.Hold: returns {returnedAt65} (line 65)");
+                ModLog.Every("MountStop.Hold:65", LogPace.Often, $"MountStop.Hold: returns {returnedAt65} (line 65)");
             }
 
             return returnedAt65;

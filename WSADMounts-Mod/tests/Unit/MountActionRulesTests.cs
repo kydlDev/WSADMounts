@@ -1,4 +1,5 @@
 // MountActionRulesTests.cs - what a rider's jump, attack, secondary and dodge press does
+
 using System;
 using WSADMounts.Features.Riding.Domain;
 

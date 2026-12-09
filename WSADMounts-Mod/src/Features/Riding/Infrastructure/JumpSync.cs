@@ -1,4 +1,5 @@
 // JumpSync.cs - tells every client that a mount jumps
+
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;
@@ -28,7 +29,7 @@ internal static class JumpSync
         }
 
         bool done = rpc != null && ReferenceEquals(rpc, _registered);
-        if (ModLog.IsDue("JumpSync.Register", 10d))
+        if (ModLog.IsDue("JumpSync.Register", LogPace.Rare))
         {
             ModLog.Verbose($"JumpSync.Register: {(rpc == null ? "no ZRoutedRpc yet" : "ok")} -> {done}");
         }
@@ -37,7 +38,8 @@ internal static class JumpSync
             bool returnedAt35 = done;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("JumpSync.Register:35", 2d, $"JumpSync.Register: returns {returnedAt35} (line 35)");
+                ModLog.Every("JumpSync.Register:35", LogPace.Often,
+                    $"JumpSync.Register: returns {returnedAt35} (line 35)");
             }
 
             return returnedAt35;

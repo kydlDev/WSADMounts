@@ -1,4 +1,5 @@
 // DetailsView.cs - detail blocks
+
 using System.Collections.Generic;
 using KydlCore.Ui;
 using UnityEngine.UIElements;
@@ -12,6 +13,9 @@ namespace WSADMounts.Ui;
 /// </summary>
 internal static class DetailsView
 {
+    /// <summary>The gap above and below a row (pixels).</summary>
+    private const int RowGap = 2;
+
     private const float LabelWidth = 210f; // px at the 1080p reference of the shared panel
     private const float ValueWidth = 140f;
 
@@ -83,8 +87,8 @@ internal static class DetailsView
         r.style.flexDirection = FlexDirection.Row;
         r.style.alignItems = Align.FlexStart;
         r.style.flexShrink = 0;
-        r.style.marginTop = 2;
-        r.style.marginBottom = 2;
+        r.style.marginTop = RowGap;
+        r.style.marginBottom = RowGap;
         return r;
     }
 

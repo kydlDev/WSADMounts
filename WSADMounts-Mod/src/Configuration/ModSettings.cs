@@ -1,4 +1,5 @@
 // ModSettings.cs - all settings of the mod: the player config (BepInEx entries) and the dev Tunables
+
 using System.Collections;
 using System.Reflection;
 using BepInEx.Configuration;
@@ -18,6 +19,9 @@ namespace WSADMounts.Configuration;
 /// </summary>
 internal static class ModSettings
 {
+    /// <summary>The (section, key) pairs of Old: two strings each.</summary>
+    private const int PairSize = 2;
+
     // [General] The player's own switch (user 2026-11-27, replaces D-010: no server sync): off = the mod is inert for
     // this player, mounts ride as in the normal game.
     public static ConfigEntry<bool> EnableMod;
@@ -204,7 +208,7 @@ internal static class ModSettings
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Verbose($"ModSettings.Old(c={RuleLog.Shown(c)}, pairs={sectionAndKey.Length / 2})");
+            ModLog.Verbose($"ModSettings.Old(c={RuleLog.Shown(c)}, pairs={sectionAndKey.Length / PairSize})");
         }
 
         // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same
@@ -214,7 +218,7 @@ internal static class ModSettings
         var dict = orphans?.GetValue(c, null) as IDictionary;
         bool found = false;
         bool value = true;
-        for (int i = 0; dict != null && !found && i + 1 < sectionAndKey.Length; i += 2)
+        for (int i = 0; dict != null && !found && i + 1 < sectionAndKey.Length; i += PairSize)
         {
             var def = new ConfigDefinition(sectionAndKey[i], sectionAndKey[i + 1]);
             found = dict.Contains(def) && bool.TryParse((dict[def] as string ?? string.Empty).Trim(), out value);

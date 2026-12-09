@@ -1,4 +1,5 @@
 // RideTuningRulesTests.cs - the movement values a ridden mount gets
+
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

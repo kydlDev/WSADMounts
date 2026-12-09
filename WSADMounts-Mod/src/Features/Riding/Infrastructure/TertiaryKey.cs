@@ -1,4 +1,5 @@
 // TertiaryKey.cs - the mod's own Tertiary Attack Key
+
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
@@ -34,7 +35,7 @@ internal static class TertiaryKey
         }
 
         bool result = Pending;
-        if (ModLog.IsDue("TertiaryKey.Poll", 10d))
+        if (ModLog.IsDue("TertiaryKey.Poll", LogPace.Rare))
         {
             ModLog.Verbose($"TertiaryKey.Poll: key active {active}, press remembered {result} (one sample every 10 s)");
         }
@@ -43,7 +44,8 @@ internal static class TertiaryKey
             bool returnedAt41 = result;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("TertiaryKey.Poll:41", 2d, $"TertiaryKey.Poll: returns {returnedAt41} (line 41)");
+                ModLog.Every("TertiaryKey.Poll:41", LogPace.Often,
+                    $"TertiaryKey.Poll: returns {returnedAt41} (line 41)");
             }
 
             return returnedAt41;

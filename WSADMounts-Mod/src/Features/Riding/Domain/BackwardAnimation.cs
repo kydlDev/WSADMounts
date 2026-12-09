@@ -1,4 +1,5 @@
 // BackwardAnimation.cs - how a mount looks while it walks backwards
+
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>

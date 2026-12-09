@@ -1,4 +1,5 @@
 // MountActionKind.cs - what a rider's button press makes the mount do
+
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>

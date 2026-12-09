@@ -1,6 +1,8 @@
 // PlayerSetControlsPatch.cs - rider side: replaces the game's player controls while the local player rides a saddle
+
 using HarmonyLib;
 using KydlCore.Common;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 using WSADMounts.Features.Riding.Infrastructure;
 
@@ -31,7 +33,7 @@ internal static class PlayerSetControlsPatch
             __instance.GetDoodadController() is Sadle saddle)
         {
             bool tertiary = TertiaryKey.Take();
-            if (ModLog.IsDue("PlayerSetControlsPatch.press", 5d))
+            if (ModLog.IsDue("PlayerSetControlsPatch.press", LogPace.Seldom))
             {
                 ModLog.Verbose(
                     $"PlayerSetControlsPatch: press while riding {saddle.name} (jump {jump}, attack {attack}, " +

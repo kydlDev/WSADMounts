@@ -1,4 +1,5 @@
 // JumpClipRules.cs - which mount has a hand-made jump clip and where the clip is during a jump
+
 using System;
 using WSADMounts.Core;
 
@@ -46,7 +47,7 @@ internal static class JumpClipRules
             string returnedAt44 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("JumpClipRules.ClipName:44", 2d,
+                RuleLog.Every("JumpClipRules.ClipName:44", LogPace.Often,
                     $"JumpClipRules.ClipName: returns {returnedAt44} (line 44)");
             }
 
@@ -108,7 +109,7 @@ internal static class JumpClipRules
             float returnedAt97 = next;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("JumpClipRules.NextTime:97", 2d,
+                RuleLog.Every("JumpClipRules.NextTime:97", LogPace.Often,
                     $"JumpClipRules.NextTime: returns {returnedAt97} (line 97)");
             }
 

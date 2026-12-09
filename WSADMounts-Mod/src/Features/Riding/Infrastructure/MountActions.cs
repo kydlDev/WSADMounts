@@ -1,4 +1,5 @@
 // MountActions.cs - makes a ridden mount jump or attack
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -22,6 +23,12 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// </summary>
 internal static class MountActions
 {
+    /// <summary>The jump push counts as lifted when the mount rose more than this (metres).</summary>
+    private const float LiftedMetres = 0.5f;
+
+    /// <summary>At most this many mounts are remembered at once.</summary>
+    private const int MaxTracked = 16;
+
     internal const string Rpc = "WSADMounts_MountAction_v1";
 
     // grace time after the last ground contact in which a push still counts (lab a4auto1: the Moose bounced a few cm
@@ -65,7 +72,7 @@ internal static class MountActions
             view.Register<int>(Rpc, (sender, kind) => OnRpc(mount, sender, kind));
         }
 
-        if (ModLog.IsDue("MountActions.Register", 10d))
+        if (ModLog.IsDue("MountActions.Register", LogPace.Rare))
         {
             ModLog.Verbose(
                 $"MountActions.Register: {(mount != null ? mount.m_name : "<none>")} view " +
@@ -76,7 +83,7 @@ internal static class MountActions
             bool returnedAt74 = ok;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountActions.Register:74", 2d,
+                ModLog.Every("MountActions.Register:74", LogPace.Often,
                     $"MountActions.Register: returns {returnedAt74} (line 74)");
             }
 
@@ -176,7 +183,8 @@ internal static class MountActions
             bool returnedAt149 = start;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountActions.DoJump:149", 2d, $"MountActions.DoJump: returns {returnedAt149} (line 149)");
+                ModLog.Every("MountActions.DoJump:149", LogPace.Often,
+                    $"MountActions.DoJump: returns {returnedAt149} (line 149)");
             }
 
             return returnedAt149;
@@ -212,7 +220,7 @@ internal static class MountActions
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountActions.Pushed:178", 2d,
+                    ModLog.Every("MountActions.Pushed:178", LogPace.Often,
                         $"MountActions.Pushed: returns (line 178) - inputs (mount={mount})");
                 }
 
@@ -239,7 +247,7 @@ internal static class MountActions
         }
 
         float after = mount.GetVelocity().y;
-        ModLog.Decision($"jump push of {mount.m_name}", after > 0.5f ? "lifted" : "did not lift",
+        ModLog.Decision($"jump push of {mount.m_name}", after > LiftedMetres ? "lifted" : "did not lift",
             $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), " +
             $"after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
     }
@@ -273,7 +281,7 @@ internal static class MountActions
                 bool returnedAt230 = index >= 0 && humanoid != null;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountActions.DoAttack:230", 2d,
+                    ModLog.Every("MountActions.DoAttack:230", LogPace.Often,
                         $"MountActions.DoAttack: returns {returnedAt230} (line 230)");
                 }
 
@@ -299,7 +307,7 @@ internal static class MountActions
             bool returnedAt247 = started;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountActions.DoAttack:247", 2d,
+                ModLog.Every("MountActions.DoAttack:247", LogPace.Often,
                     $"MountActions.DoAttack: returns {returnedAt247} (line 247)");
             }
 
@@ -322,7 +330,7 @@ internal static class MountActions
                 List<ItemDrop.ItemData> returnedAt261 = result;
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountActions.AttacksOf:261", 2d,
+                    ModLog.Every("MountActions.AttacksOf:261", LogPace.Often,
                         $"MountActions.AttacksOf: returns {returnedAt261} (line 261)");
                 }
 
@@ -355,7 +363,7 @@ internal static class MountActions
             List<ItemDrop.ItemData> returnedAt285 = result;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountActions.AttacksOf:285", 2d,
+                ModLog.Every("MountActions.AttacksOf:285", LogPace.Often,
                     $"MountActions.AttacksOf: returns {returnedAt285} (line 285)");
             }
 
@@ -367,14 +375,15 @@ internal static class MountActions
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountActions.Name", 2d, $"MountActions.Name(item={item})");
+            ModLog.Every("MountActions.Name", LogPace.Often, $"MountActions.Name(item={item})");
         }
 
         {
             string returnedAt291 = item.m_dropPrefab != null ? item.m_dropPrefab.name : item.m_shared.m_name;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountActions.Name:291", 2d, $"MountActions.Name: returns {returnedAt291} (line 291)");
+                ModLog.Every("MountActions.Name:291", LogPace.Often,
+                    $"MountActions.Name: returns {returnedAt291} (line 291)");
             }
 
             return returnedAt291;
@@ -383,7 +392,7 @@ internal static class MountActions
 
     private static void Prune()
     {
-        if (LastHeavy.Count < 16)
+        if (LastHeavy.Count < MaxTracked)
         {
             ModLog.Verbose($"MountActions.Prune: {LastHeavy.Count} mount(s) known, nothing to forget yet");
             return;

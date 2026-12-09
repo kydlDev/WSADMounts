@@ -1,4 +1,5 @@
 // BackwardWalkRulesTests.cs - which look and clip a back step shows, and the clip time
+
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

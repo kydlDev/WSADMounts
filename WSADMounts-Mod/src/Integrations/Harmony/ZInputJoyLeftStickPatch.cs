@@ -1,7 +1,9 @@
 // ZInputJoyLeftStickPatch.cs - test-only patch that lets a lab test fake the controller's left stick
+
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 using WSADMounts.Testing.TestHooks;
 
 namespace WSADMounts.Integrations.Harmony;
@@ -18,7 +20,7 @@ internal static class ZInputJoyLeftStickPatch
     {
         if (RideTestStick.Armed && RideTestStick.Apply(ref __result))
         {
-            ModLog.Every("ZInputJoyLeftStickPatch", 5d,
+            ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
                 $"ZInputJoyLeftStickPatch: the game reads the faked left stick ({__result.x:0.##},{__result.y:0.##})");
         }
     }

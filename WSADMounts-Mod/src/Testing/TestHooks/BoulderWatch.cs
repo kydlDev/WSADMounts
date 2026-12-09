@@ -1,4 +1,5 @@
 // BoulderWatch.cs - test-only watcher: did the ridden mount stand on the boulder's top
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
@@ -12,6 +13,12 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal sealed class BoulderWatch : MonoBehaviour
 {
+    /// <summary>The mount counts as having jumped when it rose more than this (metres).</summary>
+    private const float JumpHeight = 0.5f;
+
+    /// <summary>The mount counts as on a boulder when it stands within this of its top (metres).</summary>
+    private const float TopMargin = 0.35f;
+
     private const float MaxSeconds = 30f;
     private readonly List<bool> _landed = new();
     private readonly List<Bounds> _rocks = new();
@@ -34,7 +41,7 @@ internal sealed class BoulderWatch : MonoBehaviour
         Vector3 p = transform.position;
         _peak = Mathf.Max(_peak, p.y);
         bool grounded = _mount.IsOnGround();
-        if (_touchdown.Length == 0 && grounded && !_wasGrounded && _peak - _start > 0.5f && _rocks.Count > 0)
+        if (_touchdown.Length == 0 && grounded && !_wasGrounded && _peak - _start > JumpHeight && _rocks.Count > 0)
         {
             Vector3 toMiddle = _rocks[0].center - p;
             _touchdown =
@@ -49,7 +56,7 @@ internal sealed class BoulderWatch : MonoBehaviour
         {
             Bounds r = _rocks[i];
             bool over = p.x > r.min.x && p.x < r.max.x && p.z > r.min.z && p.z < r.max.z;
-            if (!_landed[i] && over && grounded && p.y >= r.max.y - 0.35f)
+            if (!_landed[i] && over && grounded && p.y >= r.max.y - TopMargin)
             {
                 _landed[i] = true;
                 ModLog.Info(

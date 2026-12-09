@@ -1,4 +1,5 @@
 // MountSteering.cs - the game side of the steering
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Common;
@@ -38,14 +39,14 @@ internal static class MountSteering
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountSteering.IsBacking", 2d, $"MountSteering.IsBacking(mount={mount})");
+            ModLog.Every("MountSteering.IsBacking", LogPace.Often, $"MountSteering.IsBacking(mount={mount})");
         }
 
         {
             bool returnedAt39 = Backing.Contains(mount);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.IsBacking:39", 2d,
+                ModLog.Every("MountSteering.IsBacking:39", LogPace.Often,
                     $"MountSteering.IsBacking: returns {returnedAt39} (line 39)");
             }
 
@@ -58,14 +59,14 @@ internal static class MountSteering
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountSteering.IsBacking", 2d, $"MountSteering.IsBacking(anim={anim})");
+            ModLog.Every("MountSteering.IsBacking", LogPace.Often, $"MountSteering.IsBacking(anim={anim})");
         }
 
         {
             bool returnedAt46 = BackingAnims.Contains(anim);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.IsBacking:46", 2d,
+                ModLog.Every("MountSteering.IsBacking:46", LogPace.Often,
                     $"MountSteering.IsBacking: returns {returnedAt46} (line 46)");
             }
 
@@ -89,13 +90,14 @@ internal static class MountSteering
                 $"MountSteering: new state for {Name(mount)} (tracked {tracked}, {States.Count} mount(s) known)");
         }
 
-        ModLog.Every("MountSteering.For", 5d,
+        ModLog.Every("MountSteering.For", LogPace.Seldom,
             $"MountSteering: {States.Count} mount(s) known, {Backing.Count} stepping back");
         {
             MountSteerState returnedAt67 = state;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.For:67", 2d, $"MountSteering.For: returns {returnedAt67} (line 67)");
+                ModLog.Every("MountSteering.For:67", LogPace.Often,
+                    $"MountSteering.For: returns {returnedAt67} (line 67)");
             }
 
             return returnedAt67;
@@ -109,7 +111,7 @@ internal static class MountSteering
     internal static MountSteerState Find(Sadle saddle)
     {
         States.TryGetValue(saddle, out MountSteerState state);
-        if (ModLog.IsDue("MountSteering.Find", 5d))
+        if (ModLog.IsDue("MountSteering.Find", LogPace.Seldom))
         {
             ModLog.Verbose($"MountSteering.Find: {(state == null ? "unknown saddle" : state.Facts())}");
         }
@@ -118,7 +120,8 @@ internal static class MountSteering
             MountSteerState returnedAt82 = state;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.Find:82", 2d, $"MountSteering.Find: returns {returnedAt82} (line 82)");
+                ModLog.Every("MountSteering.Find:82", LogPace.Often,
+                    $"MountSteering.Find: returns {returnedAt82} (line 82)");
             }
 
             return returnedAt82;
@@ -143,7 +146,7 @@ internal static class MountSteering
         // toggled on and straight off again): only the first tick of a press counts
         bool autoRunPress = autoRun && !state.AutoRunWas;
         state.AutoRunWas = autoRun;
-        if (autoRun && !autoRunPress && ModLog.IsDue("MountSteering.autoRunHeld", 2d))
+        if (autoRun && !autoRunPress && ModLog.IsDue("MountSteering.autoRunHeld", LogPace.Often))
         {
             ModLog.Verbose(
                 $"MountSteering: auto-run key still held for {Name(state.Mount)} (autoRun {autoRun}, counted as a " +
@@ -157,7 +160,7 @@ internal static class MountSteering
         state.BackLatched =
             RideSteeringRules.BackLatch(state.BackLatched, command.Reason == RideSteeringRules.CruiseStop, heldZ);
         bool back = command.Back && isOwner;
-        if (command.Back && !isOwner && ModLog.IsDue("MountSteering.notOwner", 2d))
+        if (command.Back && !isOwner && ModLog.IsDue("MountSteering.notOwner", LogPace.Often))
         {
             ModLog.Warn(
                 $"MountSteering: back step asked for {Name(state.Mount)} but this client does not own it yet - it " +
@@ -181,7 +184,7 @@ internal static class MountSteering
             WriteZdo(state);
         }
 
-        ModLog.Every("MountSteering.Steer", 2d,
+        ModLog.Every("MountSteering.Steer", LogPace.Often,
             $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
         return command;
     }
@@ -214,7 +217,8 @@ internal static class MountSteering
             bool returnedAt170 = stopped;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.Reset:170", 2d, $"MountSteering.Reset: returns {returnedAt170} (line 170)");
+                ModLog.Every("MountSteering.Reset:170", LogPace.Often,
+                    $"MountSteering.Reset: returns {returnedAt170} (line 170)");
             }
 
             return returnedAt170;
@@ -318,14 +322,15 @@ internal static class MountSteering
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountSteering.Name", 2d, $"MountSteering.Name(mount={mount})");
+            ModLog.Every("MountSteering.Name", LogPace.Often, $"MountSteering.Name(mount={mount})");
         }
 
         {
             string returnedAt269 = mount != null ? $"{mount.m_name} ({mount.GetInstanceID()})" : "<none>";
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountSteering.Name:269", 2d, $"MountSteering.Name: returns {returnedAt269} (line 269)");
+                ModLog.Every("MountSteering.Name:269", LogPace.Often,
+                    $"MountSteering.Name: returns {returnedAt269} (line 269)");
             }
 
             return returnedAt269;

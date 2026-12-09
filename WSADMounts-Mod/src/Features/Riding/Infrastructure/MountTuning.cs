@@ -1,4 +1,5 @@
 // MountTuning.cs - the ride feel
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using WSADMounts.Configuration;
@@ -16,6 +17,9 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// </summary>
 internal static class MountTuning
 {
+    /// <summary>At most this many mounts are remembered at once.</summary>
+    private const int MaxTracked = 16;
+
     private static readonly Dictionary<Character, Applied> Tuned = new();
 
     /// <summary>Whether this mount carries the ridden values now (lab hooks).</summary>
@@ -23,14 +27,15 @@ internal static class MountTuning
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountTuning.IsTuned", 2d, $"MountTuning.IsTuned(mount={mount})");
+            ModLog.Every("MountTuning.IsTuned", LogPace.Often, $"MountTuning.IsTuned(mount={mount})");
         }
 
         {
             bool returnedAt24 = mount != null && Tuned.ContainsKey(mount);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountTuning.IsTuned:24", 2d, $"MountTuning.IsTuned: returns {returnedAt24} (line 24)");
+                ModLog.Every("MountTuning.IsTuned:24", LogPace.Often,
+                    $"MountTuning.IsTuned: returns {returnedAt24} (line 24)");
             }
 
             return returnedAt24;
@@ -48,7 +53,7 @@ internal static class MountTuning
             // Sadle.UpdateRiding can run a frame before its m_character is set (bug found by the user: a freshly tamed,
             // unridden mount spammed a NullReferenceException here every frame, which stalled the whole game's input,
             // not just the mount's)
-            if (ModLog.IsDue("MountTuning.noMount", 10d))
+            if (ModLog.IsDue("MountTuning.noMount", LogPace.Rare))
             {
                 ModLog.Verbose(
                     $"MountTuning: saddle {(saddle != null ? saddle.name : "<none>")} has no character yet " +
@@ -58,7 +63,7 @@ internal static class MountTuning
             {
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountTuning.Update:45", 2d,
+                    ModLog.Every("MountTuning.Update:45", LogPace.Often,
                         $"MountTuning.Update: returns true (line 45) - inputs (saddle={saddle}, mount={mount}, " +
                         $"ridden={ridden})");
                 }
@@ -70,7 +75,7 @@ internal static class MountTuning
         if (!ridden)
         {
             // rule 38: an unridden mount that was never tuned costs one dictionary lookup (and a cheap throttle check)
-            if (ModLog.IsDue("MountTuning.unridden", 10d))
+            if (ModLog.IsDue("MountTuning.unridden", LogPace.Rare))
             {
                 ModLog.Verbose($"MountTuning: {mount.m_name} not ridden, {Tuned.Count} mount(s) carry ridden values");
             }
@@ -80,7 +85,8 @@ internal static class MountTuning
                                     Restore(saddle, mount, "nobody rides it");
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountTuning.Update:56", 2d, $"MountTuning.Update: returns {returnedAt56} (line 56)");
+                    ModLog.Every("MountTuning.Update:56", LogPace.Often,
+                        $"MountTuning.Update: returns {returnedAt56} (line 56)");
                 }
 
                 return returnedAt56;
@@ -90,7 +96,7 @@ internal static class MountTuning
         RideFactors factors = Current();
         if (Tuned.TryGetValue(mount, out Applied applied) && applied.Factors.SameAs(factors))
         {
-            if (ModLog.IsDue("MountTuning.same", 10d))
+            if (ModLog.IsDue("MountTuning.same", LogPace.Rare))
             {
                 ModLog.Verbose($"MountTuning: {mount.m_name} ridden, values unchanged ({factors})");
             }
@@ -99,7 +105,8 @@ internal static class MountTuning
                 bool returnedAt67 = applied.Factors.SameAs(factors);
                 if (RuleLog.IsOn())
                 {
-                    ModLog.Every("MountTuning.Update:67", 2d, $"MountTuning.Update: returns {returnedAt67} (line 67)");
+                    ModLog.Every("MountTuning.Update:67", LogPace.Often,
+                        $"MountTuning.Update: returns {returnedAt67} (line 67)");
                 }
 
                 return returnedAt67;
@@ -122,7 +129,8 @@ internal static class MountTuning
             bool returnedAt82 = Tuned.ContainsKey(mount);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountTuning.Update:82", 2d, $"MountTuning.Update: returns {returnedAt82} (line 82)");
+                ModLog.Every("MountTuning.Update:82", LogPace.Often,
+                    $"MountTuning.Update: returns {returnedAt82} (line 82)");
             }
 
             return returnedAt82;
@@ -145,7 +153,8 @@ internal static class MountTuning
             bool returnedAt97 = !IsTuned(mount);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("MountTuning.Restore:97", 2d, $"MountTuning.Restore: returns {returnedAt97} (line 97)");
+                ModLog.Every("MountTuning.Restore:97", LogPace.Often,
+                    $"MountTuning.Restore: returns {returnedAt97} (line 97)");
             }
 
             return returnedAt97;
@@ -161,7 +170,7 @@ internal static class MountTuning
                 ModSettings.RideTurnFactor.Value, ModSettings.RideJumpFactor.Value, RidingFeature.SprintOn);
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountTuning.Current", 2d, $"MountTuning.Current: {current}");
+            ModLog.Every("MountTuning.Current", LogPace.Often, $"MountTuning.Current: {current}");
         }
 
         return current;
@@ -171,7 +180,7 @@ internal static class MountTuning
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountTuning.Read", 2d, $"MountTuning.Read(saddle={saddle}, mount={mount})");
+            ModLog.Every("MountTuning.Read", LogPace.Often, $"MountTuning.Read(saddle={saddle}, mount={mount})");
         }
 
         return new RideTuning(mount.m_acceleration, mount.m_turnSpeed, mount.m_runTurnSpeed, mount.m_runSpeed,
@@ -195,7 +204,7 @@ internal static class MountTuning
 
     private static void Prune()
     {
-        if (Tuned.Count < 16)
+        if (Tuned.Count < MaxTracked)
         {
             ModLog.Verbose($"MountTuning.Prune: {Tuned.Count} mount(s) tuned, nothing to forget yet");
             return;

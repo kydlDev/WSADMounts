@@ -1,6 +1,8 @@
 // PeerSeat.cs - test-only seat that shows the lab's second player riding a saddle
+
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 
 namespace WSADMounts.Testing.TestHooks;
 
@@ -52,7 +54,7 @@ internal sealed class PeerSeat : MonoBehaviour
             _riderObject.transform.SetPositionAndRotation(seat.position, seat.rotation);
         }
 
-        ModLog.Every("PeerSeat.LateUpdate", 2d,
+        ModLog.Every("PeerSeat.LateUpdate", LogPace.Often,
             $"PeerSeat: rider {rider.m_uid} on the saddle of {name} at {seat.position}, object {_riderObject != null}");
     }
 
@@ -108,7 +110,7 @@ internal sealed class PeerSeat : MonoBehaviour
             ? ZDOMan.instance.GetZDO(_riderId)
             : null;
         ZDO live = current != null && current == Rider && current.m_uid == _riderId ? current : null;
-        if (live == null && ModLog.IsDue("PeerSeat.LiveRider", 2d))
+        if (live == null && ModLog.IsDue("PeerSeat.LiveRider", LogPace.Often))
         {
             ModLog.Verbose(
                 $"PeerSeat.LiveRider: rider {_riderId} gone (ZNet {ZNet.instance != null}, " +

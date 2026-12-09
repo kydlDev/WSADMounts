@@ -1,4 +1,5 @@
 // MountActionRules.cs - which mount action a rider's press starts, and which presses no longer dismount
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -133,7 +134,7 @@ internal static class MountActionRules
             int returnedAt123 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MountActionRules.NextHeavy:123", 2d,
+                RuleLog.Every("MountActionRules.NextHeavy:123", LogPace.Often,
                     $"MountActionRules.NextHeavy: returns {returnedAt123} (line 123)");
             }
 
@@ -150,7 +151,7 @@ internal static class MountActionRules
     internal static int OwnKeyIndex(MountActionKind kind, int count)
     {
         int result = -1;
-        if (kind == MountActionKind.SecondaryAttack && count >= 2)
+        if (kind == MountActionKind.SecondaryAttack && count >= SecondIndex + 1)
         {
             result = SecondIndex;
         }
@@ -158,7 +159,7 @@ internal static class MountActionRules
         {
             result = LightIndex;
         }
-        else if (kind == MountActionKind.TertiaryAttack && count >= 3)
+        else if (kind == MountActionKind.TertiaryAttack && count >= ThirdIndex + 1)
         {
             result = ThirdIndex;
         }
@@ -173,7 +174,7 @@ internal static class MountActionRules
             int returnedAt154 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MountActionRules.OwnKeyIndex:154", 2d,
+                RuleLog.Every("MountActionRules.OwnKeyIndex:154", LogPace.Often,
                     $"MountActionRules.OwnKeyIndex: returns {returnedAt154} (line 154)");
             }
 

@@ -1,4 +1,5 @@
 // MountSteerState.cs - what the mod knows about one saddled mount
+
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;
@@ -64,7 +65,7 @@ internal sealed class MountSteerState
             $"move=({Move.x:0.##},{Move.z:0.##}) last={LastReason}";
         if (RuleLog.IsOn())
         {
-            ModLog.Every("MountSteerState.Facts", 2d, $"MountSteerState.Facts: {text}");
+            ModLog.Every("MountSteerState.Facts", LogPace.Often, $"MountSteerState.Facts: {text}");
         }
 
         return text;
