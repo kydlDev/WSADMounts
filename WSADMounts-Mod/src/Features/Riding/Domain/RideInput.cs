@@ -3,12 +3,14 @@ using WSADMounts.Core;
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>
-/// What the rider's client knows in one control tick, copied out of the game (no game types, so the rule is unit-tested).
-/// Move is the game's own move input (keys or the left stick: x = right, z = forward, each -1..1); Look is the camera's look direction.
+///     What the rider's client knows in one control tick, copied out of the game (no game types, so the rule is
+///     unit-tested). Move is the game's own move input (keys or the left stick: x = right, z = forward, each -1..1);
+///     Look is the camera's look direction.
 /// </summary>
 internal readonly struct RideInput
 {
-    internal RideInput(float moveX, float moveZ, float lookX, float lookZ, bool run, bool autoRunPressed, bool block, bool cruising)
+    internal RideInput(float moveX, float moveZ, float lookX, float lookZ, bool run, bool autoRunPressed, bool block,
+        bool cruising)
     {
         MoveX = moveX;
         MoveZ = moveZ;
@@ -49,6 +51,16 @@ internal readonly struct RideInput
     /// <summary>Whether the rider was cruising (auto-run) before this tick.</summary>
     internal bool Cruising { get; }
 
-    public override string ToString() =>
-        $"move=({MoveX:0.##},{MoveZ:0.##}) look=({LookX:0.##},{LookZ:0.##}) run={Run} autoRunPressed={AutoRunPressed} block={Block} cruising={Cruising}";
+    public override string ToString()
+    {
+        string text =
+            $"move=({MoveX:0.##},{MoveZ:0.##}) look=({LookX:0.##},{LookZ:0.##}) run={Run} " +
+            $"autoRunPressed={AutoRunPressed} block={Block} cruising={Cruising}";
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideInput.ToString", 2d, $"RideInput.ToString: {text}");
+        }
+
+        return text;
+    }
 }

@@ -4,7 +4,10 @@ using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
 
-/// <summary>The game resets a saddle's controls when the rider leaves or loses control (Sadle.ResetControlls, private, Valheim 1.0.21): the back step ends too.</summary>
+/// <summary>
+///     The game resets a saddle's controls when the rider leaves or loses control (Sadle.ResetControlls, private,
+///     Valheim 1.0.21): the back step ends too.
+/// </summary>
 [HarmonyPatch(typeof(Sadle), "ResetControlls")]
 internal static class SadleResetControllsPatch
 {

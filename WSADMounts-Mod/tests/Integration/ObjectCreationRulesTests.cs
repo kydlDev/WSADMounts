@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Integration;
 
@@ -99,10 +98,7 @@ public class ObjectCreationRulesTests
                     return code.Substring(i + 1).Trim();
                 }
             }
-            else
-            {
-                // any other character leaves the depth as it is
-            }
+            // any other character leaves the depth as it is
         }
 
         return "";

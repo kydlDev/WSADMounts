@@ -4,20 +4,21 @@ using WSADMounts.Features.Riding.Domain;
 namespace WSADMounts.Benchmarks;
 
 /// <summary>
-/// BackwardWalkRules.NextPhase runs every frame on every mount that steps back (BackwardWalkPlayer.Update, PROJECT_RULES 30: hot path);
-/// PickLook runs once per back step (D-035: three styles). Inputs live in fields so the JIT cannot fold them; every method returns its result.
-/// Comparison axis: builds (before / after a change of BackwardWalkRules).
+///     BackwardWalkRules.NextPhase runs every frame on every mount that steps back (BackwardWalkPlayer.Update,
+///     PROJECT_RULES 30: hot path);
+///     PickLook runs once per back step (D-035: three styles). Inputs live in fields so the JIT cannot fold them; every
+///     method returns its result. Comparison axis: builds (before / after a change of BackwardWalkRules).
 /// </summary>
 [MemoryDiagnoser]
 public class BackwardWalkRulesBenchmarks
 {
-    private float _phase;
-    private float _delta;
-    private float _length;
-    private float _reversedRate;
-    private float _handMadeRate;
-    private BackwardAnimation _style;
     private bool _clipLoaded;
+    private float _delta;
+    private float _handMadeRate;
+    private float _length;
+    private float _phase;
+    private float _reversedRate;
+    private BackwardAnimation _style;
 
     [GlobalSetup]
     public void Setup()
@@ -32,11 +33,20 @@ public class BackwardWalkRulesBenchmarks
     }
 
     [Benchmark(Baseline = true)]
-    public float NextPhaseReversed() => BackwardWalkRules.NextPhase(_phase, _delta, _length, _reversedRate);
+    public float NextPhaseReversed()
+    {
+        return BackwardWalkRules.NextPhase(_phase, _delta, _length, _reversedRate);
+    }
 
     [Benchmark]
-    public float NextPhaseHandMade() => BackwardWalkRules.NextPhase(_phase, _delta, _length, _handMadeRate);
+    public float NextPhaseHandMade()
+    {
+        return BackwardWalkRules.NextPhase(_phase, _delta, _length, _handMadeRate);
+    }
 
     [Benchmark]
-    public int PickLookFallback() => (int)BackwardWalkRules.PickLook(_style, _clipLoaded);
+    public int PickLookFallback()
+    {
+        return (int)BackwardWalkRules.PickLook(_style, _clipLoaded);
+    }
 }

@@ -1,10 +1,10 @@
 using KydlCore.Core;
+using UnityEngine;
 
-namespace WSADMounts.Integrations.Valheim
+namespace WSADMounts.Integrations.Valheim;
+
+/// <summary>Game-side clock for pure code: Unity's Time.time (seconds since the game started).</summary>
+internal sealed class GameClock : IClock
 {
-    /// <summary>Game-side clock for pure code: Unity's Time.time (seconds since the game started).</summary>
-    internal sealed class GameClock : IClock
-    {
-        public float Now { get { return UnityEngine.Time.time; } }
-    }
+    public float Now => Time.time;
 }

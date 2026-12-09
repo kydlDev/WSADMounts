@@ -26,7 +26,8 @@ public class BackwardWalkRulesTests
     public void PickLook_HandMadeOnlyWhenAskedAndLoaded(int style, bool loaded, int expected)
     {
         // style 0 = BackwardWalk, 1 = ReversedWalk, 2 = Moonwalk; look 0 = ReversedWalk, 1 = BackwardWalk, 2 = Moonwalk
-        // (internal enums cannot be public test parameters). D-035: a missing hand-made clip falls back to the reversed walk.
+        // (internal enums cannot be public test parameters). D-035: a missing hand-made clip falls back to the reversed
+        // walk.
         Assert.That((int)BackwardWalkRules.PickLook((BackwardAnimation)style, loaded), Is.EqualTo(expected));
     }
 
@@ -90,8 +91,8 @@ public class BackwardWalkRulesTests
         Assert.That(BackwardWalkRules.PrefabName(name), Is.EqualTo(expected));
     }
 
-    // Mutation-driven cases (Stryker, 2026-11-25): each list makes the exact name, a numbered copy or the first loose "walk..." clip win
-    // where a changed comparison would pick another one.
+    // Mutation-driven cases (Stryker, 2026-11-25): each list makes the exact name, a numbered copy or the first loose
+    // "walk..." clip win where a changed comparison would pick another one.
     [TestCase(new[] { "walkfast", "Walk" }, 1)]
     [TestCase(new[] { "walk", "walk_2" }, 0)]
     [TestCase(new[] { "walkfast", "walkslow" }, 0)]

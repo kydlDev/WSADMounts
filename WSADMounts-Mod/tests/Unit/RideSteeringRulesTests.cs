@@ -7,8 +7,11 @@ public class RideSteeringRulesTests
 {
     private const float Tol = 0.0001f;
 
-    private static RideInput Input(float mx, float mz, float lx = 0f, float lz = 1f, bool run = false, bool autoRun = false, bool block = false, bool cruising = false) =>
-        new RideInput(mx, mz, lx, lz, run, autoRun, block, cruising);
+    private static RideInput Input(float mx, float mz, float lx = 0f, float lz = 1f, bool run = false,
+        bool autoRun = false, bool block = false, bool cruising = false)
+    {
+        return new RideInput(mx, mz, lx, lz, run, autoRun, block, cruising);
+    }
 
     [TestCase(0f, 0f)]
     [TestCase(float.NaN, 1f)]
@@ -46,8 +49,8 @@ public class RideSteeringRulesTests
         Assert.That(c.MoveZ, Is.EqualTo(0.8f).Within(Tol));
     }
 
-    [TestCase(1f, 1f, 0f)]    // camera looks +z: D = right = +x
-    [TestCase(-1f, -1f, 0f)]  // A = left = -x
+    [TestCase(1f, 1f, 0f)] // camera looks +z: D = right = +x
+    [TestCase(-1f, -1f, 0f)] // A = left = -x
     public void Decide_SideKeys_MoveSidewaysOfTheCamera(float mx, float expectedX, float expectedZ)
     {
         RideCommand c = RideSteeringRules.Decide(Input(mx, 0f));
@@ -86,7 +89,7 @@ public class RideSteeringRulesTests
     [TestCase(true)]
     public void Decide_BackKey_StepsBackFacingTheCamera_AtWalk(bool run)
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, 0f, 2f, run: run));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, 0f, 2f, run));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.StepBack));
         Assert.That(c.Back, Is.True);
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Walk), "the back step never runs");
@@ -192,15 +195,16 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_HalfBackStickWhileCruising_StopsToo_SmallPullDoesNot()
     {
-        Assert.That(RideSteeringRules.Decide(Input(0f, -0.5f, cruising: true)).Reason, Is.EqualTo(RideSteeringRules.CruiseStop));
+        Assert.That(RideSteeringRules.Decide(Input(0f, -0.5f, cruising: true)).Reason,
+            Is.EqualTo(RideSteeringRules.CruiseStop));
         Assert.That(RideSteeringRules.Decide(Input(0f, -0.2f, cruising: true)).Cruising, Is.True);
     }
 
-    [TestCase(false, true, -1f, true)]    // S stopped the cruise and is still held -> latched
-    [TestCase(true, false, -1f, true)]    // still held -> stays latched
-    [TestCase(true, false, 0f, false)]    // released -> free
+    [TestCase(false, true, -1f, true)] // S stopped the cruise and is still held -> latched
+    [TestCase(true, false, -1f, true)] // still held -> stays latched
+    [TestCase(true, false, 0f, false)] // released -> free
     [TestCase(true, false, -0.2f, false)] // a small pull is not "held"
-    [TestCase(false, false, -1f, false)]  // a normal S (no cruise stopped) is never latched
+    [TestCase(false, false, -1f, false)] // a normal S (no cruise stopped) is never latched
     public void BackLatch_HoldsUntilTheBackInputIsReleased(bool latched, bool stoppedCruise, float moveZ, bool expected)
     {
         Assert.That(RideSteeringRules.BackLatch(latched, stoppedCruise, moveZ), Is.EqualTo(expected));

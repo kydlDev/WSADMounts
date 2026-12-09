@@ -4,14 +4,16 @@ using WSADMounts.Features.Riding.Domain;
 namespace WSADMounts.Benchmarks;
 
 /// <summary>
-/// The steering rule runs every control tick of the rider (PROJECT_RULES 30: hot path). One case per branch family; inputs live in fields so the
-/// JIT cannot fold them; every method returns a value of its result (RideCommand is internal, a public benchmark cannot return it). Comparison axis: builds (before / after a change of RideSteeringRules).
+///     The steering rule runs every control tick of the rider (PROJECT_RULES 30: hot path). One case per branch family;
+///     inputs live in fields so the JIT cannot fold them; every method returns a value of its result (RideCommand is
+///     internal, a public benchmark cannot return it). Comparison axis: builds (before / after a change of
+///     RideSteeringRules).
 /// </summary>
 [MemoryDiagnoser]
 public class RideSteeringRulesBenchmarks
 {
-    private RideInput _forward;
     private RideInput _back;
+    private RideInput _forward;
     private RideInput _idle;
 
     [GlobalSetup]
@@ -23,11 +25,20 @@ public class RideSteeringRulesBenchmarks
     }
 
     [Benchmark(Baseline = true)]
-    public float Forward() => RideSteeringRules.Decide(_forward).MoveX;
+    public float Forward()
+    {
+        return RideSteeringRules.Decide(_forward).MoveX;
+    }
 
     [Benchmark]
-    public float BackStep() => RideSteeringRules.Decide(_back).MoveX;
+    public float BackStep()
+    {
+        return RideSteeringRules.Decide(_back).MoveX;
+    }
 
     [Benchmark]
-    public float NoInput() => RideSteeringRules.Decide(_idle).MoveX;
+    public float NoInput()
+    {
+        return RideSteeringRules.Decide(_idle).MoveX;
+    }
 }

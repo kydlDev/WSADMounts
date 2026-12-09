@@ -4,7 +4,9 @@ using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
 
-/// <summary>A saddled mount loaded on this client: read its back step from the ZDO (late joiners, zone loads).</summary>
+/// <summary>
+///     A saddled mount loaded on this client: read its back step from the ZDO (late joiners, zone loads).
+/// </summary>
 [HarmonyPatch(typeof(Sadle), "Awake")]
 internal static class SadleAwakePatch
 {
@@ -14,6 +16,7 @@ internal static class SadleAwakePatch
         BackwardWalkSync.Register();
         JumpSync.Register();
         BackwardWalkSync.ApplyFromZdo(___m_character);
-        ModLog.Every("SadleAwakePatch", 10d, $"SadleAwakePatch: saddle of {(___m_character != null ? ___m_character.m_name : "<none>")} loaded");
+        ModLog.Every("SadleAwakePatch", 10d,
+            $"SadleAwakePatch: saddle of {(___m_character != null ? ___m_character.m_name : "<none>")} loaded");
     }
 }

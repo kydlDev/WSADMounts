@@ -7,100 +7,195 @@ using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
+using WSADMounts.Features.Riding.Infrastructure;
+using WSADMounts.Ui;
 
-namespace WSADMounts.Bootstrap
+namespace WSADMounts.Bootstrap;
+
+/// <summary>
+///     WSADMounts: Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and walking backwards, on
+///     keyboard and controller. Entry point. Order in Awake matters: log first, then the config (player settings), then
+///     text, then everything that uses them.
+/// </summary>
+[BepInPlugin(ModGuid, ModName, ModVersion)]
+// HARD dependency on KydlCore (T-070): BepInEx loads KydlCore first and refuses to load this mod without it (or with an
+// older one). The version here = the KydlCore version in manifest.json (a test checks it). Raise both together when the
+// mod needs a newer KydlCore.
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]
+// Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
+// docs\Dependencies.md.
+public class Plugin : BaseUnityPlugin
 {
-    /// <summary>
-    /// WSADMounts: Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and walking backwards, on keyboard and controller.
-    /// Entry point. Order in Awake matters: log first, then the config (player settings), then text, then everything that uses them.
-    /// </summary>
-    [BepInPlugin(ModGuid, ModName, ModVersion)]
-    // HARD dependency on KydlCore (T-070): BepInEx loads KydlCore first and refuses to load this mod without it (or with an older one).
-    // The version here = the KydlCore version in manifest.json (a test checks it). Raise both together when the mod needs a newer KydlCore.
-    [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]
-    // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in docs\Dependencies.md.
-    public class Plugin : BaseUnityPlugin
+    // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
+    // heading (tests check it).
+    public const string ModGuid = "com.kydldev.WSADMounts";
+    public const string ModName = "WSADMounts";
+    public const string ModVersion = "1.0.3";
+    public const string BundleName = "wsadmounts";
+
+    internal static Plugin Instance;
+
+    /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
+    internal static AssetBundle Bundle;
+
+    private ConfigReloader _cfgWatcher;
+    private ModInstaller _installer;
+
+    private void Awake()
     {
-        // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG heading (tests check it).
-        public const string ModGuid = "com.kydldev.WSADMounts";
-        public const string ModName = "WSADMounts";
-        public const string ModVersion = "1.0.3";
-        public const string BundleName = "wsadmounts";
+        Instance = this;
+        ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
+        RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8)
+        RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
+        ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
+                    File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") +
+                    ")");
 
-        internal static Plugin Instance;
-        /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
-        internal static AssetBundle Bundle;
-        ConfigReloader _cfgWatcher;
-        ModInstaller _installer;
-
-        void Awake()
-        {
-            Instance = this;
-            ModLog.Init(Logger, ModName, () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value);
-            WSADMounts.Core.RuleLog.Sink = ModLog.Verbose;                                  // the pure code logs through ModLog (PROJECT_RULES 8)
-            WSADMounts.Core.RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
-            ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " + File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") + ")");
-
-            // the UI kit, its log, the input lock and the F6 hub belong to KydlCore: this mod sets no log sink / owner / lock and has no menu key
-            ModSync.Start();     // the version check against a server that has the mod too (KydlCore KyNetwork, ClientOnly)
+        // the UI kit, its log, the input lock and the F6 hub belong to KydlCore: this mod sets no log sink / owner /
+        // lock and has no menu key
+        ModSync.Start(); // the version check against a server that has the mod too (KydlCore KyNetwork, ClientOnly)
         ModSettings.Bind(Config);
-            _cfgWatcher = new ConfigReloader(Config);
-            Loc.Register(Ui.UiText.En);       // Ui. = WSADMounts.Ui (the Unity project's views and texts, linked into the mod)
+        _cfgWatcher = new ConfigReloader(Config);
+        Loc.Register(UiText.En); // Ui. = WSADMounts.Ui (the Unity project's views and texts, linked into the mod)
 
-            Bundle = LoadBundle();
-            // Harmony patches live in src/Integrations/Harmony (MIGRATION_PLAN A5); each one asks the FeatureRegistry whether its feature runs
-            new Harmony(ModGuid).PatchAll(Assembly.GetExecutingAssembly());
-            _installer = new ModInstaller(Config);
-            bool installed = _installer.Install();          // features + the mod's KY hub page (F6), started per their Enable switches
-            Config.SettingChanged += OnSettingChanged;      // a player's config change switches features at once (PROJECT_RULES 17)
-            ModLog.Verbose("Plugin: Awake finished (architecture " + Core.Architecture.Tag + ", Harmony patches applied, installer " + (installed ? "ok" : "had failures") + ")");
+        Bundle = LoadBundle();
+        // Harmony patches live in src/Integrations/Harmony (MIGRATION_PLAN A5); each one asks the FeatureRegistry
+        // whether its feature runs
+        new Harmony(ModGuid).PatchAll(Assembly.GetExecutingAssembly());
+        _installer = new ModInstaller(Config);
+        bool installed =
+            _installer.Install(); // features + the mod's KY hub page (F6), started per their Enable switches
+        Config.SettingChanged +=
+            OnSettingChanged; // a player's config change switches features at once (PROJECT_RULES 17)
+        ModLog.Verbose("Plugin: Awake finished (architecture " + Architecture.Tag +
+                       ", Harmony patches applied, installer " + (installed ? "ok" : "had failures") + ")");
+    }
+
+    private void Update()
+    {
+        if (RuleLog.IsOn())
+        {
+            string watcher = _cfgWatcher != null
+                ? "polling the config file for edits"
+                : "absent, so edits to the config file on disk are not picked up";
+            ModLog.Every("Plugin.Update", 2d, $"Plugin.Update: config watcher {watcher}");
         }
 
-        void OnSettingChanged(object sender, SettingChangedEventArgs e)
+        if (_cfgWatcher != null)
         {
-            ModLog.Verbose("Plugin: config [" + e.ChangedSetting.Definition.Section + "] " + e.ChangedSetting.Definition.Key + " changed - refreshing the features");
-            if (_installer != null) _installer.Refresh();
+            _cfgWatcher.Tick();
         }
 
-        // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks once the stream
-        //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a new mod.
-        static AssetBundle LoadBundle()
+        TertiaryKey.Poll(); // remembers a Tertiary Attack Key press until the next control frame
+    }
+
+    private void OnDestroy()
+    {
+        bool hadInstaller = _installer != null, hadWatcher = _cfgWatcher != null;
+        Config.SettingChanged -= OnSettingChanged;
+        if (_installer != null)
         {
-            var asm = Assembly.GetExecutingAssembly();
-            foreach (var res in asm.GetManifestResourceNames())
+            _installer.Uninstall();
+            _installer = null;
+        }
+
+        if (_cfgWatcher != null)
+        {
+            _cfgWatcher.Dispose();
+            _cfgWatcher = null;
+        }
+
+        ModLog.Verbose(
+            $"Plugin: destroyed - config listener removed, " +
+            $"installer {(hadInstaller ? "uninstalled" : "was never created")}, config " +
+            $"watcher {(hadWatcher ? "disposed" : "was never created")}");
+    }
+
+    private void OnSettingChanged(object sender, SettingChangedEventArgs e)
+    {
+        ModLog.Verbose("Plugin: config [" + e.ChangedSetting.Definition.Section + "] " +
+                       e.ChangedSetting.Definition.Key + " changed - refreshing the features");
+        if (_installer != null)
+        {
+            _installer.Refresh();
+        }
+    }
+
+    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
+    // once the stream
+    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a
+    //    new mod.
+    private static AssetBundle LoadBundle()
+    {
+        var asm = Assembly.GetExecutingAssembly();
+        foreach (string res in asm.GetManifestResourceNames())
+        {
+            if (res != BundleName && !res.EndsWith("." + BundleName))
             {
-                if (res != BundleName && !res.EndsWith("." + BundleName)) continue;
-                using (var stream = asm.GetManifestResourceStream(res))
-                using (var ms = new MemoryStream())
-                {
-                    if (stream != null) stream.CopyTo(ms);
-                    var b = AssetBundle.LoadFromMemory(ms.ToArray());
-                    if (b != null) { ModLog.Verbose("Plugin: bundle '" + BundleName + "' loaded from the DLL (" + b.GetAllAssetNames().Length + " asset(s))"); return b; }
-                    ModLog.Warn("Plugin: the embedded bundle '" + res + "' could not be loaded");
-                }
+                continue;
             }
-            var path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
-            if (!File.Exists(path)) { ModLog.Verbose("Plugin: no bundle '" + BundleName + "' (not embedded, not at " + path + ") - fine until the mod has assets"); return null; }
-            var fromFile = AssetBundle.LoadFromFile(path);
-            if (fromFile == null) ModLog.Warn("Plugin: bundle file " + path + " could not be loaded");
-            else ModLog.Verbose("Plugin: bundle loaded from " + path);
-            return fromFile;
+
+            using (Stream stream = asm.GetManifestResourceStream(res))
+            using (var ms = new MemoryStream())
+            {
+                if (stream != null)
+                {
+                    stream.CopyTo(ms);
+                }
+
+                var b = AssetBundle.LoadFromMemory(ms.ToArray());
+                if (b != null)
+                {
+                    ModLog.Verbose("Plugin: bundle '" + BundleName + "' loaded from the DLL (" +
+                                   b.GetAllAssetNames().Length + " asset(s))");
+                    {
+                        AssetBundle returnedAt151 = b;
+                        if (RuleLog.IsOn())
+                        {
+                            ModLog.Verbose($"Plugin.LoadBundle: returns {returnedAt151} (line 151)");
+                        }
+
+                        return returnedAt151;
+                    }
+                }
+
+                ModLog.Warn("Plugin: the embedded bundle '" + res + "' could not be loaded");
+            }
         }
 
-        void Update()
+        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
+        if (!File.Exists(path))
         {
-            if (RuleLog.IsOn()) ModLog.Every("Plugin.Update", 2d, $"Plugin.Update: config watcher {(_cfgWatcher != null ? "polling the config file for edits" : "absent, so edits to the config file on disk are not picked up")}");
-            if (_cfgWatcher != null) _cfgWatcher.Tick();
-            Features.Riding.Infrastructure.TertiaryKey.Poll();   // remembers a Tertiary Attack Key press until the next control frame
+            ModLog.Verbose("Plugin: no bundle '" + BundleName + "' (not embedded, not at " + path +
+                           ") - fine until the mod has assets");
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"Plugin.LoadBundle: returns null (line 163; no bundle file at {path})");
+                }
+
+                return null;
+            }
         }
 
-        void OnDestroy()
+        var fromFile = AssetBundle.LoadFromFile(path);
+        if (fromFile == null)
         {
-            bool hadInstaller = _installer != null, hadWatcher = _cfgWatcher != null;
-            Config.SettingChanged -= OnSettingChanged;
-            if (_installer != null) { _installer.Uninstall(); _installer = null; }
-            if (_cfgWatcher != null) { _cfgWatcher.Dispose(); _cfgWatcher = null; }
-            ModLog.Verbose($"Plugin: destroyed - config listener removed, installer {(hadInstaller ? "uninstalled" : "was never created")}, config watcher {(hadWatcher ? "disposed" : "was never created")}");
+            ModLog.Warn("Plugin: bundle file " + path + " could not be loaded");
+        }
+        else
+        {
+            ModLog.Verbose("Plugin: bundle loaded from " + path);
+        }
+
+        {
+            AssetBundle returnedAt176 = fromFile;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"Plugin.LoadBundle: returns {returnedAt176} (line 176)");
+            }
+
+            return returnedAt176;
         }
     }
 }

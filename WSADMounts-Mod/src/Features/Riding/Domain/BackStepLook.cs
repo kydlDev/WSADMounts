@@ -9,6 +9,8 @@ internal enum BackStepLook
     /// <summary>The mod's hand-made backward walk clip (Lox, Asksvin, Moose).</summary>
     BackwardWalk = 1,
 
-    /// <summary>No clip of the mod: the game's forward walk keeps playing (its forward_speed is kept positive, D-023).</summary>
-    Moonwalk = 2,
+    /// <summary>
+    ///     No clip of the mod: the game's forward walk keeps playing (its forward_speed is kept positive, D-023).
+    /// </summary>
+    Moonwalk = 2
 }

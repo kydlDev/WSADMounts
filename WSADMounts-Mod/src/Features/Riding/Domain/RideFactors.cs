@@ -1,11 +1,16 @@
+using System;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
 
-/// <summary>The ride-feel factors (dev Tunables, D-037) and whether the faster sprint is on; equal factors = nothing to re-apply.</summary>
+/// <summary>
+///     The ride-feel factors (dev Tunables, D-037) and whether the faster sprint is on; equal factors = nothing to
+///     re-apply.
+/// </summary>
 internal readonly struct RideFactors
 {
-    internal RideFactors(float sprintSpeed, float sprintStamina, float acceleration, float turn, float jump, bool sprintOn)
+    internal RideFactors(float sprintSpeed, float sprintStamina, float acceleration, float turn, float jump,
+        bool sprintOn)
     {
         SprintSpeed = sprintSpeed;
         SprintStamina = sprintStamina;
@@ -35,18 +40,55 @@ internal readonly struct RideFactors
     /// <summary>Jump force x this factor while ridden (D-039; the height grows with its square).</summary>
     internal float Jump { get; }
 
-    /// <summary>[General] Enable Mount Sprint (off: the mount does not run at all, so the run values are left as they are).</summary>
+    /// <summary>
+    ///     [General] Enable Mount Sprint (off: the mount does not run at all, so the run values are left as they are).
+    /// </summary>
     internal bool SprintOn { get; }
 
     /// <summary>Same factors (the applied values need no update).</summary>
-    internal bool SameAs(RideFactors other) =>
-        Near(SprintSpeed, other.SprintSpeed) && Near(SprintStamina, other.SprintStamina) && Near(Acceleration, other.Acceleration)
-        && Near(Turn, other.Turn) && Near(Jump, other.Jump) && SprintOn == other.SprintOn;
+    internal bool SameAs(RideFactors other)
+    {
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideFactors.SameAs", 2d, $"RideFactors.SameAs(other={other})");
+        }
 
-    // A range, not exact float equality (Sonar S1244): factors closer than this are the same setting.
-    // Stryker disable once Equality : a difference of exactly 0.00001 is neither a real setting change nor reachable from the config (steps are 0.01 or more)
-    private static bool Near(float a, float b) => System.Math.Abs(a - b) < 0.00001f;
+        return Near(SprintSpeed, other.SprintSpeed) && Near(SprintStamina, other.SprintStamina) &&
+               Near(Acceleration, other.Acceleration)
+               && Near(Turn, other.Turn) && Near(Jump, other.Jump) && SprintOn == other.SprintOn;
+    }
 
-    public override string ToString() =>
-        $"sprint x{SprintSpeed:0.##} stamina x{SprintStamina:0.##} acceleration x{Acceleration:0.##} turn x{Turn:0.##} jump x{Jump:0.##} sprintOn={SprintOn}";
+    // A range, not exact float equality (Sonar S1244): factors closer than this are the same setting. Stryker disable
+    // once Equality : a difference of exactly 0.00001 is neither a real setting change nor reachable from the config
+    // (steps are 0.01 or more)
+    private static bool Near(float a, float b)
+    {
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideFactors.Near", 2d, $"RideFactors.Near(a={a}, b={b})");
+        }
+
+        {
+            bool returnedAt63 = Math.Abs(a - b) < 0.00001f;
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Every("RideFactors.Near:63", 2d, $"RideFactors.Near: returns {returnedAt63} (line 63)");
+            }
+
+            return returnedAt63;
+        }
+    }
+
+    public override string ToString()
+    {
+        string text =
+            $"sprint x{SprintSpeed:0.##} stamina x{SprintStamina:0.##} acceleration x{Acceleration:0.##} turn " +
+            $"x{Turn:0.##} jump x{Jump:0.##} sprintOn={SprintOn}";
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideFactors.ToString", 2d, $"RideFactors.ToString: {text}");
+        }
+
+        return text;
+    }
 }

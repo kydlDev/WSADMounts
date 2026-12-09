@@ -6,7 +6,7 @@ namespace WSADMounts.Tests.Unit;
 public class RideTuningRulesTests
 {
     // the Lox's own values (rip prefab): acceleration 0.5, turn 70 / 80 deg/s, run 7 m/s; saddle drain 10 per s
-    private static readonly RideTuning Lox = new RideTuning(0.5f, 70f, 80f, 7f, 10f, 10f);
+    private static readonly RideTuning Lox = new(0.5f, 70f, 80f, 7f, 10f, 10f);
 
     [Test]
     public void SprintOn_EveryValueTimesItsFactor()
@@ -69,8 +69,10 @@ public class RideTuningRulesTests
     [Test]
     public void ToString_ShowsUnits()
     {
-        Assert.That(Lox.ToString(), Is.EqualTo("acceleration=0.5 turn=70 deg/s runTurn=80 deg/s run=7 m/s drain=10/s jump=10 m/s"));
-        Assert.That(new RideFactors(1.3f, 0.7f, 3f, 1.8f, 1.2f, true).ToString(), Is.EqualTo("sprint x1.3 stamina x0.7 acceleration x3 turn x1.8 jump x1.2 sprintOn=True"));
+        Assert.That(Lox.ToString(),
+            Is.EqualTo("acceleration=0.5 turn=70 deg/s runTurn=80 deg/s run=7 m/s drain=10/s jump=10 m/s"));
+        Assert.That(new RideFactors(1.3f, 0.7f, 3f, 1.8f, 1.2f, true).ToString(),
+            Is.EqualTo("sprint x1.3 stamina x0.7 acceleration x3 turn x1.8 jump x1.2 sprintOn=True"));
     }
 
     [TestCase(true, true, true, true)]
