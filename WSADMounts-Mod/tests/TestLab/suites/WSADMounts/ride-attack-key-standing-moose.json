@@ -1,0 +1,80 @@
+{
+  "name": "ride-attack-key-standing-moose",
+  "description": "the real Tertiary Attack Key (Unity key state) while the Moose stands: the same press as with W held",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "General/Mount Attack Keys": "OwnKeys",
+        "General/Tertiary Attack Key": "B"
+      }
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "pressKey",
+      "key": "B",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "TertiaryAttack started moose_horns_sweep",
+      "label": "the real B key (Unity key state), press 1: the third attack started"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "pressKey",
+      "key": "B",
+      "frames": 3
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "TertiaryAttack started moose_horns_sweep",
+      "label": "the real B key (Unity key state), press 2: the third attack started"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}
