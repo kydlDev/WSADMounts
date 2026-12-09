@@ -3,6 +3,7 @@
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Configuration;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
@@ -82,30 +83,60 @@ internal sealed class RidingFeature : IFeature
     /// <summary>The custom steering is active for this mount (the player's switch and the mount's choices).</summary>
     internal static bool SteeringOnFor(Character mount)
     {
-        return SteeringOn && MountOverrides.Allows(mount, MountFunction.Controls);
+        bool on = SteeringOn && MountOverrides.Allows(mount, MountFunction.Controls);
+        if (ModLog.IsDue("RidingFeature.SteeringOnFor", LogPace.Often))
+        {
+            ModLog.Verbose($"RidingFeature.SteeringOnFor: returns {on} (switch {SteeringOn})");
+        }
+
+        return on;
     }
 
     /// <summary>The mount jump is on for this mount.</summary>
     internal static bool JumpOnFor(Character mount)
     {
-        return JumpOn && MountOverrides.Allows(mount, MountFunction.Jump);
+        bool on = JumpOn && MountOverrides.Allows(mount, MountFunction.Jump);
+        if (ModLog.IsDue("RidingFeature.JumpOnFor", LogPace.Often))
+        {
+            ModLog.Verbose($"RidingFeature.JumpOnFor: returns {on} (switch {JumpOn})");
+        }
+
+        return on;
     }
 
     /// <summary>The mount attack is on for this mount.</summary>
     internal static bool AttackOnFor(Character mount)
     {
-        return AttackOn && MountOverrides.Allows(mount, MountFunction.Attack);
+        bool on = AttackOn && MountOverrides.Allows(mount, MountFunction.Attack);
+        if (ModLog.IsDue("RidingFeature.AttackOnFor", LogPace.Often))
+        {
+            ModLog.Verbose($"RidingFeature.AttackOnFor: returns {on} (switch {AttackOn})");
+        }
+
+        return on;
     }
 
     /// <summary>The faster sprint is on for this mount.</summary>
     internal static bool SprintOnFor(Character mount)
     {
-        return SprintOn && MountOverrides.Allows(mount, MountFunction.Sprint);
+        bool on = SprintOn && MountOverrides.Allows(mount, MountFunction.Sprint);
+        if (ModLog.IsDue("RidingFeature.SprintOnFor", LogPace.Often))
+        {
+            ModLog.Verbose($"RidingFeature.SprintOnFor: returns {on} (switch {SprintOn})");
+        }
+
+        return on;
     }
 
     /// <summary>The mount may not run at all: the player's switch is off (and the mount's choices allow it).</summary>
     internal static bool SprintBlockedFor(Character mount)
     {
-        return SprintBlocked && MountOverrides.Allows(mount, MountFunction.Sprint);
+        bool on = SprintBlocked && MountOverrides.Allows(mount, MountFunction.Sprint);
+        if (ModLog.IsDue("RidingFeature.SprintBlockedFor", LogPace.Often))
+        {
+            ModLog.Verbose($"RidingFeature.SprintBlockedFor: returns {on} (switch {SprintBlocked})");
+        }
+
+        return on;
     }
 }

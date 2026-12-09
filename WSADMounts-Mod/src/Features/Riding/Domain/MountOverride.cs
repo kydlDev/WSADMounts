@@ -57,7 +57,7 @@ internal readonly record struct MountOverride
 
     private bool IsOff(MountFunction function)
     {
-        return function switch
+        bool off = function switch
         {
             MountFunction.Controls => NoControls,
             MountFunction.Jump => NoJump,
@@ -65,5 +65,11 @@ internal readonly record struct MountOverride
             MountFunction.Sprint => NoSprint,
             _ => false
         };
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MountOverride.IsOff", LogPace.Often, $"MountOverride.IsOff({function}): returns {off}");
+        }
+
+        return off;
     }
 }

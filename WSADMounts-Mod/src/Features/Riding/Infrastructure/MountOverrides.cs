@@ -164,7 +164,13 @@ internal static class MountOverrides
 
         internal MountOverride Read()
         {
-            return new MountOverride(All.Value, Controls.Value, Jump.Value, Attack.Value, Sprint.Value);
+            var choice = new MountOverride(All.Value, Controls.Value, Jump.Value, Attack.Value, Sprint.Value);
+            if (ModLog.IsDue("MountEntries.Read", LogPace.Often))
+            {
+                ModLog.Verbose($"MountEntries.Read: returns {choice}");
+            }
+
+            return choice;
         }
     }
 }
