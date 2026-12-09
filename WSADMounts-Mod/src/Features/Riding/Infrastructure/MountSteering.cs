@@ -106,6 +106,22 @@ internal static class MountSteering
             moveDir.z = 0f; // the S that stopped the auto-run is still held: no back step yet (D-041)
         }
 
+        bool autoRunPress = CountAutoRun(state, autoRun);
+        var input = new RideInput(moveDir.x, moveDir.z, lookDir.x, lookDir.z, run, autoRunPress, block, state.Cruising);
+        RideCommand command = RideSteeringRules.Decide(input);
+        state.Cruising = command.Cruising;
+        state.BackLatched =
+            RideSteeringRules.BackLatch(state.BackLatched, command.Reason == RideSteeringRules.CruiseStop, heldZ);
+        bool back = command.Back && isOwner;
+        Publish(state, command, back, moveDir, run, block, isOwner);
+        ModLog.Every("MountSteering.Steer", LogPace.Often,
+            $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
+        return command;
+    }
+
+    /// <summary>Whether this tick starts a new auto-run press (only the first tick of a press counts).</summary>
+    private static bool CountAutoRun(MountSteerState state, bool autoRun)
+    {
         // the game hands the auto-run press to more than one control tick (lab a4auto1: 18:23:51.792 and .811, so it
         // toggled on and straight off again): only the first tick of a press counts
         bool autoRunPress = autoRun && !state.AutoRunWas;
@@ -118,12 +134,13 @@ internal static class MountSteering
                 $"ticks");
         }
 
-        var input = new RideInput(moveDir.x, moveDir.z, lookDir.x, lookDir.z, run, autoRunPress, block, state.Cruising);
-        RideCommand command = RideSteeringRules.Decide(input);
-        state.Cruising = command.Cruising;
-        state.BackLatched =
-            RideSteeringRules.BackLatch(state.BackLatched, command.Reason == RideSteeringRules.CruiseStop, heldZ);
-        bool back = command.Back && isOwner;
+        return autoRunPress;
+    }
+
+    /// <summary>Stores the decision on the state and applies it: back step, ZDO, and the decision log.</summary>
+    private static void Publish(MountSteerState state, RideCommand command, bool back, Vector3 moveDir, bool run,
+        bool block, bool isOwner)
+    {
         if (command.Back && !isOwner && ModLog.IsDue("MountSteering.notOwner", LogPace.Often))
         {
             ModLog.Warn(
@@ -147,10 +164,6 @@ internal static class MountSteering
         {
             WriteZdo(state);
         }
-
-        ModLog.Every("MountSteering.Steer", LogPace.Often,
-            $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
-        return command;
     }
 
     /// <summary>

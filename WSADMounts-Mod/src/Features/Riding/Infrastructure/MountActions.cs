@@ -186,6 +186,18 @@ internal static class MountActions
             return;
         }
 
+        float rising = GivePush(mount, body, grounded);
+        float after = mount.GetVelocity().y;
+        ModLog.Decision($"jump push of {mount.m_name}", after > LiftedMetres ? "lifted" : "did not lift",
+            $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), " +
+            $"after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
+    }
+
+    /// <summary>
+    ///     Jumps the mount (or pushes it when it just left the ground); gives back the upward speed it had.
+    /// </summary>
+    private static float GivePush(Character mount, Rigidbody body, bool grounded)
+    {
         Vector3 v = body.linearVelocity;
         float rising = v.y;
         if (grounded)
@@ -204,10 +216,9 @@ internal static class MountActions
                 v.z)); // left the ground a moment ago (a bump): the same push
         }
 
-        float after = mount.GetVelocity().y;
-        ModLog.Decision($"jump push of {mount.m_name}", after > LiftedMetres ? "lifted" : "did not lift",
-            $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), " +
-            $"after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
+        ModLog.Verbose(
+            $"MountActions.GivePush: {mount.m_name} grounded {grounded}, upward speed before {rising:0.##} m/s");
+        return rising;
     }
 
     private static bool DoAttack(Character mount, MountActionKind kind)
@@ -215,21 +226,7 @@ internal static class MountActions
         var humanoid = mount as Humanoid;
         List<ItemDrop.ItemData> attacks = AttacksOf(humanoid);
         bool heavy = kind == MountActionKind.HeavyAttack;
-        int index;
-        if (heavy)
-        {
-            LastHeavy.TryGetValue(mount, out int last);
-            index = MountActionRules.NextHeavy(attacks.Count, last);
-        }
-        else if (kind == MountActionKind.SecondaryAttack || kind == MountActionKind.TertiaryAttack)
-        {
-            index = MountActionRules.OwnKeyIndex(kind, attacks.Count); // own keys: a fixed attack per key
-        }
-        else
-        {
-            index = attacks.Count > 0 ? MountActionRules.LightIndex : -1;
-        }
-
+        int index = PickIndex(mount, kind, attacks.Count);
         if (humanoid == null || index < 0)
         {
             ModLog.Warn(
@@ -255,6 +252,28 @@ internal static class MountActions
         return started;
     }
 
+    /// <summary>Which of the mount's attacks the press fires (-1 for none).</summary>
+    private static int PickIndex(Character mount, MountActionKind kind, int count)
+    {
+        int index;
+        if (kind == MountActionKind.HeavyAttack)
+        {
+            LastHeavy.TryGetValue(mount, out int last);
+            index = MountActionRules.NextHeavy(count, last);
+        }
+        else if (kind == MountActionKind.SecondaryAttack || kind == MountActionKind.TertiaryAttack)
+        {
+            index = MountActionRules.OwnKeyIndex(kind, count); // own keys: a fixed attack per key
+        }
+        else
+        {
+            index = count > 0 ? MountActionRules.LightIndex : -1;
+        }
+
+        ModLog.Verbose($"MountActions.PickIndex: {kind} of {count} attack(s) -> index {index}");
+        return index;
+    }
+
     /// <summary>
     ///     The mount's attack items in the order of its prefab's m_defaultItems (the first one is the light attack).
     /// </summary>
@@ -272,14 +291,7 @@ internal static class MountActions
         List<ItemDrop.ItemData> carried = humanoid.GetInventory().GetAllItems();
         foreach (GameObject prefab in humanoid.m_defaultItems)
         {
-            // by prefab first: several attacks of one mount share the display name (Moose: all three; Asksvin: Bite and
-            // Pounce, lab a4act1)
-            ItemDrop drop = prefab != null ? prefab.GetComponent<ItemDrop>() : null;
-            string name = drop != null ? drop.m_itemData.m_shared.m_name : null;
-            Func<ItemDrop.ItemData, bool> free = i => !result.Contains(i) && i.HavePrimaryAttack();
-            ItemDrop.ItemData item =
-                carried.Find(i => i.m_dropPrefab == prefab && free(i))
-                ?? carried.Find(i => name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && free(i));
+            ItemDrop.ItemData item = FindAttack(carried, prefab, result);
             if (item != null)
             {
                 result.Add(item);
@@ -290,6 +302,22 @@ internal static class MountActions
             $"MountActions.AttacksOf: {humanoid.m_name} {result.Count} attack(s) of {humanoid.m_defaultItems.Length} " +
             $"default item(s), {carried.Count} carried: {string.Join(", ", result.ConvertAll(Name).ToArray())}");
         return result;
+    }
+
+    /// <summary>The carried item of one default-item prefab that is not taken yet (null when there is none).</summary>
+    private static ItemDrop.ItemData FindAttack(List<ItemDrop.ItemData> carried, GameObject prefab,
+        List<ItemDrop.ItemData> taken)
+    {
+        // by prefab first: several attacks of one mount share the display name (Moose: all three; Asksvin: Bite and
+        // Pounce, lab a4act1)
+        ItemDrop drop = prefab != null ? prefab.GetComponent<ItemDrop>() : null;
+        string name = drop != null ? drop.m_itemData.m_shared.m_name : null;
+        Func<ItemDrop.ItemData, bool> free = i => !taken.Contains(i) && i.HavePrimaryAttack();
+        ItemDrop.ItemData item =
+            carried.Find(i => i.m_dropPrefab == prefab && free(i))
+            ?? carried.Find(i => name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && free(i));
+        ModLog.Verbose($"MountActions.FindAttack: prefab {prefab} -> {item}");
+        return item;
     }
 
     private static string Name(ItemDrop.ItemData item)

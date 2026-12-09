@@ -97,29 +97,59 @@ internal static class BackwardWalkRules
     /// </summary>
     internal static int PickWalkClip(IReadOnlyList<string> clipNames)
     {
-        int exact = -1, loose = -1;
-        for (int i = 0; clipNames != null && i < clipNames.Count; i++)
-        {
-            // Stryker disable once String : a null clip name never matches "walk", whatever text stands in for it
-            string n = (clipNames[i] ?? string.Empty).Trim().ToLowerInvariant();
-            bool variant = n.Contains("left") || n.Contains("right") || n.Contains("turn");
-            if (exact < 0 && (n == "walk" || IsCopyOfWalk(n)))
-            {
-                exact = i;
-            }
-
-            if (loose < 0 && n.StartsWith("walk", StringComparison.Ordinal) && !variant)
-            {
-                loose = i;
-            }
-        }
-
+        int exact = FindClip(clipNames, IsExactWalk);
+        int loose = FindClip(clipNames, IsLooseWalk);
         int result = exact >= 0 ? exact : loose;
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose(
                 $"BackwardWalkRules.PickWalkClip({clipNames?.Count ?? 0} clips): exact {exact}, loose {loose} " +
                 $"-> {result}");
+        }
+
+        return result;
+    }
+
+    /// <summary>The index of the first clip whose trimmed lower-case name the test accepts, -1 for none.</summary>
+    private static int FindClip(IReadOnlyList<string> clipNames, Func<string, bool> accepts)
+    {
+        int found = -1;
+        for (int i = 0; clipNames != null && i < clipNames.Count && found < 0; i++)
+        {
+            // Stryker disable once String : a null clip name never matches "walk", whatever text stands in for it
+            string n = (clipNames[i] ?? string.Empty).Trim().ToLowerInvariant();
+            if (accepts(n))
+            {
+                found = i;
+            }
+        }
+
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Verbose($"BackwardWalkRules.FindClip({clipNames?.Count ?? 0} clips) -> {found}");
+        }
+
+        return found;
+    }
+
+    private static bool IsExactWalk(string lowerName)
+    {
+        bool result = lowerName == "walk" || IsCopyOfWalk(lowerName);
+        if (RuleLog.Due("BackwardWalkRules.IsExactWalk", LogPace.Seldom))
+        {
+            RuleLog.Verbose($"BackwardWalkRules.IsExactWalk({lowerName}) -> {result}");
+        }
+
+        return result;
+    }
+
+    private static bool IsLooseWalk(string lowerName)
+    {
+        bool variant = lowerName.Contains("left") || lowerName.Contains("right") || lowerName.Contains("turn");
+        bool result = lowerName.StartsWith("walk", StringComparison.Ordinal) && !variant;
+        if (RuleLog.Due("BackwardWalkRules.IsLooseWalk", LogPace.Seldom))
+        {
+            RuleLog.Verbose($"BackwardWalkRules.IsLooseWalk({lowerName}) -> {result}");
         }
 
         return result;

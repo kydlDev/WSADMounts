@@ -39,6 +39,7 @@ internal static class MountTuning
     /// </summary>
     internal static bool Update(Sadle saddle, Character mount, bool ridden)
     {
+        bool result;
         if (mount == null)
         {
             // Sadle.UpdateRiding can run a frame before its m_character is set (bug found by the user: a freshly tamed,
@@ -51,19 +52,9 @@ internal static class MountTuning
                     $"(ridden {ridden}) - nothing to tune this frame");
             }
 
-            {
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountTuning.Update:45", LogPace.Often,
-                        $"MountTuning.Update: returns true (line 45) - inputs (saddle={saddle}, mount={mount}, " +
-                        $"ridden={ridden})");
-                }
-
-                return true;
-            }
+            result = true;
         }
-
-        if (!ridden)
+        else if (!ridden)
         {
             // rule 38: an unridden mount that was never tuned costs one dictionary lookup (and a cheap throttle check)
             if (ModLog.IsDue("MountTuning.unridden", LogPace.Rare))
@@ -71,43 +62,65 @@ internal static class MountTuning
                 ModLog.Verbose($"MountTuning: {mount.m_name} not ridden, {Tuned.Count} mount(s) carry ridden values");
             }
 
-            {
-                bool returnedAt56 = Tuned.Count == 0 || !Tuned.ContainsKey(mount) ||
-                                    Restore(saddle, mount, "nobody rides it");
-                if (RuleLog.IsOn())
-                {
-                    ModLog.Every("MountTuning.Update:56", LogPace.Often,
-                        $"MountTuning.Update: returns {returnedAt56} (line 56)");
-                }
-
-                return returnedAt56;
-            }
+            result = Tuned.Count == 0 || !Tuned.ContainsKey(mount) || Restore(saddle, mount, "nobody rides it");
+        }
+        else
+        {
+            result = UpdateRidden(saddle, mount);
         }
 
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountTuning.Update", LogPace.Often,
+                $"MountTuning.Update: returns {result} - inputs (saddle={saddle}, mount={mount}, ridden={ridden})");
+        }
+
+        return result;
+    }
+
+    /// <summary>The ridden mount: nothing to do while its values are the wanted ones, else tune it again.</summary>
+    private static bool UpdateRidden(Sadle saddle, Character mount)
+    {
         RideFactors factors = Current();
-        if (Tuned.TryGetValue(mount, out Applied applied) && applied.Factors.SameAs(factors))
+        bool unchanged = Tuned.TryGetValue(mount, out Applied applied) && applied.Factors.SameAs(factors);
+        if (unchanged)
         {
             if (ModLog.IsDue("MountTuning.same", LogPace.Rare))
             {
                 ModLog.Verbose($"MountTuning: {mount.m_name} ridden, values unchanged ({factors})");
             }
-
-            return applied.Factors.SameAs(factors);
+        }
+        else
+        {
+            Retune(saddle, mount, applied, factors);
         }
 
-        if (applied == null)
+        bool result = unchanged || Tuned.ContainsKey(mount);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountTuning.UpdateRidden", LogPace.Often,
+                $"MountTuning.UpdateRidden: returns {result} (unchanged {unchanged}, {mount.m_name})");
+        }
+
+        return result;
+    }
+
+    /// <summary>Remembers the mount's own values (the first time) and gives it the ridden ones.</summary>
+    private static void Retune(Sadle saddle, Character mount, Applied applied, RideFactors factors)
+    {
+        Applied entry = applied;
+        if (entry == null)
         {
             Prune();
-            applied = new Applied { Own = Read(saddle, mount) };
-            Tuned[mount] = applied;
+            entry = new Applied { Own = Read(saddle, mount) };
+            Tuned[mount] = entry;
         }
 
-        applied.Factors = factors;
-        RideTuning tuned = RideTuningRules.Tune(applied.Own, factors);
+        entry.Factors = factors;
+        RideTuning tuned = RideTuningRules.Tune(entry.Own, factors);
         Write(saddle, mount, tuned);
         ModLog.State($"ride feel of {mount.m_name}", "own values", "ridden values",
-            $"{factors}: {applied.Own} -> {tuned}");
-        return Tuned.ContainsKey(mount);
+            $"{factors}: {entry.Own} -> {tuned}");
     }
 
     /// <summary>Gives the mount its own values back. Expected outcome: the mount is no longer tuned.</summary>
