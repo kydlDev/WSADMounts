@@ -5,9 +5,10 @@ using WSADMounts.Features.Riding.Domain;
 namespace WSADMounts.Features.Riding.Infrastructure;
 
 /// <summary>
-/// Tells every client when a mount starts or stops stepping back, and with which style (D-012, D-031): the mount's owner (the rider) sends one
-/// routed RPC to everybody on each change; each client starts / stops <see cref="BackwardWalkPlayer"/> on its own copy of the mount. Players who
-/// arrive later read the same facts from the mount's ZDO when it loads (<see cref="ApplyFromZdo"/>).
+///     Tells every client when a mount starts or stops stepping back, and with which style (D-012, D-031): the mount's
+///     owner (the rider) sends one routed RPC to everybody on each change; each client starts / stops
+///     <see cref="BackwardWalkPlayer" /> on its own copy of the mount. Players who arrive later read the same facts
+///     from the mount's ZDO when it loads (<see cref="ApplyFromZdo" />).
 /// </summary>
 internal static class BackwardWalkSync
 {
@@ -15,7 +16,10 @@ internal static class BackwardWalkSync
 
     private static ZRoutedRpc _registered;
 
-    /// <summary>Registers the RPC once per network session (ZRoutedRpc is made new for every world). Expected outcome: true when registered.</summary>
+    /// <summary>
+    ///     Registers the RPC once per network session (ZRoutedRpc is made new for every world). Expected outcome: true
+    ///     when registered.
+    /// </summary>
     internal static bool Register()
     {
         ZRoutedRpc rpc = ZRoutedRpc.instance;
@@ -42,11 +46,15 @@ internal static class BackwardWalkSync
         }
         else
         {
-            ModLog.Verbose($"BackwardWalkSync.Broadcast: not sent (rpc {ZRoutedRpc.instance != null}, view valid {view != null && view.IsValid()})");
+            ModLog.Verbose(
+                $"BackwardWalkSync.Broadcast: not sent (rpc {ZRoutedRpc.instance != null}, view " +
+                $"valid {view != null && view.IsValid()})");
         }
     }
 
-    /// <summary>A mount loaded on this client (Sadle.Awake): start the reversed walk if its ZDO says it is stepping back.</summary>
+    /// <summary>
+    ///     A mount loaded on this client (Sadle.Awake): start the reversed walk if its ZDO says it is stepping back.
+    /// </summary>
     internal static void ApplyFromZdo(Character mount)
     {
         ZNetView view = mount != null ? mount.GetComponent<ZNetView>() : null;
@@ -54,11 +62,14 @@ internal static class BackwardWalkSync
         bool back = zdo != null && zdo.GetBool(MountSteering.ZdoBack);
         if (back)
         {
-            Apply(mount.gameObject, true, (BackwardAnimation)zdo.GetInt(MountSteering.ZdoStyle, 0), "ZDO on load");
+            Apply(mount.gameObject, true, (BackwardAnimation)zdo.GetInt(MountSteering.ZdoStyle), "ZDO on load");
         }
         else
         {
-            ModLog.Every("BackwardWalkSync.ApplyFromZdo", 10d, $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it is not shown stepping back");
+            ModLog.Every("BackwardWalkSync.ApplyFromZdo", 10d,
+                $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO " +
+                $"says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it " +
+                $"is not shown stepping back");
         }
     }
 
@@ -71,13 +82,16 @@ internal static class BackwardWalkSync
         }
         else
         {
-            ModLog.Verbose($"BackwardWalkSync.OnBackStep: mount {id} is not loaded here (back {back}) - its ZDO is read when it loads");
+            ModLog.Verbose(
+                $"BackwardWalkSync.OnBackStep: mount {id} is not loaded here (back {back}) - its ZDO is read when it " +
+                $"loads");
         }
     }
 
     private static void Apply(GameObject go, bool back, BackwardAnimation style, string why)
     {
         bool result = back ? BackwardWalkPlayer.StartOn(go, style) : BackwardWalkPlayer.StopOn(go, "back step ended");
-        ModLog.Decision($"back step of {go.name} seen here", back ? $"show style {style}" : "normal", $"{why}, applied {result}");
+        ModLog.Decision($"back step of {go.name} seen here", back ? $"show style {style}" : "normal",
+            $"{why}, applied {result}");
     }
 }

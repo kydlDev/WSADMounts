@@ -1,38 +1,45 @@
 using HarmonyLib;
 using KydlCore.Common;
-using UnityEngine;
 using WSADMounts.Configuration;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
 
 /// <summary>
-/// Owner side: the game's Sadle.UpdateRiding walks the mount with MonsterAI.MoveTowards, which also turns it toward the walk direction. While the
-/// rider steps back, this postfix turns the facing back to the camera direction and moves the mount backwards at <see cref="ModSettings.BackStepSpeedFactor"/>
-/// of its walk speed (Character.UpdateWalking: velocity = moveDir * speed, so the length of moveDir scales the speed). Valheim 1.0.21.
+///     Owner side: the game's Sadle.UpdateRiding walks the mount with MonsterAI.MoveTowards, which also turns it toward
+///     the walk direction. While the rider steps back, this postfix turns the facing back to the camera direction and
+///     moves the mount backwards at <see cref="ModSettings.BackStepSpeedFactor" /> of its walk speed
+///     (Character.UpdateWalking: velocity = moveDir * speed, so the length of moveDir scales the speed). Valheim
+///     1.0.21.
 /// </summary>
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.UpdateRiding))]
 internal static class SadleUpdateRidingPatch
 {
     private static void Postfix(Sadle __instance, ref bool __result, Character ___m_character, MonsterAI ___m_monsterAI)
     {
-        // ride feel (D-037): ridden values while a rider is on, the mount's own values back afterwards or with the mod off
+        // ride feel (D-037): ridden values while a rider is on, the mount's own values back afterwards or with the mod
+        // off
         bool ridden = RidingFeature.Running != null && ___m_character != null && __instance.HaveValidUser();
         MountTuning.Update(__instance, ___m_character, ridden);
         if (ridden && MountStop.Hold(__instance, ___m_character, ___m_monsterAI))
         {
-            __result = true;   // instant stop (D-041): MonsterAI must not run its own branches (idle wander) under a rider who stopped
+            // instant stop (D-041): MonsterAI must not run its own branches (idle wander) under a rider who stopped
+            __result = true;
         }
-        MountSteerState state = __result && MountSteering.AnyBacking && ___m_character != null && MountSteering.IsBacking(___m_character)
-            ? MountSteering.Find(__instance)
-            : null;
+
+        MountSteerState state =
+            __result && MountSteering.AnyBacking && ___m_character != null && MountSteering.IsBacking(___m_character)
+                ? MountSteering.Find(__instance)
+                : null;
         if (state != null)
         {
             StepBack(___m_character, state);
         }
         else if (ModLog.IsDue("SadleUpdateRidingPatch.vanilla", 10d))
         {
-            ModLog.Verbose($"SadleUpdateRidingPatch: no back step (riding {__result}, any mount backing {MountSteering.AnyBacking}) - the game walks the mount");
+            ModLog.Verbose(
+                $"SadleUpdateRidingPatch: no back step (riding {__result}, any mount " +
+                $"backing {MountSteering.AnyBacking}) - the game walks the mount");
         }
     }
 
@@ -42,6 +49,9 @@ internal static class SadleUpdateRidingPatch
         mount.SetLookDir(state.Face);
         mount.SetMoveDir(state.Move * factor);
         mount.SetRun(false);
-        ModLog.Every("SadleUpdateRidingPatch.back", 2d, $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, velocity {mount.GetVelocity().magnitude:0.##} m/s");
+        ModLog.Every("SadleUpdateRidingPatch.back", 2d,
+            $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) " +
+            $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, " +
+            $"velocity {mount.GetVelocity().magnitude:0.##} m/s");
     }
 }

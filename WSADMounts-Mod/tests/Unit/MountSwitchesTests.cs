@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;
@@ -22,19 +25,19 @@ public class MountSwitchesTests
     [Test]
     public void Constructor_WhenDebugLoggingIsOn_LogsTheValuesItWasGiven()
     {
-        var lines = new System.Collections.Generic.List<string>();
-        var oldSink = WSADMounts.Core.RuleLog.Sink;
-        var oldOn = WSADMounts.Core.RuleLog.DebugOn;
-        WSADMounts.Core.RuleLog.Sink = lines.Add;
-        WSADMounts.Core.RuleLog.DebugOn = () => true;
+        var lines = new List<string>();
+        Action<string> oldSink = RuleLog.Sink;
+        Func<bool> oldOn = RuleLog.DebugOn;
+        RuleLog.Sink = lines.Add;
+        RuleLog.DebugOn = () => true;
         try
         {
             _ = new MountSwitches(true, false, true);
         }
         finally
         {
-            WSADMounts.Core.RuleLog.Sink = oldSink;
-            WSADMounts.Core.RuleLog.DebugOn = oldOn;
+            RuleLog.Sink = oldSink;
+            RuleLog.DebugOn = oldOn;
         }
 
         Assert.That(lines, Has.Some.Contains("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
@@ -44,13 +47,15 @@ public class MountSwitchesTests
     public void AttackStyle_DefaultsToCycle_AndKeepsTheGivenStyle()
     {
         Assert.That(new MountSwitches(true, true, true).AttackStyle, Is.EqualTo(MountAttackStyle.Cycle));
-        Assert.That(new MountSwitches(true, true, true, MountAttackStyle.OwnKeys).AttackStyle, Is.EqualTo(MountAttackStyle.OwnKeys));
+        Assert.That(new MountSwitches(true, true, true, MountAttackStyle.OwnKeys).AttackStyle,
+            Is.EqualTo(MountAttackStyle.OwnKeys));
     }
 
     [Test]
     public void ToString_NamesEverySwitch()
     {
-        Assert.That(new MountSwitches(true, false, true).ToString(), Is.EqualTo("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+        Assert.That(new MountSwitches(true, false, true).ToString(),
+            Is.EqualTo("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
         Assert.That(new MountSwitches(false, true, false, MountAttackStyle.OwnKeys).ToString(),
             Is.EqualTo("jumpOn=False attackOn=True controlsOn=False attackStyle=OwnKeys"));
     }

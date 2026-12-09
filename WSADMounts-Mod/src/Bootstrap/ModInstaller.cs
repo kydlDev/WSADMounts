@@ -8,9 +8,12 @@ using WSADMounts.Presentation.Hub.Registration;
 namespace WSADMounts.Bootstrap;
 
 /// <summary>
-/// The composition root (spec "Bootstrap"): builds the shared services (<see cref="DependencyRegistry"/>), the mod's KY hub page and every
-/// feature, and hands the features to the <see cref="FeatureRegistry"/> (MIGRATION_PLAN A4), which starts / stops each one live by
-/// its Enable switch. A new feature = one <c>Add(new XFeature(...))</c> line here.
+///     The composition root (spec "Bootstrap"): builds the shared services (<see cref="DependencyRegistry" />), the
+///     mod's KY hub page and every feature, and hands the features to the <see cref="FeatureRegistry" />
+///     (MIGRATION_PLAN A4), which starts / stops each one live by its Enable switch. A new feature = one <c>
+///         Add(new XFeature(...))
+///     </c>
+///     line here.
 /// </summary>
 internal sealed class ModInstaller
 {
@@ -18,13 +21,20 @@ internal sealed class ModInstaller
 
     internal ModInstaller(ConfigFile config)
     {
-        if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.ModInstaller(config={RuleLog.Shown(config)})");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModInstaller.ModInstaller(config={RuleLog.Shown(config)})");
+        }
+
         _config = config;
         Deps = new DependencyRegistry();
         Features = new FeatureRegistry(Deps.Trace);
     }
 
-    /// <summary>The running installer (test hooks and Harmony patches ask it which features run). Null before Awake / after unload.</summary>
+    /// <summary>
+    ///     The running installer (test hooks and Harmony patches ask it which features run). Null before Awake / after
+    ///     unload.
+    /// </summary>
     internal static ModInstaller Current { get; private set; }
 
     internal DependencyRegistry Deps { get; }
@@ -42,7 +52,10 @@ internal sealed class ModInstaller
         return page && started;
     }
 
-    /// <summary>Called on every config change. Expected outcome: true when every feature is in the state its switch asks for.</summary>
+    /// <summary>
+    ///     Called on every config change. Expected outcome: true when every feature is in the state its switch asks
+    ///     for.
+    /// </summary>
     internal bool Refresh()
     {
         OperationResponse<int> r = Features.Refresh();
@@ -55,8 +68,20 @@ internal sealed class ModInstaller
             ModLog.Verbose($"ModInstaller: refresh - {r}");
         }
 
-        if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Refresh: returns {r.IsSuccess}");
-        return r.IsSuccess;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModInstaller.Refresh: returns {r.IsSuccess}");
+        }
+
+        {
+            bool returnedAt76 = r.IsSuccess;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Refresh: returns {returnedAt76} (line 76)");
+            }
+
+            return returnedAt76;
+        }
     }
 
     /// <summary>Mod unload. Expected outcome: true when every feature stopped and the hub page is gone.</summary>
@@ -75,8 +100,21 @@ internal sealed class ModInstaller
         }
 
         bool result = r.IsSuccess && gone;
-        if (RuleLog.IsOn()) ModLog.Verbose($"ModInstaller.Uninstall: returns {result} (features stopped {r.IsSuccess}, hub page gone {gone})");
-        return result;
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose(
+                $"ModInstaller.Uninstall: returns {result} (features stopped {r.IsSuccess}, hub page gone {gone})");
+        }
+
+        {
+            bool returnedAt101 = result;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"ModInstaller.Uninstall: returns {returnedAt101} (line 101)");
+            }
+
+            return returnedAt101;
+        }
     }
 
     private void Add(IFeature feature)

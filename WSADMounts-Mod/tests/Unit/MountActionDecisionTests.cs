@@ -2,7 +2,10 @@ using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;
 
-/// <summary>D-037: <see cref="MountActionDecision.AnyTaken"/> says whether the game would still see a press that dismounts the rider.</summary>
+/// <summary>
+///     D-037: <see cref="MountActionDecision.AnyTaken" /> says whether the game would still see a press that dismounts
+///     the rider.
+/// </summary>
 public class MountActionDecisionTests
 {
     [TestCase(true, false, false, false)]
@@ -30,13 +33,16 @@ public class MountActionDecisionTests
     {
         var decision = new MountActionDecision(MountActionKind.Jump, true, false, true, false, "jump key");
 
-        Assert.That(decision.ToString(), Is.EqualTo("action=Jump take(jump=True attack=False secondary=True dodge=False tertiary=False) reason=jump key"));
+        Assert.That(decision.ToString(),
+            Is.EqualTo(
+                "action=Jump take(jump=True attack=False secondary=True dodge=False tertiary=False) reason=jump key"));
     }
 
     [Test]
     public void TakeTertiary_IsKept_ButIsNotAGamePress()
     {
-        var decision = new MountActionDecision(MountActionKind.TertiaryAttack, false, false, false, false, "tertiary", takeTertiary: true);
+        var decision =
+            new MountActionDecision(MountActionKind.TertiaryAttack, false, false, false, false, "tertiary", true);
 
         Assert.That(decision.TakeTertiary, Is.True);
         Assert.That(decision.AnyTaken, Is.False);

@@ -1,26 +1,26 @@
 using System.Collections.Generic;
 
-namespace WSADMounts.Ui
+namespace WSADMounts.Ui;
+
+/// <summary>
+///     Player-facing text of the mod, English only (user rule: no other languages). Shared by the game (registered in
+///     Plugin.Awake through KydlCore.Common.Loc) and the Unity preview (English). Every key starts with "wsadmounts_"
+///     so it never clashes with another mod.
+/// </summary>
+internal static class UiText
 {
-    /// <summary>
-    /// Player-facing text of the mod, English only (user rule: no other languages). Shared by the game (registered in Plugin.Awake through KydlCore.Common.Loc)
-    /// and the Unity preview (English). Every key starts with "wsadmounts_" so it never clashes with another mod.
-    /// </summary>
-    internal static class UiText
+    internal static readonly Dictionary<string, string> En = new()
     {
-        internal static readonly Dictionary<string, string> En = new Dictionary<string, string>
-        {
-            { "wsadmounts_menu_title", "WSADMounts" },
-            { "wsadmounts_menu_footer", "Esc to close" },
-            { "wsadmounts_tab_settings", "Settings" },
-        };
+        { "wsadmounts_menu_title", "WSADMounts" },
+        { "wsadmounts_menu_footer", "Esc to close" },
+        { "wsadmounts_tab_settings", "Settings" }
+    };
 
 
-        /// English text (the Unity preview; the game reads the same table through KydlCore.Common.Loc).
-        internal static string English(string key)
-        {
-            string s;
-            return En.TryGetValue(key, out s) ? s : key;
-        }
+    /// English text (the Unity preview; the game reads the same table through KydlCore.Common.Loc).
+    internal static string English(string key)
+    {
+        string s;
+        return En.TryGetValue(key, out s) ? s : key;
     }
 }

@@ -3,12 +3,14 @@ using WSADMounts.Core;
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>
-/// The rider's presses in one control frame and the player's switches, copied out of the game (no game types, so the rule is unit-tested).
-/// The presses are the game's button-down edges (Player.SetControls: jump, attack, secondaryAttack, dodge).
+///     The rider's presses in one control frame and the player's switches, copied out of the game (no game types, so
+///     the rule is unit-tested). The presses are the game's button-down edges (Player.SetControls: jump, attack,
+///     secondaryAttack, dodge).
 /// </summary>
 internal readonly struct MountActionInput
 {
-    internal MountActionInput(bool jump, bool attack, bool secondary, bool dodge, MountSwitches switches, bool tertiary = false)
+    internal MountActionInput(bool jump, bool attack, bool secondary, bool dodge, MountSwitches switches,
+        bool tertiary = false)
     {
         Jump = jump;
         Attack = attack;
@@ -44,5 +46,18 @@ internal readonly struct MountActionInput
     /// <summary>Any of the five presses (the patch returns at once without one).</summary>
     internal bool AnyPress => Jump || Attack || Secondary || Dodge || Tertiary;
 
-    public override string ToString() => $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} tertiary={Tertiary} {Switches}";
+    public override string ToString()
+    {
+        {
+            string returnedAt52 =
+                $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} tertiary={Tertiary} {Switches}";
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Every("MountActionInput.ToString:52", 2d,
+                    $"MountActionInput.ToString: returns {returnedAt52} (line 52)");
+            }
+
+            return returnedAt52;
+        }
+    }
 }

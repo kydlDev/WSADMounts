@@ -1,12 +1,19 @@
+using System;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;
 
-/// <summary>D-037: what a rider's jump / attack / secondary / dodge press does, and which presses no longer dismount.</summary>
+/// <summary>
+///     D-037: what a rider's jump / attack / secondary / dodge press does, and which presses no longer dismount.
+/// </summary>
 public class MountActionRulesTests
 {
-    private static MountActionDecision Decide(bool jump, bool attack, bool secondary, bool dodge, bool jumpOn = true, bool attackOn = true, bool controlsOn = true) =>
-        MountActionRules.Decide(new MountActionInput(jump, attack, secondary, dodge, new MountSwitches(jumpOn, attackOn, controlsOn)));
+    private static MountActionDecision Decide(bool jump, bool attack, bool secondary, bool dodge, bool jumpOn = true,
+        bool attackOn = true, bool controlsOn = true)
+    {
+        return MountActionRules.Decide(new MountActionInput(jump, attack, secondary, dodge,
+            new MountSwitches(jumpOn, attackOn, controlsOn)));
+    }
 
     [Test]
     public void NoPress_NothingTaken()
@@ -29,7 +36,7 @@ public class MountActionRulesTests
     [Test]
     public void Jump_Off_LeftToTheGame_WhichDismounts()
     {
-        MountActionDecision d = Decide(true, false, false, false, jumpOn: false);
+        MountActionDecision d = Decide(true, false, false, false, false);
         Assert.That(d.Action, Is.EqualTo(MountActionKind.None));
         Assert.That(d.TakeJump, Is.False);
         Assert.That(d.Reason, Is.EqualTo(MountActionRules.Game));
@@ -90,7 +97,7 @@ public class MountActionRulesTests
     [Test]
     public void JumpOff_AttackOn_OnlyAttackTaken()
     {
-        MountActionDecision d = Decide(true, true, false, false, jumpOn: false);
+        MountActionDecision d = Decide(true, true, false, false, false);
         Assert.That(d.Action, Is.EqualTo(MountActionKind.LightAttack));
         Assert.That(d.TakeJump, Is.False);
         Assert.That(d.TakeAttack, Is.True);
@@ -120,11 +127,17 @@ public class MountActionRulesTests
         Assert.That(text, Does.Contain("action=Jump"));
         Assert.That(text, Does.Contain("jump=True"));
         Assert.That(new MountActionInput(true, false, true, false, new MountSwitches(true, false, true)).ToString(),
-            Is.EqualTo("jump=True attack=False secondary=True dodge=False tertiary=False jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+            Is.EqualTo(
+                "jump=True attack=False secondary=True dodge=False tertiary=False jumpOn=True attackOn=False " +
+                "controlsOn=True attackStyle=Cycle"));
     }
 
-    private static MountActionDecision Own(bool attack, bool secondary, bool tertiary, bool attackOn = true, MountAttackStyle style = MountAttackStyle.OwnKeys, bool jump = false) =>
-        MountActionRules.Decide(new MountActionInput(jump, attack, secondary, false, new MountSwitches(true, attackOn, true, style), tertiary));
+    private static MountActionDecision Own(bool attack, bool secondary, bool tertiary, bool attackOn = true,
+        MountAttackStyle style = MountAttackStyle.OwnKeys, bool jump = false)
+    {
+        return MountActionRules.Decide(new MountActionInput(jump, attack, secondary, false,
+            new MountSwitches(true, attackOn, true, style), tertiary));
+    }
 
     [Test]
     public void OwnKeys_Secondary_IsTheSecondAttack_NotTheCycle()
@@ -163,7 +176,7 @@ public class MountActionRulesTests
         Assert.That(cycle.TakeTertiary, Is.False);
         Assert.That(cycle.Reason, Is.EqualTo(MountActionRules.Game));
 
-        MountActionDecision off = Own(false, true, true, attackOn: false);
+        MountActionDecision off = Own(false, true, true, false);
         Assert.That(off.Action, Is.EqualTo(MountActionKind.None));
         Assert.That(off.TakeTertiary, Is.False);
         Assert.That(off.TakeSecondary, Is.False);
@@ -190,7 +203,7 @@ public class MountActionRulesTests
     [TestCase("HeavyAttack", 3, -1)]
     public void OwnKeyIndex_PicksTheAttackOfTheKey(string kindName, int count, int expected)
     {
-        var kind = (MountActionKind)System.Enum.Parse(typeof(MountActionKind), kindName);
+        var kind = (MountActionKind)Enum.Parse(typeof(MountActionKind), kindName);
 
         Assert.That(MountActionRules.OwnKeyIndex(kind, count), Is.EqualTo(expected));
     }
@@ -198,7 +211,8 @@ public class MountActionRulesTests
     [Test]
     public void TertiaryPress_CountsAsAPress_AndShowsInTheInputText()
     {
-        var input = new MountActionInput(false, false, false, false, new MountSwitches(true, true, true, MountAttackStyle.OwnKeys), true);
+        var input = new MountActionInput(false, false, false, false,
+            new MountSwitches(true, true, true, MountAttackStyle.OwnKeys), true);
         Assert.That(input.AnyPress, Is.True);
         Assert.That(input.ToString(), Does.Contain("tertiary=True"));
     }

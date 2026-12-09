@@ -4,9 +4,10 @@ using UnityEngine;
 namespace WSADMounts.Testing.TestHooks;
 
 /// <summary>
-/// TEST ONLY: a move input the lab hands to the rider's control step instead of the keys / stick (the game calls Sadle.ApplyControlls every frame
-/// with the real input, so a single hook call would be undone the next frame). Inert unless a test arms it; it expires by itself after the armed
-/// seconds and is disarmed by WSADMounts.rideReset. Lets the lab feed stick-like values (z = -0.5) the keyboard cannot make.
+///     TEST ONLY: a move input the lab hands to the rider's control step instead of the keys / stick (the game calls
+///     Sadle.ApplyControlls every frame with the real input, so a single hook call would be undone the next frame).
+///     Inert unless a test arms it; it expires by itself after the armed seconds and is disarmed by
+///     WSADMounts.rideReset. Lets the lab feed stick-like values (z = -0.5) the keyboard cannot make.
 /// </summary>
 internal static class RideTestInput
 {
@@ -32,7 +33,10 @@ internal static class RideTestInput
         ModLog.Info($"RideTestInput: disarmed ({why}, was armed {was})");
     }
 
-    /// <summary>The rider's control step: replaces move / run while armed. Expected outcome: true when the test input was used.</summary>
+    /// <summary>
+    ///     The rider's control step: replaces move / run while armed. Expected outcome: true when the test input was
+    ///     used.
+    /// </summary>
     internal static bool Apply(ref Vector3 moveDir, ref bool run)
     {
         bool armed = Armed;
@@ -40,7 +44,9 @@ internal static class RideTestInput
         {
             moveDir = _move;
             run = _run;
-            ModLog.Every("RideTestInput.Apply", 1d, $"RideTestInput: test input move=({_move.x:0.##},{_move.z:0.##}) run={_run}, {_until - Time.time:0.0} s left");
+            ModLog.Every("RideTestInput.Apply", 1d,
+                $"RideTestInput: test input move=({_move.x:0.##},{_move.z:0.##}) " +
+                $"run={_run}, {_until - Time.time:0.0} s left");
         }
 
         return armed;

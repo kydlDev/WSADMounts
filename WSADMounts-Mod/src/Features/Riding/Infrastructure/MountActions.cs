@@ -1,50 +1,61 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Configuration;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 
 /// <summary>
-/// Makes a ridden mount jump or attack (D-037). The rider owns the mount while riding (Sadle.RPC_RequestControl hands the ZDO to the rider),
-/// so the action normally runs right here; otherwise the mod's RPC <see cref="Rpc"/> asks the owner. Jump = the game's own Character.Jump
-/// (m_jumpForce 10 on Lox / Asksvin / Moose, animator trigger "jump", synced by ZSyncAnimation). Attack = equip one of the mount's own attack
-/// items and start it with Humanoid.StartAttack, as MonsterAI.DoAttack does; the AI only swaps the weapon while it has a target and is not
-/// attacking (MonsterAI.SelectBestAttack), and a ridden mount that moves never reaches that code (Sadle.UpdateRiding returns true first).
+///     Makes a ridden mount jump or attack (D-037). The rider owns the mount while riding (Sadle.RPC_RequestControl
+///     hands the ZDO to the rider), so the action normally runs right here; otherwise the mod's RPC <see cref="Rpc" />
+///     asks the owner. Jump = the game's own Character.Jump (m_jumpForce 10 on Lox / Asksvin / Moose, animator trigger
+///     "jump", synced by ZSyncAnimation). Attack = equip one of the mount's own attack items and start it with
+///     Humanoid.StartAttack, as MonsterAI.DoAttack does; the AI only swaps the weapon while it has a target and is not
+///     attacking (MonsterAI.SelectBestAttack), and a ridden mount that moves never reaches that code
+///     (Sadle.UpdateRiding returns true first).
 /// </summary>
 internal static class MountActions
 {
     internal const string Rpc = "WSADMounts_MountAction_v1";
 
-    /// <summary>The last action this client ran as the mount's owner, e.g. "LightAttack started lox_bite" (log and lab hooks).</summary>
-    internal static string LastAction { get; private set; } = "none";
+    // grace time after the last ground contact in which a push still counts (lab a4auto1: the Moose bounced a few cm
+    // off the ledge at the push moment and the jump was skipped - for a player that is a pressed jump that does
+    // nothing)
+    private const float GroundGrace = 0.25f;
 
     // The heavy attack each mount fired last (secondary attack cycles through them).
-    private static readonly Dictionary<Character, int> LastHeavy = new Dictionary<Character, int>();
+    private static readonly Dictionary<Character, int> LastHeavy = new();
 
     private static string _lastItem = "-";
 
-    // grace time after the last ground contact in which a push still counts (lab a4auto1: the Moose bounced a few cm off the ledge
-    // at the push moment and the jump was skipped - for a player that is a pressed jump that does nothing)
-    private const float GroundGrace = 0.25f;
-
-    private static readonly HarmonyLib.AccessTools.FieldRef<Character, float> LastGroundTouch =
-        HarmonyLib.AccessTools.FieldRefAccess<Character, float>("m_lastGroundTouch");
+    private static readonly AccessTools.FieldRef<Character, float> LastGroundTouch =
+        AccessTools.FieldRefAccess<Character, float>("m_lastGroundTouch");
 
     // mounts whose push is still to come (one jump at a time)
-    private static readonly HashSet<Character> Pushing = new HashSet<Character>();
+    private static readonly HashSet<Character> Pushing = new();
 
-    /// <summary>Clears <see cref="LastAction"/> (lab hooks read each action once).</summary>
+    /// <summary>
+    ///     The last action this client ran as the mount's owner, e.g. "LightAttack started lox_bite" (log and lab
+    ///     hooks).
+    /// </summary>
+    internal static string LastAction { get; private set; } = "none";
+
+    /// <summary>Clears <see cref="LastAction" /> (lab hooks read each action once).</summary>
     internal static void ForgetLast(string why)
     {
         ModLog.Verbose($"MountActions.ForgetLast: '{LastAction}' forgotten ({why})");
         LastAction = "none";
     }
 
-    /// <summary>Registers the owner-side RPC on this mount's network view (Sadle.Awake). Expected outcome: true when registered.</summary>
+    /// <summary>
+    ///     Registers the owner-side RPC on this mount's network view (Sadle.Awake). Expected outcome: true when
+    ///     registered.
+    /// </summary>
     internal static bool Register(ZNetView view, Character mount)
     {
         bool ok = view != null && view.IsValid() && mount != null;
@@ -53,19 +64,45 @@ internal static class MountActions
             view.Register<int>(Rpc, (sender, kind) => OnRpc(mount, sender, kind));
         }
 
-        if (ModLog.IsDue("MountActions.Register", 10d)) ModLog.Verbose($"MountActions.Register: {(mount != null ? mount.m_name : "<none>")} view valid {view != null && view.IsValid()} -> {ok}");
-        return ok;
+        if (ModLog.IsDue("MountActions.Register", 10d))
+        {
+            ModLog.Verbose(
+                $"MountActions.Register: {(mount != null ? mount.m_name : "<none>")} view " +
+                $"valid {view != null && view.IsValid()} -> {ok}");
+        }
+
+        {
+            bool returnedAt74 = ok;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("MountActions.Register:74", 2d,
+                    $"MountActions.Register: returns {returnedAt74} (line 74)");
+            }
+
+            return returnedAt74;
+        }
     }
 
     /// <summary>
-    /// The rider asked for <paramref name="kind"/>. Expected outcome: true when it ran here (owner) or the RPC to the owner was sent.
+    ///     The rider asked for <paramref name="kind" />. Expected outcome: true when it ran here (owner) or the RPC to
+    ///     the owner was sent.
     /// </summary>
     internal static bool Request(Character mount, ZNetView view, MountActionKind kind)
     {
         if (kind == MountActionKind.None || mount == null || view == null || !view.IsValid())
         {
-            ModLog.Verbose($"MountActions.Request: nothing to do (kind {kind}, mount {mount != null}, view valid {view != null && view.IsValid()})");
-            return kind == MountActionKind.None;
+            ModLog.Verbose(
+                $"MountActions.Request: nothing to do (kind {kind}, mount {mount != null}, view " +
+                $"valid {view != null && view.IsValid()})");
+            {
+                bool returnedAt88 = kind == MountActionKind.None;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Verbose($"MountActions.Request: returns {returnedAt88} (line 88)");
+                }
+
+                return returnedAt88;
+            }
         }
 
         if (view.IsOwner())
@@ -75,8 +112,17 @@ internal static class MountActions
         }
 
         view.InvokeRPC(Rpc, (int)kind);
-        ModLog.Decision($"mount action of {mount.m_name}", $"sent {kind} to the owner", $"owner {view.GetZDO().GetOwner()}, me {ZDOMan.GetSessionID()}");
-        return view.IsValid();
+        ModLog.Decision($"mount action of {mount.m_name}", $"sent {kind} to the owner",
+            $"owner {view.GetZDO().GetOwner()}, me {ZDOMan.GetSessionID()}");
+        {
+            bool returnedAt100 = view.IsValid();
+            if (RuleLog.IsOn())
+            {
+                ModLog.Verbose($"MountActions.Request: returns {returnedAt100} (line 100)");
+            }
+
+            return returnedAt100;
+        }
     }
 
     private static void OnRpc(Character mount, long sender, int kind)
@@ -90,7 +136,9 @@ internal static class MountActions
         }
         else
         {
-            ModLog.Warn($"MountActions.OnRpc: ignored kind {kind} from {sender} (known {known}, owner here {owner}, mount {(mount != null ? mount.m_name : "<none>")})");
+            ModLog.Warn(
+                $"MountActions.OnRpc: ignored kind {kind} from {sender} (known {known}, owner here {owner}, " +
+                $"mount {(mount != null ? mount.m_name : "<none>")})");
         }
     }
 
@@ -104,8 +152,9 @@ internal static class MountActions
     }
 
     /// <summary>
-    /// Space: the jump starts now (front legs first), the push of the hind legs lifts the mount after RideJumpPushDelay (user 2026-11-25, D-039).
-    /// Expected outcome: true when the mount stood on the ground and the push is on its way (one jump at a time).
+    ///     Space: the jump starts now (front legs first), the push of the hind legs lifts the mount after
+    ///     RideJumpPushDelay (user 2026-11-25, D-039). Expected outcome: true when the mount stood on the ground and
+    ///     the push is on its way (one jump at a time).
     /// </summary>
     private static bool DoJump(Character mount)
     {
@@ -114,13 +163,23 @@ internal static class MountActions
         bool start = onGround && free;
         if (start)
         {
-            JumpSync.Broadcast(mount);   // every client plays the jump clip from the key press on (D-040)
+            JumpSync.Broadcast(mount); // every client plays the jump clip from the key press on (D-040)
             Pushing.Add(mount);
             mount.StartCoroutine(PushAfter(mount, ModSettings.RideJumpPushDelay.Value));
         }
 
-        ModLog.Verbose($"MountActions.DoJump: {mount.m_name} on ground {onGround}, no jump under way {free} -> push in {ModSettings.RideJumpPushDelay.Value:0.##} s {start}");
-        return start;
+        ModLog.Verbose(
+            $"MountActions.DoJump: {mount.m_name} on ground {onGround}, no jump under way {free} -> push " +
+            $"in {ModSettings.RideJumpPushDelay.Value:0.##} s {start}");
+        {
+            bool returnedAt149 = start;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("MountActions.DoJump:149", 2d, $"MountActions.DoJump: returns {returnedAt149} (line 149)");
+            }
+
+            return returnedAt149;
+        }
     }
 
     private static IEnumerator PushAfter(Character mount, float delay)
@@ -134,7 +193,10 @@ internal static class MountActions
         Pushed(mount);
     }
 
-    /// <summary>The hind-leg push: same height every jump (D-039) - the upward speed a slope or a step gave the mount is taken away first.</summary>
+    /// <summary>
+    ///     The hind-leg push: same height every jump (D-039) - the upward speed a slope or a step gave the mount is
+    ///     taken away first.
+    /// </summary>
     private static void Pushed(Character mount)
     {
         Pushing.Remove(mount);
@@ -143,8 +205,18 @@ internal static class MountActions
         bool grounded = mount != null && mount.IsOnGround();
         if (body == null || (!grounded && sinceGround >= GroundGrace))
         {
-            ModLog.Verbose($"MountActions.Pushed: {(mount != null ? mount.m_name : "<none>")} no push (body {body != null}, on ground {grounded}, {sinceGround:0.00} s since the ground)");
-            return;
+            ModLog.Verbose(
+                $"MountActions.Pushed: {(mount != null ? mount.m_name : "<none>")} no push (body {body != null}, on " +
+                $"ground {grounded}, {sinceGround:0.00} s since the ground)");
+            {
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("MountActions.Pushed:178", 2d,
+                        $"MountActions.Pushed: returns (line 178) - inputs (mount={mount})");
+                }
+
+                return;
+            }
         }
 
         Vector3 v = body.linearVelocity;
@@ -161,12 +233,14 @@ internal static class MountActions
         }
         else
         {
-            mount.ForceJump(new Vector3(v.x, mount.m_jumpForce, v.z));   // left the ground a moment ago (a bump): the same push
+            mount.ForceJump(new Vector3(v.x, mount.m_jumpForce,
+                v.z)); // left the ground a moment ago (a bump): the same push
         }
 
         float after = mount.GetVelocity().y;
         ModLog.Decision($"jump push of {mount.m_name}", after > 0.5f ? "lifted" : "did not lift",
-            $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
+            $"on ground {grounded} ({sinceGround:0.00} s since), upward speed before {rising:0.##} m/s (reset to 0), " +
+            $"after {after:0.##} m/s, jump force {mount.m_jumpForce:0.#} m/s");
     }
 
     private static bool DoAttack(Character mount, MountActionKind kind)
@@ -182,7 +256,7 @@ internal static class MountActions
         }
         else if (kind == MountActionKind.SecondaryAttack || kind == MountActionKind.TertiaryAttack)
         {
-            index = MountActionRules.OwnKeyIndex(kind, attacks.Count);   // own keys: a fixed attack per key
+            index = MountActionRules.OwnKeyIndex(kind, attacks.Count); // own keys: a fixed attack per key
         }
         else
         {
@@ -191,13 +265,24 @@ internal static class MountActions
 
         if (humanoid == null || index < 0)
         {
-            ModLog.Warn($"MountActions.DoAttack: {mount.m_name} has no attack (humanoid {humanoid != null}, attacks {attacks.Count})");
-            return index >= 0 && humanoid != null;
+            ModLog.Warn(
+                $"MountActions.DoAttack: {mount.m_name} has no attack (humanoid {humanoid != null}, " +
+                $"attacks {attacks.Count})");
+            {
+                bool returnedAt230 = index >= 0 && humanoid != null;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("MountActions.DoAttack:230", 2d,
+                        $"MountActions.DoAttack: returns {returnedAt230} (line 230)");
+                }
+
+                return returnedAt230;
+            }
         }
 
         ItemDrop.ItemData item = attacks[index];
         _lastItem = Name(item);
-        bool equipped = humanoid.IsItemEquiped(item) || humanoid.EquipItem(item, triggerEquipEffects: false);
+        bool equipped = humanoid.IsItemEquiped(item) || humanoid.EquipItem(item, false);
         bool started = equipped && humanoid.StartAttack(null, false);
         if (started && heavy)
         {
@@ -206,39 +291,94 @@ internal static class MountActions
         }
 
         string animation = item.m_shared.m_attack?.m_attackAnimation ?? "<none>";
-        ModLog.Verbose($"MountActions.DoAttack: {mount.m_name} {kind} attack {index + 1} of {attacks.Count} '{Name(item)}' (animation {animation}), equipped {equipped}, in attack {humanoid.InAttack()} -> started {started}");
-        return started;
+        ModLog.Verbose(
+            $"MountActions.DoAttack: {mount.m_name} {kind} attack {index + 1} of {attacks.Count} '{Name(item)}' " +
+            $"(animation {animation}), equipped {equipped}, in attack {humanoid.InAttack()} -> started {started}");
+        {
+            bool returnedAt247 = started;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("MountActions.DoAttack:247", 2d,
+                    $"MountActions.DoAttack: returns {returnedAt247} (line 247)");
+            }
+
+            return returnedAt247;
+        }
     }
 
-    /// <summary>The mount's attack items in the order of its prefab's m_defaultItems (the first one is the light attack).</summary>
+    /// <summary>
+    ///     The mount's attack items in the order of its prefab's m_defaultItems (the first one is the light attack).
+    /// </summary>
     private static List<ItemDrop.ItemData> AttacksOf(Humanoid humanoid)
     {
         var result = new List<ItemDrop.ItemData>();
         if (humanoid == null || humanoid.m_defaultItems == null)
         {
-            ModLog.Verbose($"MountActions.AttacksOf: no attacks (humanoid {humanoid != null}, default items {humanoid?.m_defaultItems != null})");
-            return result;
+            ModLog.Verbose(
+                $"MountActions.AttacksOf: no attacks (humanoid {humanoid != null}, default " +
+                $"items {humanoid?.m_defaultItems != null})");
+            {
+                List<ItemDrop.ItemData> returnedAt261 = result;
+                if (RuleLog.IsOn())
+                {
+                    ModLog.Every("MountActions.AttacksOf:261", 2d,
+                        $"MountActions.AttacksOf: returns {returnedAt261} (line 261)");
+                }
+
+                return returnedAt261;
+            }
         }
 
         List<ItemDrop.ItemData> carried = humanoid.GetInventory().GetAllItems();
         foreach (GameObject prefab in humanoid.m_defaultItems)
         {
-            // by prefab first: several attacks of one mount share the display name (Moose: all three; Asksvin: Bite and Pounce, lab a4act1)
+            // by prefab first: several attacks of one mount share the display name (Moose: all three; Asksvin: Bite and
+            // Pounce, lab a4act1)
             ItemDrop drop = prefab != null ? prefab.GetComponent<ItemDrop>() : null;
             string name = drop != null ? drop.m_itemData.m_shared.m_name : null;
-            ItemDrop.ItemData item = carried.Find(i => i.m_dropPrefab == prefab && !result.Contains(i) && i.HavePrimaryAttack())
-                ?? carried.Find(i => name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && !result.Contains(i) && i.HavePrimaryAttack());
+            ItemDrop.ItemData item =
+                carried.Find(i => i.m_dropPrefab == prefab && !result.Contains(i) && i.HavePrimaryAttack())
+                ?? carried.Find(i =>
+                    name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && !result.Contains(i) &&
+                    i.HavePrimaryAttack());
             if (item != null)
             {
                 result.Add(item);
             }
         }
 
-        ModLog.Verbose($"MountActions.AttacksOf: {humanoid.m_name} {result.Count} attack(s) of {humanoid.m_defaultItems.Length} default item(s), {carried.Count} carried: {string.Join(", ", result.ConvertAll(Name).ToArray())}");
-        return result;
+        ModLog.Verbose(
+            $"MountActions.AttacksOf: {humanoid.m_name} {result.Count} attack(s) of {humanoid.m_defaultItems.Length} " +
+            $"default item(s), {carried.Count} carried: {string.Join(", ", result.ConvertAll(Name).ToArray())}");
+        {
+            List<ItemDrop.ItemData> returnedAt285 = result;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("MountActions.AttacksOf:285", 2d,
+                    $"MountActions.AttacksOf: returns {returnedAt285} (line 285)");
+            }
+
+            return returnedAt285;
+        }
     }
 
-    private static string Name(ItemDrop.ItemData item) => item.m_dropPrefab != null ? item.m_dropPrefab.name : item.m_shared.m_name;
+    private static string Name(ItemDrop.ItemData item)
+    {
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountActions.Name", 2d, $"MountActions.Name(item={item})");
+        }
+
+        {
+            string returnedAt291 = item.m_dropPrefab != null ? item.m_dropPrefab.name : item.m_shared.m_name;
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("MountActions.Name:291", 2d, $"MountActions.Name: returns {returnedAt291} (line 291)");
+            }
+
+            return returnedAt291;
+        }
+    }
 
     private static void Prune()
     {
@@ -251,7 +391,10 @@ internal static class MountActions
         var gone = new List<Character>();
         foreach (Character known in LastHeavy.Keys)
         {
-            if (known == null) gone.Add(known);
+            if (known == null)
+            {
+                gone.Add(known);
+            }
         }
 
         gone.ForEach(g => LastHeavy.Remove(g));

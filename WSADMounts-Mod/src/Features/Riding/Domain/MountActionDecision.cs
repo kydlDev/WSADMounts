@@ -3,12 +3,14 @@ using WSADMounts.Core;
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>
-/// The answer of <see cref="MountActionRules.Decide"/>: what the mount does, and which presses the mod takes away from the game. A press the
-/// mod keeps reaches the game, which dismounts the rider on it (vanilla Player.SetControls).
+///     The answer of <see cref="MountActionRules.Decide" />: what the mount does, and which presses the mod takes away
+///     from the game. A press the mod keeps reaches the game, which dismounts the rider on it (vanilla
+///     Player.SetControls).
 /// </summary>
 internal readonly struct MountActionDecision
 {
-    internal MountActionDecision(MountActionKind action, bool takeJump, bool takeAttack, bool takeSecondary, bool takeDodge, string reason,
+    internal MountActionDecision(MountActionKind action, bool takeJump, bool takeAttack, bool takeSecondary,
+        bool takeDodge, string reason,
         bool takeTertiary = false)
     {
         Action = action;
@@ -40,15 +42,30 @@ internal readonly struct MountActionDecision
     /// <summary>The mod takes the dodge press.</summary>
     internal bool TakeDodge { get; }
 
-    /// <summary>The mod uses the press of its own Tertiary Attack Key (nothing to take from the game: the game has no such button).</summary>
+    /// <summary>
+    ///     The mod uses the press of its own Tertiary Attack Key (nothing to take from the game: the game has no such
+    ///     button).
+    /// </summary>
     internal bool TakeTertiary { get; }
 
     /// <summary>The branch that decided (for the log).</summary>
     internal string Reason { get; }
 
-    /// <summary>Whether the mod takes a press away from the game (the game would otherwise dismount the rider on it).</summary>
+    /// <summary>
+    ///     Whether the mod takes a press away from the game (the game would otherwise dismount the rider on it).
+    /// </summary>
     internal bool AnyTaken => TakeJump || TakeAttack || TakeSecondary || TakeDodge;
 
-    public override string ToString() =>
-        $"action={Action} take(jump={TakeJump} attack={TakeAttack} secondary={TakeSecondary} dodge={TakeDodge} tertiary={TakeTertiary}) reason={Reason}";
+    public override string ToString()
+    {
+        string text =
+            $"action={Action} take(jump={TakeJump} attack={TakeAttack} secondary={TakeSecondary} dodge={TakeDodge} " +
+            $"tertiary={TakeTertiary}) reason={Reason}";
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("MountActionDecision.ToString", 2d, $"MountActionDecision.ToString: {text}");
+        }
+
+        return text;
+    }
 }

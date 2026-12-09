@@ -4,8 +4,8 @@ using UnityEngine;
 namespace WSADMounts.Testing.TestHooks;
 
 /// <summary>
-/// TEST ONLY: keeps the highest point a mount reaches after WSADMounts.airMark (a jump lasts well under a second; the lab's next hook call
-/// would miss the top). Removes itself after <see cref="MaxSeconds"/>.
+///     TEST ONLY: keeps the highest point a mount reaches after WSADMounts.airMark (a jump lasts well under a second;
+///     the lab's next hook call would miss the top). Removes itself after <see cref="MaxSeconds" />.
 /// </summary>
 internal sealed class AirSampler : MonoBehaviour
 {
@@ -15,14 +15,6 @@ internal sealed class AirSampler : MonoBehaviour
     internal float StartY { get; private set; }
 
     internal float PeakY { get; private set; }
-
-    internal void Begin()
-    {
-        StartY = transform.position.y;
-        PeakY = StartY;
-        _until = Time.time + MaxSeconds;
-        ModLog.Verbose($"AirSampler.Begin: {name} at y {StartY:0.00} m for {MaxSeconds:0} s");
-    }
 
     private void Update()
     {
@@ -39,6 +31,15 @@ internal sealed class AirSampler : MonoBehaviour
             PeakY = y;
         }
 
-        ModLog.Every("AirSampler.Update", 2d, $"AirSampler: {name} y {y:0.00} m, peak {PeakY - StartY:0.00} m above the start");
+        ModLog.Every("AirSampler.Update", 2d,
+            $"AirSampler: {name} y {y:0.00} m, peak {PeakY - StartY:0.00} m above the start");
+    }
+
+    internal void Begin()
+    {
+        StartY = transform.position.y;
+        PeakY = StartY;
+        _until = Time.time + MaxSeconds;
+        ModLog.Verbose($"AirSampler.Begin: {name} at y {StartY:0.00} m for {MaxSeconds:0} s");
     }
 }

@@ -1,30 +1,34 @@
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Configuration;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Testing.TestHooks;
 
 /// <summary>
-/// TestLab hooks for the riding feature (T-005e): spawn a tame, saddled mount in front of the arena spot, mount it through the game's own saddle
-/// (Sadle.Interact), feed it input (<see cref="RideTestInput"/>, read by the real control patch), and judge what happened. Judging hooks return
-/// "ok" or "bad: ..." (the lab compares with expect "ok": `do: hook` ignores min / max), and log the measured numbers either way.
+///     TestLab hooks for the riding feature (T-005e): spawn a tame, saddled mount in front of the arena spot, mount it
+///     through the game's own saddle (Sadle.Interact), feed it input (<see cref="RideTestInput" />, read by the real
+///     control patch), and judge what happened. Judging hooks return "ok" or "bad: ..." (the lab compares with expect
+///     "ok": `do: hook` ignores min / max), and log the measured numbers either way.
 /// </summary>
 internal static class RidingTestHooks
 {
-    private static GameObject _mount;
     private static Vector3 _markPos, _markForward, _markLook;
     private static float _markTime;
     private static float _forwardSpeed = -1f;
     private static float _phaseMark = -1f;
 
     /// <summary>The mount the last mountSpawn made (for the other hook classes).</summary>
-    internal static GameObject TestMount => _mount;
+    internal static GameObject TestMount { get; private set; }
 
-    private static Character Mount => _mount != null ? _mount.GetComponent<Character>() : null;
+    private static Character Mount => TestMount != null ? TestMount.GetComponent<Character>() : null;
 
-    private static Sadle Saddle => _mount != null ? _mount.GetComponentInChildren<Sadle>(true) : null;
+    private static Sadle Saddle => TestMount != null ? TestMount.GetComponentInChildren<Sadle>(true) : null;
 
-    /// <summary>A tame, saddled mount (default Lox) dz metres in front of the arena spot, facing +z. Returns "spawned Lox tamed True saddled True".</summary>
+    /// <summary>
+    ///     A tame, saddled mount (default Lox) dz metres in front of the arena spot, facing +z. Returns "spawned Lox
+    ///     tamed True saddled True".
+    /// </summary>
     [TestHook("WSADMounts.mountSpawn")]
     private static string MountSpawn(string prefab = "Lox", double dz = 18d)
     {
@@ -41,10 +45,10 @@ internal static class RidingTestHooks
             at.y = h + 0.1f;
         }
 
-        _mount = Object.Instantiate(source, at, Quaternion.LookRotation(Vector3.forward));
+        TestMount = Object.Instantiate(source, at, Quaternion.LookRotation(Vector3.forward));
         Character c = Mount;
         c?.SetTamed(true);
-        ZNetView view = _mount.GetComponent<ZNetView>();
+        ZNetView view = TestMount.GetComponent<ZNetView>();
         if (view != null && view.IsValid())
         {
             view.GetZDO().Set(ZDOVars.s_haveSaddleHash, true);
@@ -57,7 +61,9 @@ internal static class RidingTestHooks
         return answer;
     }
 
-    /// <summary>The player stands beside the mount and mounts it through the game's saddle. Returns "riding True".</summary>
+    /// <summary>
+    ///     The player stands beside the mount and mounts it through the game's saddle. Returns "riding True".
+    /// </summary>
     [TestHook("WSADMounts.mountRide")]
     private static string MountRide()
     {
@@ -69,7 +75,7 @@ internal static class RidingTestHooks
             return "no player or no saddle";
         }
 
-        Vector3 at = _mount.transform.position + (_mount.transform.right * 2f);
+        Vector3 at = TestMount.transform.position + TestMount.transform.right * 2f;
         p.transform.position = at;
         Rigidbody body = p.GetComponent<Rigidbody>();
         if (body != null)
@@ -92,7 +98,10 @@ internal static class RidingTestHooks
         return RideTestInput.Armed ? "armed" : "not armed";
     }
 
-    /// <summary>Fakes the controller's left stick (x right, y forward, -1..1) for some seconds (see RideTestStick). Returns "armed".</summary>
+    /// <summary>
+    ///     Fakes the controller's left stick (x right, y forward, -1..1) for some seconds (see RideTestStick). Returns
+    ///     "armed".
+    /// </summary>
     [TestHook("WSADMounts.stick")]
     private static string Stick(double x, double y, double seconds)
     {
@@ -100,17 +109,19 @@ internal static class RidingTestHooks
         return RideTestStick.Armed ? "armed" : "not armed";
     }
 
-    /// <summary>A side camera on the test mount (see SideCamera), metres to its right. Returns "side camera on".</summary>
+    /// <summary>
+    ///     A side camera on the test mount (see SideCamera), metres to its right. Returns "side camera on".
+    /// </summary>
     [TestHook("WSADMounts.sideCam")]
     private static string SideCam(double metres = 9d)
     {
-        if (_mount == null)
+        if (TestMount == null)
         {
             ModLog.Warn("RidingTestHooks.SideCam: no test mount");
             return "no mount";
         }
 
-        SideCamera.Show(_mount.transform, (float)metres);
+        SideCamera.Show(TestMount.transform, (float)metres);
         return "side camera on";
     }
 
@@ -143,8 +154,9 @@ internal static class RidingTestHooks
     }
 
     /// <summary>
-    /// Judges the move since <c>mark</c>, in the camera frame of the mark: dir forward / back / right / left = at least `min` metres that way (and
-    /// less sideways than along), still = at most `min` metres in total. Returns "ok" or "bad: ..." with the numbers.
+    ///     Judges the move since <c>mark</c>, in the camera frame of the mark: dir forward / back / right / left = at
+    ///     least `min` metres that way (and less sideways than along), still = at most `min` metres in total. Returns
+    ///     "ok" or "bad: ..." with the numbers.
     /// </summary>
     [TestHook("WSADMounts.moved")]
     private static string Moved(string dir, double min)
@@ -157,7 +169,7 @@ internal static class RidingTestHooks
 
         Vector3 d = c.transform.position - _markPos;
         d.y = 0f;
-        Vector3 right = new Vector3(_markLook.z, 0f, -_markLook.x);
+        var right = new Vector3(_markLook.z, 0f, -_markLook.x);
         float along = Vector3.Dot(d, _markLook), side = Vector3.Dot(d, right);
         float seconds = Time.time - _markTime;
         bool ok;
@@ -182,7 +194,9 @@ internal static class RidingTestHooks
         return answer;
     }
 
-    /// <summary>The mount still faces (within maxDeg) the way it faced at the mark. Returns "ok" or "bad: turned N deg".</summary>
+    /// <summary>
+    ///     The mount still faces (within maxDeg) the way it faced at the mark. Returns "ok" or "bad: turned N deg".
+    /// </summary>
     [TestHook("WSADMounts.facingKept")]
     private static string FacingKept(double maxDeg)
     {
@@ -193,41 +207,55 @@ internal static class RidingTestHooks
         return answer;
     }
 
-    /// <summary>Back-step speed since the mark against the forward speed measured by the last `moved forward`: ratio within [lo, hi]. Returns "ok" or "bad: ...".</summary>
+    /// <summary>
+    ///     Back-step speed since the mark against the forward speed measured by the last `moved forward`: ratio within
+    ///     [lo, hi]. Returns "ok" or "bad: ...".
+    /// </summary>
     [TestHook("WSADMounts.backSpeedRatio")]
     private static string BackSpeedRatio(double lo, double hi)
     {
         Character c = Mount;
         float seconds = Time.time - _markTime;
-        float back = c != null && seconds > 0.1f ? -Vector3.Dot(c.transform.position - _markPos, _markLook) / seconds : 0f;
+        float back = c != null && seconds > 0.1f
+            ? -Vector3.Dot(c.transform.position - _markPos, _markLook) / seconds
+            : 0f;
         float ratio = _forwardSpeed > 0.01f ? back / _forwardSpeed : 0f;
-        string answer = ratio >= lo && ratio <= hi ? "ok" : $"bad: ratio {ratio:0.00} (back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s), expected {lo:0.##}-{hi:0.##}";
-        ModLog.Info($"RidingTestHooks.BackSpeedRatio: back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s, ratio {ratio:0.00} (factor {Configuration.ModSettings.BackStepSpeedFactor.Value:0.##}) -> {answer}");
+        string answer = ratio >= lo && ratio <= hi
+            ? "ok"
+            : $"bad: ratio {ratio:0.00} (back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s), " +
+              $"expected {lo:0.##}-{hi:0.##}";
+        ModLog.Info(
+            $"RidingTestHooks.BackSpeedRatio: back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s, " +
+            $"ratio {ratio:0.00} (factor {ModSettings.BackStepSpeedFactor.Value:0.##}) -> {answer}");
         return answer;
     }
 
-    /// <summary>The mod's state of the ridden mount and its ZDO values. Returns "back True style BackwardWalk zdoBack True".</summary>
+    /// <summary>
+    ///     The mod's state of the ridden mount and its ZDO values. Returns "back True style BackwardWalk zdoBack True".
+    /// </summary>
     [TestHook("WSADMounts.backState")]
     private static string BackState()
     {
         Sadle saddle = Saddle;
         MountSteerState state = saddle != null ? MountSteering.Find(saddle) : null;
-        ZNetView view = _mount != null ? _mount.GetComponent<ZNetView>() : null;
+        ZNetView view = TestMount != null ? TestMount.GetComponent<ZNetView>() : null;
         bool zdoBack = view != null && view.IsValid() && view.GetZDO().GetBool(MountSteering.ZdoBack);
-        string answer = state == null ? $"no state zdoBack {zdoBack}" : $"back {state.Back} style {state.Style} zdoBack {zdoBack}";
+        string answer = state == null
+            ? $"no state zdoBack {zdoBack}"
+            : $"back {state.Back} style {state.Style} zdoBack {zdoBack}";
         ModLog.Info($"RidingTestHooks.BackState: {answer}");
         return answer;
     }
 
     /// <summary>
-    /// What ANOTHER client reads of the mount (D-012): the ZDO values the owner writes - the mod's back flag and style, and the walk animation's
-    /// forward_speed that ZSyncAnimation stores for other clients (key 438569 + hash, decompiled ZSyncAnimation.SetFloat). Returns
-    /// "back True style 0 forwardSpeed 1.9 owner me".
+    ///     What ANOTHER client reads of the mount (D-012): the ZDO values the owner writes - the mod's back flag and
+    ///     style, and the walk animation's forward_speed that ZSyncAnimation stores for other clients (key 438569 +
+    ///     hash, decompiled ZSyncAnimation.SetFloat). Returns "back True style 0 forwardSpeed 1.9 owner me".
     /// </summary>
     [TestHook("WSADMounts.zdoView")]
     private static string ZdoView()
     {
-        ZNetView view = _mount != null ? _mount.GetComponent<ZNetView>() : null;
+        ZNetView view = TestMount != null ? TestMount.GetComponent<ZNetView>() : null;
         ZDO zdo = view != null && view.IsValid() ? view.GetZDO() : null;
         if (zdo == null)
         {
@@ -239,18 +267,25 @@ internal static class RidingTestHooks
         int style = zdo.GetInt(MountSteering.ZdoStyle, -1);
         float forward = zdo.GetFloat(438569 + ZSyncAnimation.GetHash("forward_speed"), -99f);
         string owner = zdo.GetOwner() == ZDOMan.GetSessionID() ? "me" : zdo.GetOwner().ToString();
-        string answer = $"back {back} style {style} forwardSpeed {(forward > 0.1f ? "positive" : "not positive")} owner {owner}";
+        string answer =
+            $"back {back} style {style} forwardSpeed {(forward > 0.1f ? "positive" : "not positive")} owner {owner}";
         ModLog.Info($"RidingTestHooks.ZdoView: {answer} (forward_speed {forward:0.00})");
         return answer;
     }
 
-    /// <summary>The back-step look on the test mount (D-032): "playing True look ReversedWalk clip Walk" or "playing False" (Moonwalk style: no clip of the mod, D-035).</summary>
+    /// <summary>
+    ///     The back-step look on the test mount (D-032): "playing True look ReversedWalk clip Walk" or "playing False"
+    ///     (Moonwalk style: no clip of the mod, D-035).
+    /// </summary>
     [TestHook("WSADMounts.backStepLook")]
     private static string BackStepLookNow()
     {
-        BackwardWalkPlayer player = _mount != null ? _mount.GetComponent<BackwardWalkPlayer>() : null;
-        string answer = player != null && player.Playing ? $"playing True look {player.Look} clip {player.ClipName}" : "playing False";
-        ModLog.Info($"RidingTestHooks.BackStepLook: {answer}{(player != null ? $" at {player.Phase:0.000} s" : string.Empty)}");
+        BackwardWalkPlayer player = TestMount != null ? TestMount.GetComponent<BackwardWalkPlayer>() : null;
+        string answer = player != null && player.Playing
+            ? $"playing True look {player.Look} clip {player.ClipName}"
+            : "playing False";
+        ModLog.Info(
+            $"RidingTestHooks.BackStepLook: {answer}{(player != null ? $" at {player.Phase:0.000} s" : string.Empty)}");
         return answer;
     }
 
@@ -258,36 +293,41 @@ internal static class RidingTestHooks
     [TestHook("WSADMounts.clipMark")]
     private static string ClipMark()
     {
-        BackwardWalkPlayer player = _mount != null ? _mount.GetComponent<BackwardWalkPlayer>() : null;
+        BackwardWalkPlayer player = TestMount != null ? TestMount.GetComponent<BackwardWalkPlayer>() : null;
         _phaseMark = player != null ? player.Phase : -1f;
         ModLog.Info($"RidingTestHooks.ClipMark: {_phaseMark:0.000} s");
         return $"marked {_phaseMark:0.000}";
     }
 
     /// <summary>
-    /// Which way the back-step clip's time went since the mark (allowing one wrap): dir "backwards" (reversed walk) or "forwards" (hand-made walk).
-    /// Returns "ok" or "bad: ...".
+    ///     Which way the back-step clip's time went since the mark (allowing one wrap): dir "backwards" (reversed walk)
+    ///     or "forwards" (hand-made walk). Returns "ok" or "bad: ...".
     /// </summary>
     [TestHook("WSADMounts.clipRuns")]
     private static string ClipRuns(string dir = "backwards")
     {
-        BackwardWalkPlayer player = _mount != null ? _mount.GetComponent<BackwardWalkPlayer>() : null;
+        BackwardWalkPlayer player = TestMount != null ? TestMount.GetComponent<BackwardWalkPlayer>() : null;
         float now = player != null ? player.Phase : -1f;
         float half = player != null ? player.Length * 0.5f : 0f;
         float delta = now - _phaseMark;
         bool forwards = (delta > 0.001f && delta < half) || delta < -half;
         bool backwards = (delta < -0.001f && delta > -half) || delta > half;
         bool ok = player != null && _phaseMark >= 0f && (dir == "forwards" ? forwards : backwards);
-        string answer = ok ? "ok" : $"bad: clip time {_phaseMark:0.000} -> {now:0.000} s, wanted {dir} (player {player != null})";
+        string answer = ok
+            ? "ok"
+            : $"bad: clip time {_phaseMark:0.000} -> {now:0.000} s, wanted {dir} (player {player != null})";
         ModLog.Info($"RidingTestHooks.ClipRuns({dir}): {_phaseMark:0.000} -> {now:0.000} s -> {answer}");
         return answer;
     }
 
-    /// <summary>The walk animation of the mount plays (its animator's forward_speed above 0.1). Returns "ok" or "bad: forward_speed N".</summary>
+    /// <summary>
+    ///     The walk animation of the mount plays (its animator's forward_speed above 0.1). Returns "ok" or "bad:
+    ///     forward_speed N".
+    /// </summary>
     [TestHook("WSADMounts.walkAnimating")]
     private static string WalkAnimating()
     {
-        Animator animator = _mount != null ? _mount.GetComponentInChildren<Animator>() : null;
+        Animator animator = TestMount != null ? TestMount.GetComponentInChildren<Animator>() : null;
         float value = animator != null ? animator.GetFloat("forward_speed") : -99f;
         string answer = value > 0.1f ? "ok" : $"bad: forward_speed {value:0.00}";
         ModLog.Info($"RidingTestHooks.WalkAnimating: forward_speed {value:0.00} -> {answer}");
@@ -311,20 +351,20 @@ internal static class RidingTestHooks
             p.AttachStop();
         }
 
-        if (_mount != null)
+        if (TestMount != null)
         {
-            ZNetView view = _mount.GetComponent<ZNetView>();
+            ZNetView view = TestMount.GetComponent<ZNetView>();
             if (view != null && view.IsValid())
             {
                 view.Destroy();
             }
             else
             {
-                Object.Destroy(_mount);
+                Object.Destroy(TestMount);
             }
         }
 
-        _mount = null;
+        TestMount = null;
         _forwardSpeed = -1f;
         ModLog.Info($"RidingTestHooks.RideReset: done (riding {p != null && p.IsRiding()})");
         return "reset";
