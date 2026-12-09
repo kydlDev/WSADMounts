@@ -1,7 +1,9 @@
 // SadleUpdateRidingPatch.cs - owner side: walks the ridden mount with the steering decision
+
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Configuration;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
@@ -36,7 +38,7 @@ internal static class SadleUpdateRidingPatch
         {
             StepBack(___m_character, state);
         }
-        else if (ModLog.IsDue("SadleUpdateRidingPatch.vanilla", 10d))
+        else if (ModLog.IsDue("SadleUpdateRidingPatch.vanilla", LogPace.Rare))
         {
             ModLog.Verbose(
                 $"SadleUpdateRidingPatch: no back step (riding {__result}, any mount " +
@@ -50,7 +52,7 @@ internal static class SadleUpdateRidingPatch
         mount.SetLookDir(state.Face);
         mount.SetMoveDir(state.Move * factor);
         mount.SetRun(false);
-        ModLog.Every("SadleUpdateRidingPatch.back", 2d,
+        ModLog.Every("SadleUpdateRidingPatch.back", LogPace.Often,
             $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) " +
             $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, " +
             $"velocity {mount.GetVelocity().magnitude:0.##} m/s");

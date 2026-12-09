@@ -1,4 +1,5 @@
 // RideSteeringRules.cs - the steering rule of a ridden mount with the custom controls on
+
 using System;
 using WSADMounts.Core;
 
@@ -14,6 +15,9 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal static class RideSteeringRules
 {
+    /// <summary>A camera direction shorter than this has no direction.</summary>
+    private const float MinLookLength = 0.0001f;
+
     /// <summary>
     ///     Stick input below this length counts as no input (a resting controller stick drifts a little).
     /// </summary>
@@ -49,7 +53,7 @@ internal static class RideSteeringRules
         RideCommand result;
         float lookLength = (float)Math.Sqrt(input.LookX * input.LookX + input.LookZ * input.LookZ);
         // Stryker disable once Equality : the exact float boundary 0.0001 cannot come from a real camera direction
-        if (lookLength < 0.0001f || float.IsNaN(lookLength))
+        if (lookLength < MinLookLength || float.IsNaN(lookLength))
         {
             result = new RideCommand(0f, 0f, 0f, 0f, RideSpeed.NoChange, false, input.Cruising, NoLook);
         }

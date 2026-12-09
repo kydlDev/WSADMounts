@@ -1,4 +1,5 @@
 // UiText.cs - player-facing text of the mod, English only
+
 using System.Collections.Generic;
 
 namespace WSADMounts.Ui;

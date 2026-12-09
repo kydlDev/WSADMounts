@@ -1,4 +1,5 @@
 // RideInput.cs - what the rider's client knows in one control tick, copied out of the game
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -22,7 +23,7 @@ internal readonly struct RideInput
         Block = block;
         Cruising = cruising;
 
-        if (RuleLog.Due("RideInput.ctor", 2d))
+        if (RuleLog.Due("RideInput.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"RideInput: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -59,7 +60,7 @@ internal readonly struct RideInput
             $"autoRunPressed={AutoRunPressed} block={Block} cruising={Cruising}";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideInput.ToString", 2d, $"RideInput.ToString: {text}");
+            RuleLog.Every("RideInput.ToString", LogPace.Often, $"RideInput.ToString: {text}");
         }
 
         return text;

@@ -1,4 +1,5 @@
 // RideSteeringRulesTests.cs - every branch of the steering rule, in its priority order
+
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

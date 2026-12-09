@@ -1,4 +1,5 @@
 // HandMadeClips.cs - the hand-made backward walk clips
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
@@ -25,14 +26,15 @@ internal static class HandMadeClips
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("HandMadeClips.For", 2d, $"HandMadeClips.For(prefabName={prefabName})");
+            ModLog.Every("HandMadeClips.For", LogPace.Often, $"HandMadeClips.For(prefabName={prefabName})");
         }
 
         {
             AnimationClip returnedAt26 = Named(BackwardWalkRules.HandMadeClipName(prefabName), prefabName);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("HandMadeClips.For:26", 2d, $"HandMadeClips.For: returns {returnedAt26} (line 26)");
+                ModLog.Every("HandMadeClips.For:26", LogPace.Often,
+                    $"HandMadeClips.For: returns {returnedAt26} (line 26)");
             }
 
             return returnedAt26;
@@ -47,14 +49,14 @@ internal static class HandMadeClips
     {
         if (RuleLog.IsOn())
         {
-            ModLog.Every("HandMadeClips.JumpFor", 2d, $"HandMadeClips.JumpFor(prefabName={prefabName})");
+            ModLog.Every("HandMadeClips.JumpFor", LogPace.Often, $"HandMadeClips.JumpFor(prefabName={prefabName})");
         }
 
         {
             AnimationClip returnedAt36 = Named(JumpClipRules.ClipName(prefabName), prefabName);
             if (RuleLog.IsOn())
             {
-                ModLog.Every("HandMadeClips.JumpFor:36", 2d,
+                ModLog.Every("HandMadeClips.JumpFor:36", LogPace.Often,
                     $"HandMadeClips.JumpFor: returns {returnedAt36} (line 36)");
             }
 
@@ -75,13 +77,14 @@ internal static class HandMadeClips
         }
 
         AnimationClip result = asset.Length > 0 ? Cache[asset] : null;
-        ModLog.Every("HandMadeClips.Named", 5d,
+        ModLog.Every("HandMadeClips.Named", LogPace.Seldom,
             $"HandMadeClips.Named({prefabName}, '{asset}') -> {(result != null ? result.name : "none")}");
         {
             AnimationClip returnedAt54 = result;
             if (RuleLog.IsOn())
             {
-                ModLog.Every("HandMadeClips.Named:54", 2d, $"HandMadeClips.Named: returns {returnedAt54} (line 54)");
+                ModLog.Every("HandMadeClips.Named:54", LogPace.Often,
+                    $"HandMadeClips.Named: returns {returnedAt54} (line 54)");
             }
 
             return returnedAt54;

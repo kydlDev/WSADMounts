@@ -1,4 +1,5 @@
 // BackwardWalkRules.cs - which look a back step shows, which clip plays and how the clip time steps on
+
 using System;
 using System.Collections.Generic;
 using WSADMounts.Core;
@@ -15,6 +16,9 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal static class BackwardWalkRules
 {
+    /// <summary>A clip shorter than this (seconds) has no length: the phase stays 0.</summary>
+    private const float MinClipLength = 0.0001f;
+
     /// <summary>The game's mounts that get a hand-made backward clip (prefab names, Valheim 1.0.30).</summary>
     internal static readonly string[] HandMadeMounts = { "Lox", "Asksvin", "Moose" };
 
@@ -35,7 +39,7 @@ internal static class BackwardWalkRules
             string returnedAt33 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.HandMadeClipName:33", 2d,
+                RuleLog.Every("BackwardWalkRules.HandMadeClipName:33", LogPace.Often,
                     $"BackwardWalkRules.HandMadeClipName: returns {returnedAt33} (line 33)");
             }
 
@@ -69,7 +73,7 @@ internal static class BackwardWalkRules
             BackStepLook returnedAt58 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.PickLook:58", 2d,
+                RuleLog.Every("BackwardWalkRules.PickLook:58", LogPace.Often,
                     $"BackwardWalkRules.PickLook: returns {returnedAt58} (line 58)");
             }
 
@@ -103,7 +107,7 @@ internal static class BackwardWalkRules
             float returnedAt83 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.PlaybackRate:83", 2d,
+                RuleLog.Every("BackwardWalkRules.PlaybackRate:83", LogPace.Often,
                     $"BackwardWalkRules.PlaybackRate: returns {returnedAt83} (line 83)");
             }
 
@@ -146,7 +150,7 @@ internal static class BackwardWalkRules
             int returnedAt117 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.PickWalkClip:117", 2d,
+                RuleLog.Every("BackwardWalkRules.PickWalkClip:117", LogPace.Often,
                     $"BackwardWalkRules.PickWalkClip: returns {returnedAt117} (line 117)");
             }
 
@@ -161,7 +165,7 @@ internal static class BackwardWalkRules
     internal static float NextPhase(float phase, float deltaSeconds, float clipLength, float rate)
     {
         float result = 0f;
-        if (clipLength > 0.0001f)
+        if (clipLength > MinClipLength)
         {
             result = (phase - deltaSeconds * rate) % clipLength;
             if (result < 0f)
@@ -170,7 +174,7 @@ internal static class BackwardWalkRules
             }
         }
 
-        if (RuleLog.Due("BackwardWalkRules.NextPhase", 2d))
+        if (RuleLog.Due("BackwardWalkRules.NextPhase", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"BackwardWalkRules.NextPhase: {phase:0.###} - {deltaSeconds:0.###} s x {rate:0.##} " +
@@ -181,7 +185,7 @@ internal static class BackwardWalkRules
             float returnedAt143 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.NextPhase:143", 2d,
+                RuleLog.Every("BackwardWalkRules.NextPhase:143", LogPace.Often,
                     $"BackwardWalkRules.NextPhase: returns {returnedAt143} (line 143)");
             }
 
@@ -195,7 +199,7 @@ internal static class BackwardWalkRules
         string n = (name ?? string.Empty).Trim();
         int clone = n.IndexOf("(Clone)", StringComparison.Ordinal);
         string result = clone >= 0 ? n.Substring(0, clone).Trim() : n;
-        if (RuleLog.Due("BackwardWalkRules.PrefabName", 5d))
+        if (RuleLog.Due("BackwardWalkRules.PrefabName", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.PrefabName: {name} -> {result}");
         }
@@ -204,7 +208,7 @@ internal static class BackwardWalkRules
             string returnedAt157 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.PrefabName:157", 2d,
+                RuleLog.Every("BackwardWalkRules.PrefabName:157", LogPace.Often,
                     $"BackwardWalkRules.PrefabName: returns {returnedAt157} (line 157)");
             }
 
@@ -218,7 +222,7 @@ internal static class BackwardWalkRules
         // 4 agree
         bool result = lowerName.Length > 4 && lowerName.StartsWith("walk", StringComparison.Ordinal) &&
                       IsCopySuffix(lowerName.Substring(4));
-        if (RuleLog.Due("BackwardWalkRules.IsCopyOfWalk", 5d))
+        if (RuleLog.Due("BackwardWalkRules.IsCopyOfWalk", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsCopyOfWalk({lowerName}) -> {result}");
         }
@@ -227,7 +231,7 @@ internal static class BackwardWalkRules
             bool returnedAt171 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.IsCopyOfWalk:171", 2d,
+                RuleLog.Every("BackwardWalkRules.IsCopyOfWalk:171", LogPace.Often,
                     $"BackwardWalkRules.IsCopyOfWalk: returns {returnedAt171} (line 171)");
             }
 
@@ -240,7 +244,7 @@ internal static class BackwardWalkRules
         string digits = rest.Trim().TrimStart('_', '(', ' ').TrimEnd(')');
         // Stryker disable once Equality : an empty text never parses as a number, so > 0 and >= 0 agree
         bool result = digits.Length > 0 && digits.Length <= 3 && int.TryParse(digits, out _);
-        if (RuleLog.Due("BackwardWalkRules.IsCopySuffix", 5d))
+        if (RuleLog.Due("BackwardWalkRules.IsCopySuffix", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsCopySuffix({rest}) -> {result}");
         }
@@ -249,7 +253,7 @@ internal static class BackwardWalkRules
             bool returnedAt184 = result;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("BackwardWalkRules.IsCopySuffix:184", 2d,
+                RuleLog.Every("BackwardWalkRules.IsCopySuffix:184", LogPace.Often,
                     $"BackwardWalkRules.IsCopySuffix: returns {returnedAt184} (line 184)");
             }
 

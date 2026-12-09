@@ -1,4 +1,5 @@
 // DetailGroup.cs - a titled block of DetailRows
+
 using System.Collections.Generic;
 
 namespace WSADMounts.Ui;

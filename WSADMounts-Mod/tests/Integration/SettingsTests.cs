@@ -1,4 +1,5 @@
 // SettingsTests.cs - the player config holds only what a player should change
+
 using System;
 using System.Collections.Generic;
 using System.IO;

@@ -18,6 +18,7 @@
     <Compile Include="..\..\src\Features\*\Domain\**\*.cs" Link="Mod\%(RecursiveDir)%(Filename)%(Extension)" />
     <!-- the Domain logs through RuleLog (no sink here: every call does nothing) -->
     <Compile Include="..\..\src\Core\RuleLog.cs" Link="Mod\Core\RuleLog.cs" />
+    <Compile Include="..\..\src\Core\LogPace.cs" Link="Mod\Core\LogPace.cs" />
   </ItemGroup>
   <ItemGroup>
     <!-- version: dotnet add package BenchmarkDotNet resolves the newest one; do not hand-write an older version -->

@@ -1,7 +1,9 @@
 // SadleApplyControllsPatch.cs - rider side: replaces the game's saddle controls while the local player rides
+
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 using WSADMounts.Features.Riding.Infrastructure;
 using WSADMounts.Testing.TestHooks;
@@ -29,7 +31,7 @@ internal static class SadleApplyControllsPatch
                            ___m_nview == null || !___m_nview.IsValid();
         if (runOriginal)
         {
-            if (ModLog.IsDue("SadleApplyControllsPatch.vanilla", 5d))
+            if (ModLog.IsDue("SadleApplyControllsPatch.vanilla", LogPace.Seldom))
             {
                 ModLog.Verbose(
                     $"SadleApplyControllsPatch: vanilla controls (steering on {RidingFeature.SteeringOn}, " +
@@ -49,7 +51,7 @@ internal static class SadleApplyControllsPatch
         Vector3 rideDir = state.Back ? state.Move : state.Face;
         float skill = Player.m_localPlayer.GetSkills().GetSkillFactor(Skills.SkillType.Ride);
         ___m_nview.InvokeRPC(ControlsRpc, rideDir, (int)command.Speed, skill);
-        ModLog.Every("SadleApplyControllsPatch.sent", 2d,
+        ModLog.Every("SadleApplyControllsPatch.sent", LogPace.Often,
             $"SadleApplyControllsPatch: sent {ControlsRpc} dir=({rideDir.x:0.##},{rideDir.z:0.##}) " +
             $"speed={command.Speed} skill={skill:0.##} back={state.Back} testInput={testInput}");
         return runOriginal;
@@ -64,7 +66,7 @@ internal static class SadleApplyControllsPatch
         if (run && RidingFeature.SprintBlocked)
         {
             run = false;
-            if (ModLog.IsDue("SadleApplyControllsPatch.noSprint", 5d))
+            if (ModLog.IsDue("SadleApplyControllsPatch.noSprint", LogPace.Seldom))
             {
                 ModLog.Verbose($"SadleApplyControllsPatch: sprint ignored ({from}, Enable Mount Sprint off)");
             }

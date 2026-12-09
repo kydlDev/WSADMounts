@@ -1,6 +1,8 @@
 // SideCamera.cs - test-only side camera that shows a mount walking backwards
+
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 
 namespace WSADMounts.Testing.TestHooks;
 
@@ -13,6 +15,9 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal sealed class SideCamera : MonoBehaviour
 {
+    private const float LookHeight = 1.2f;
+    private const float CameraRise = 0.8f;
+
     internal const string ObjectName = "WSADMounts_sideCam";
     private float _metres;
 
@@ -22,10 +27,11 @@ internal sealed class SideCamera : MonoBehaviour
     {
         if (_target != null)
         {
-            Vector3 centre = _target.position + Vector3.up * 1.2f;
-            transform.position = centre + _target.right * _metres + Vector3.up * 0.8f;
+            Vector3 centre = _target.position + Vector3.up * LookHeight;
+            transform.position = centre + _target.right * _metres + Vector3.up * CameraRise;
             transform.LookAt(centre);
-            ModLog.Every("SideCamera.LateUpdate", 2d, $"SideCamera: at {transform.position} looking at {_target.name}");
+            ModLog.Every("SideCamera.LateUpdate", LogPace.Often,
+                $"SideCamera: at {transform.position} looking at {_target.name}");
         }
     }
 

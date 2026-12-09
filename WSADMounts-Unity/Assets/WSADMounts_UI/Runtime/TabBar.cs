@@ -1,4 +1,5 @@
 // TabBar.cs - a row of tabs in the shared KydlCore.Ui look
+
 using System;
 using System.Collections.Generic;
 using KydlCore.Ui;
@@ -14,6 +15,14 @@ namespace WSADMounts.Ui;
 /// </summary>
 internal sealed class TabBar
 {
+    /// <summary>Gaps and sizes of the tab row (pixels).</summary>
+    private const int TopGap = 8;
+
+    private const int TabGap = 4;
+    private const int PadVertical = 8;
+    private const int PadHorizontal = 22;
+    private const int UnderlineWidth = 3;
+
     private const float
         RailMargin = 18f; // the window body's own side padding, so the bar lines up with the content below it
 
@@ -29,7 +38,7 @@ internal sealed class TabBar
         Root.style.flexShrink = 0;
         Root.style.marginLeft = RailMargin;
         Root.style.marginRight = RailMargin;
-        Root.style.marginTop = 8;
+        Root.style.marginTop = TopGap;
         Root.style.borderBottomWidth = 1;
         Root.style.borderBottomColor = UiKit.Border;
         for (int i = 0; i < names.Count; i++)
@@ -38,14 +47,14 @@ internal sealed class TabBar
             var b = new Button(() => Select(index)) { text = names[i] };
             b.style.flexShrink = 0;
             b.style.marginLeft = 0;
-            b.style.marginRight = 4;
+            b.style.marginRight = TabGap;
             b.style.marginTop = 0;
             b.style.marginBottom = 0;
-            UiKit.Pad(b, 8, 22);
+            UiKit.Pad(b, PadVertical, PadHorizontal);
             b.style.borderTopWidth = 0;
             b.style.borderLeftWidth = 0;
             b.style.borderRightWidth = 0;
-            b.style.borderBottomWidth = 3;
+            b.style.borderBottomWidth = UnderlineWidth;
             UiKit.Radius(b, 0);
             UiKit.Fade(b, "background-color", "color");
             b.RegisterCallback<PointerEnterEvent>(e => Paint(index, true));

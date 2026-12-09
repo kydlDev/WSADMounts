@@ -1,4 +1,5 @@
 // MountActionInput.cs - the rider's presses in one control frame and the player's switches, copied out of the game
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -20,7 +21,7 @@ internal readonly struct MountActionInput
         Switches = switches;
         Tertiary = tertiary;
 
-        if (RuleLog.Due("MountActionInput.ctor", 2d))
+        if (RuleLog.Due("MountActionInput.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"MountActionInput: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -54,7 +55,7 @@ internal readonly struct MountActionInput
                 $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} tertiary={Tertiary} {Switches}";
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("MountActionInput.ToString:52", 2d,
+                RuleLog.Every("MountActionInput.ToString:52", LogPace.Often,
                     $"MountActionInput.ToString: returns {returnedAt52} (line 52)");
             }
 

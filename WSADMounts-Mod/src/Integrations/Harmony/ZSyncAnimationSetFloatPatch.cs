@@ -1,6 +1,8 @@
 // ZSyncAnimationSetFloatPatch.cs - the base animator layer under a back step
+
 using HarmonyLib;
 using KydlCore.Common;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
@@ -29,7 +31,7 @@ internal static class ZSyncAnimationSetFloatPatch
         {
             float was = value;
             value = -value;
-            ModLog.Every("ZSyncAnimationSetFloatPatch.base", 2d,
+            ModLog.Every("ZSyncAnimationSetFloatPatch.base", LogPace.Often,
                 $"ZSyncAnimationSetFloatPatch: forward_speed {was:0.##} -> {value:0.##} (base layer walks while " +
                 $"stepping back)");
         }

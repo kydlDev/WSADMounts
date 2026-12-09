@@ -1,4 +1,5 @@
 // MountAttackStyle.cs - how the keys of a mount with several attacks work
+
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>

@@ -1,6 +1,8 @@
 // AirSampler.cs - test-only sampler of the highest point a mount reaches after a jump mark
+
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 
 namespace WSADMounts.Testing.TestHooks;
 
@@ -32,7 +34,7 @@ internal sealed class AirSampler : MonoBehaviour
             PeakY = y;
         }
 
-        ModLog.Every("AirSampler.Update", 2d,
+        ModLog.Every("AirSampler.Update", LogPace.Often,
             $"AirSampler: {name} y {y:0.00} m, peak {PeakY - StartY:0.00} m above the start");
     }
 

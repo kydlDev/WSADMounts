@@ -1,4 +1,5 @@
 // Plugin.cs - the BepInEx entry point of WSADMounts: logging, config, bundle, Harmony patches and the installer
+
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -79,7 +80,7 @@ public class Plugin : BaseUnityPlugin
             string watcher = _cfgWatcher != null
                 ? "polling the config file for edits"
                 : "absent, so edits to the config file on disk are not picked up";
-            ModLog.Every("Plugin.Update", 2d, $"Plugin.Update: config watcher {watcher}");
+            ModLog.Every("Plugin.Update", LogPace.Often, $"Plugin.Update: config watcher {watcher}");
         }
 
         if (_cfgWatcher != null)

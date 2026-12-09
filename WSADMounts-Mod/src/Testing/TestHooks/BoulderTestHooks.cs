@@ -1,7 +1,9 @@
 // BoulderTestHooks.cs - testLab hooks for jumping a ridden mount onto a boulder
+
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 
 namespace WSADMounts.Testing.TestHooks;
 
@@ -13,6 +15,21 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal static class BoulderTestHooks
 {
+    /// <summary>A rock mesh thinner than this (metres) is scaled as if it were this thick.</summary>
+    private const float MinExtent = 0.1f;
+
+    /// <summary>The rock's visible base stands this far above the ground (5 cm).</summary>
+    private const float BaseLift = 0.05f;
+
+    /// <summary>The boulder top may differ this much from the asked height (metres).</summary>
+    private const float TopTolerance = 0.3f;
+
+    /// <summary>Two sizes are close when they differ by at most this fraction of the larger one.</summary>
+    private const float CloseFraction = 0.3f;
+
+    /// <summary>A flat vector shorter than this has no direction.</summary>
+    private const float MinFlatLength = 1e-6f;
+
     // lab a4bld1: rock4_forest's collision box (27.8 x 16.8 x 24.2 m) is far bigger than the rock you see, so it
     // floated as a thin slab;
     // a rock is used only when its colliders match its visible mesh (BoulderSpawn checks it)
@@ -71,20 +88,20 @@ internal static class BoulderTestHooks
 
         Bounds raw = Visible(_rock);
         Vector3 scale = _rock.transform.localScale;
-        scale.x *= (float)size / Mathf.Max(0.1f, raw.size.x);
-        scale.y *= (float)height / Mathf.Max(0.1f, raw.size.y);
-        scale.z *= (float)size / Mathf.Max(0.1f, raw.size.z);
+        scale.x *= (float)size / Mathf.Max(MinExtent, raw.size.x);
+        scale.y *= (float)height / Mathf.Max(MinExtent, raw.size.y);
+        scale.z *= (float)size / Mathf.Max(MinExtent, raw.size.z);
         _rock.transform.localScale = scale;
         Physics.SyncTransforms();
         Bounds scaled = Visible(_rock);
         _rock.transform.position +=
-            new Vector3(0f, ground - scaled.min.y + 0.05f, 0f); // the visible base 5 cm above the ground
+            new Vector3(0f, ground - scaled.min.y + BaseLift, 0f); // the visible base 5 cm above the ground
         Physics.SyncTransforms();
         Bounds rockBounds = BoundsOf(_rock);
         Placed.Add(_rock);
         PlacedBounds.Add(rockBounds);
         ModLog.Check("BoulderTestHooks: boulder collider top above the ground", rockBounds.max.y - ground,
-            (float)height, 0.3f, "m");
+            (float)height, TopTolerance, "m");
 
         BoulderWatch watch = mount.GetComponent<BoulderWatch>() ?? mount.gameObject.AddComponent<BoulderWatch>();
         watch.Begin(PlacedBounds);
@@ -121,7 +138,7 @@ internal static class BoulderTestHooks
         float speed = new Vector2(v.x, v.z).magnitude;
         bool grounded = mount.IsOnGround();
         bool now = grounded && toMiddle <= speed * (float)air;
-        if (now || ModLog.IsDue("BoulderTestHooks.JumpPoint", 0.5d))
+        if (now || ModLog.IsDue("BoulderTestHooks.JumpPoint", LogPace.Quick))
         {
             ModLog.Info(
                 $"BoulderTestHooks.BoulderJumpPoint: boulder {rock} middle {toMiddle:0.0} m ahead, speed {speed:0.0} " +
@@ -237,7 +254,7 @@ internal static class BoulderTestHooks
 
     private static bool Close(float a, float b)
     {
-        return Mathf.Abs(a - b) <= 0.3f * Mathf.Max(a, b);
+        return Mathf.Abs(a - b) <= CloseFraction * Mathf.Max(a, b);
     }
 
     private static Bounds Visible(GameObject go)
@@ -297,6 +314,6 @@ internal static class BoulderTestHooks
     private static Vector3 Flat(Vector3 v)
     {
         v.y = 0f;
-        return v.sqrMagnitude > 1e-6f ? v.normalized : Vector3.forward;
+        return v.sqrMagnitude > MinFlatLength ? v.normalized : Vector3.forward;
     }
 }

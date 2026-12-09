@@ -1,4 +1,5 @@
 // ViewerMath.cs - pure float math of the 3D viewer
+
 using System;
 
 namespace WSADMounts.Ui;
@@ -10,6 +11,15 @@ namespace WSADMounts.Ui;
 /// </summary>
 internal static class ViewerMath
 {
+    private const float MaxFovDegrees = 179f;
+    private const float DefaultFovDegrees = 30f;
+    private const float MinAspect = 0.01f;
+    private const float DefaultRadius = 0.5f;
+    private const float MaxPitchDegrees = 89f;
+    private const float MinZoom = 0.01f;
+    private const double HalfTurn = 180.0;
+    private const double FullTurn = 360.0;
+
     private const double Rad = Math.PI / 180.0;
 
     /// The camera never comes closer to the model's centre than this many bounding-sphere radii (so turning a long
@@ -25,12 +35,12 @@ internal static class ViewerMath
     internal static float FitDistance(float halfWidth, float halfHeight, float radius, float verticalFovDeg,
         float aspect, float margin)
     {
-        if (!(verticalFovDeg > 1f && verticalFovDeg < 179f))
+        if (!(verticalFovDeg > 1f && verticalFovDeg < MaxFovDegrees))
         {
-            verticalFovDeg = 30f;
+            verticalFovDeg = DefaultFovDegrees;
         }
 
-        if (!(aspect > 0.01f) || float.IsInfinity(aspect))
+        if (!(aspect > MinAspect) || float.IsInfinity(aspect))
         {
             aspect = 1f;
         }
@@ -42,7 +52,7 @@ internal static class ViewerMath
 
         if (!(radius > 0f) || float.IsInfinity(radius))
         {
-            radius = 0.5f;
+            radius = DefaultRadius;
         }
 
         halfWidth = halfWidth > 0f && !float.IsInfinity(halfWidth) ? halfWidth : radius;
@@ -59,7 +69,7 @@ internal static class ViewerMath
     /// Pitch kept within -limit..limit (limit itself 0..89).
     internal static float ClampPitch(float pitch, float limit)
     {
-        limit = Math.Max(0f, Math.Min(89f, float.IsNaN(limit) ? 0f : limit));
+        limit = Math.Max(0f, Math.Min(MaxPitchDegrees, float.IsNaN(limit) ? 0f : limit));
         if (float.IsNaN(pitch))
         {
             return 0f;
@@ -76,15 +86,15 @@ internal static class ViewerMath
             return 0f;
         }
 
-        double y = yaw % 360.0;
-        if (y > 180.0)
+        double y = yaw % FullTurn;
+        if (y > HalfTurn)
         {
-            y -= 360.0;
+            y -= FullTurn;
         }
 
-        if (y <= -180.0)
+        if (y <= -HalfTurn)
         {
-            y += 360.0;
+            y += FullTurn;
         }
 
         return (float)y;
@@ -97,7 +107,7 @@ internal static class ViewerMath
     {
         if (!(min > 0f))
         {
-            min = 0.01f;
+            min = MinZoom;
         }
 
         if (max < min)

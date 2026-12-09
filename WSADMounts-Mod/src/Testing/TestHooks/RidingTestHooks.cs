@@ -1,4 +1,5 @@
 // RidingTestHooks.cs - testLab hooks for the riding feature
+
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Configuration;
@@ -14,6 +15,15 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal static class RidingTestHooks
 {
+    /// <summary>The spawned mount stands this far above the ground (metres).</summary>
+    private const float SpawnLift = 0.1f;
+
+    /// <summary>A walk shorter than this (seconds) gives no speed.</summary>
+    private const float MinWalkSeconds = 0.1f;
+
+    /// <summary>A flat vector shorter than this has no direction.</summary>
+    private const float MinFlatLength = 1e-6f;
+
     private static Vector3 _markPos, _markForward, _markLook;
     private static float _markTime;
     private static float _forwardSpeed = -1f;
@@ -43,7 +53,7 @@ internal static class RidingTestHooks
         Vector3 at = TestArena.InFront(0f, (float)dz);
         if (ZoneSystem.instance != null && ZoneSystem.instance.GetGroundHeight(at, out float h))
         {
-            at.y = h + 0.1f;
+            at.y = h + SpawnLift;
         }
 
         TestMount = Object.Instantiate(source, at, Quaternion.LookRotation(Vector3.forward));
@@ -185,7 +195,7 @@ internal static class RidingTestHooks
         }
 
         string numbers = $"along {along:0.00} m, side {side:0.00} m, total {d.magnitude:0.00} m in {seconds:0.0} s";
-        if (dir == "forward" && seconds > 0.1f)
+        if (dir == "forward" && seconds > MinWalkSeconds)
         {
             _forwardSpeed = along / seconds;
         }
@@ -217,7 +227,7 @@ internal static class RidingTestHooks
     {
         Character c = Mount;
         float seconds = Time.time - _markTime;
-        float back = c != null && seconds > 0.1f
+        float back = c != null && seconds > MinWalkSeconds
             ? -Vector3.Dot(c.transform.position - _markPos, _markLook) / seconds
             : 0f;
         float ratio = _forwardSpeed > 0.01f ? back / _forwardSpeed : 0f;
@@ -374,6 +384,6 @@ internal static class RidingTestHooks
     private static Vector3 Flat(Vector3 v)
     {
         v.y = 0f;
-        return v.sqrMagnitude > 1e-6f ? v.normalized : Vector3.forward;
+        return v.sqrMagnitude > MinFlatLength ? v.normalized : Vector3.forward;
     }
 }

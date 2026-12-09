@@ -1,4 +1,5 @@
 // DiagnosticsRulesTests.cs - diagnostics exist from the start (PROJECT_RULES 28)
+
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;

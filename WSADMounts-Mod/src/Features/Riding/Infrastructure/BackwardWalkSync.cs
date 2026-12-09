@@ -1,6 +1,8 @@
 // BackwardWalkSync.cs - tells every client when a mount starts or stops stepping back, and with which style
+
 using KydlCore.Common;
 using UnityEngine;
+using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
@@ -67,7 +69,7 @@ internal static class BackwardWalkSync
         }
         else
         {
-            ModLog.Every("BackwardWalkSync.ApplyFromZdo", 10d,
+            ModLog.Every("BackwardWalkSync.ApplyFromZdo", LogPace.Rare,
                 $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO " +
                 $"says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it " +
                 $"is not shown stepping back");

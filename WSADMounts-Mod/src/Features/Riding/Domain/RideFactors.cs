@@ -1,4 +1,5 @@
 // RideFactors.cs - the ride-feel factors (dev Tunables) and whether the faster sprint is on
+
 using System;
 using WSADMounts.Core;
 
@@ -20,7 +21,7 @@ internal readonly struct RideFactors
         Jump = jump;
         SprintOn = sprintOn;
 
-        if (RuleLog.Due("RideFactors.ctor", 2d))
+        if (RuleLog.Due("RideFactors.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"RideFactors: {RuleLog.Shown(this)} (one sample every 2 s)");
         }
@@ -51,7 +52,7 @@ internal readonly struct RideFactors
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideFactors.SameAs", 2d, $"RideFactors.SameAs(other={other})");
+            RuleLog.Every("RideFactors.SameAs", LogPace.Often, $"RideFactors.SameAs(other={other})");
         }
 
         return Near(SprintSpeed, other.SprintSpeed) && Near(SprintStamina, other.SprintStamina) &&
@@ -66,14 +67,15 @@ internal readonly struct RideFactors
     {
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideFactors.Near", 2d, $"RideFactors.Near(a={a}, b={b})");
+            RuleLog.Every("RideFactors.Near", LogPace.Often, $"RideFactors.Near(a={a}, b={b})");
         }
 
         {
             bool returnedAt63 = Math.Abs(a - b) < 0.00001f;
             if (RuleLog.IsOn())
             {
-                RuleLog.Every("RideFactors.Near:63", 2d, $"RideFactors.Near: returns {returnedAt63} (line 63)");
+                RuleLog.Every("RideFactors.Near:63", LogPace.Often,
+                    $"RideFactors.Near: returns {returnedAt63} (line 63)");
             }
 
             return returnedAt63;
@@ -87,7 +89,7 @@ internal readonly struct RideFactors
             $"x{Turn:0.##} jump x{Jump:0.##} sprintOn={SprintOn}";
         if (RuleLog.IsOn())
         {
-            RuleLog.Every("RideFactors.ToString", 2d, $"RideFactors.ToString: {text}");
+            RuleLog.Every("RideFactors.ToString", LogPace.Often, $"RideFactors.ToString: {text}");
         }
 
         return text;
