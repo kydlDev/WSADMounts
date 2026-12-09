@@ -78,9 +78,7 @@ internal static class BoulderTestHooks
         Vector3 centre = behind && PlacedBounds.Count > 0
             ? Behind(PlacedBounds[PlacedBounds.Count - 1], forward, half)
             : mount.transform.position + forward * (mount.GetRadius() + (float)ahead + half) + right * (float)side;
-        float ground = ZoneSystem.instance != null && ZoneSystem.instance.GetGroundHeight(centre, out float h)
-            ? h
-            : centre.y;
+        float ground = GroundAt(centre);
 
         string name = PickRock(centre, forward);
         if (_rock == null)
@@ -89,18 +87,7 @@ internal static class BoulderTestHooks
             return "no fitting rock";
         }
 
-        Bounds raw = Visible(_rock);
-        Vector3 scale = _rock.transform.localScale;
-        scale.x *= (float)size / Mathf.Max(MinExtent, raw.size.x);
-        scale.y *= (float)height / Mathf.Max(MinExtent, raw.size.y);
-        scale.z *= (float)size / Mathf.Max(MinExtent, raw.size.z);
-        _rock.transform.localScale = scale;
-        Physics.SyncTransforms();
-        Bounds scaled = Visible(_rock);
-        _rock.transform.position +=
-            new Vector3(0f, ground - scaled.min.y + BaseLift, 0f); // the visible base 5 cm above the ground
-        Physics.SyncTransforms();
-        Bounds rockBounds = BoundsOf(_rock);
+        Bounds rockBounds = FitRock(size, height, ground, out Vector3 rawSize);
         Placed.Add(_rock);
         PlacedBounds.Add(rockBounds);
         ModLog.Check("BoulderTestHooks: boulder collider top above the ground", rockBounds.max.y - ground,
@@ -113,8 +100,43 @@ internal static class BoulderTestHooks
             $"boulder {PlacedBounds.Count} {name} top {rockBounds.max.y - ground:0.00} m, " +
             $"{rockBounds.size.x:0.0} x {rockBounds.size.z:0.0} m, near edge {nearEdge:0.0} m ahead of the mount, " +
             $"side {side:0.0} m, behind the last {behind}";
-        ModLog.Info($"BoulderTestHooks.BoulderSpawn: {answer} (raw size {raw.size}, ground {ground:0.00})");
+        ModLog.Info($"BoulderTestHooks.BoulderSpawn: {answer} (raw size {rawSize}, ground {ground:0.00})");
         return answer;
+    }
+
+    /// <summary>The ground height under a point (the point's own height when the zone system has none).</summary>
+    private static float GroundAt(Vector3 centre)
+    {
+        float ground = centre.y;
+        if (ZoneSystem.instance != null && ZoneSystem.instance.GetGroundHeight(centre, out float h))
+        {
+            ground = h;
+        }
+
+        ModLog.Verbose($"BoulderTestHooks.GroundAt({centre}) -> {ground:0.00} m");
+        return ground;
+    }
+
+    /// <summary>
+    ///     Scales the picked rock to the wanted size, sets its visible base on the ground; its collider bounds.
+    /// </summary>
+    private static Bounds FitRock(double size, double height, float ground, out Vector3 rawSize)
+    {
+        Bounds raw = Visible(_rock);
+        rawSize = raw.size;
+        Vector3 scale = _rock.transform.localScale;
+        scale.x *= (float)size / Mathf.Max(MinExtent, raw.size.x);
+        scale.y *= (float)height / Mathf.Max(MinExtent, raw.size.y);
+        scale.z *= (float)size / Mathf.Max(MinExtent, raw.size.z);
+        _rock.transform.localScale = scale;
+        Physics.SyncTransforms();
+        Bounds scaled = Visible(_rock);
+        _rock.transform.position +=
+            new Vector3(0f, ground - scaled.min.y + BaseLift, 0f); // the visible base 5 cm above the ground
+        Physics.SyncTransforms();
+        Bounds rockBounds = BoundsOf(_rock);
+        ModLog.Verbose($"BoulderTestHooks.FitRock: raw size {rawSize} -> collider bounds {rockBounds}");
+        return rockBounds;
     }
 
     /// <summary>
