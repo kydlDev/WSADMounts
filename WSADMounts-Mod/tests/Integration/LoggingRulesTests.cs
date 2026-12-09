@@ -162,16 +162,17 @@ public class LoggingRulesTests
                 {
                     depth++;
                 }
-                else if (c == ')' || c == ']')
+
+                if (c == ')' || c == ']')
                 {
                     depth--;
                 }
-                else if (c == ',' && depth == 1)
+
+                if (c == ',' && depth == 1)
                 {
                     args.Add(text.Substring(argStart, i - argStart));
                     argStart = i + 1;
                 }
-                // nothing else to do: every other case needs no action
             }
 
             args.Add(text.Substring(argStart, Math.Max(0, i - 1 - argStart)));

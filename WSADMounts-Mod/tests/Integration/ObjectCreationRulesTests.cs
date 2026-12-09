@@ -87,11 +87,13 @@ public class ObjectCreationRulesTests
             {
                 inString = !inString;
             }
-            else if (!inString && (c == '(' || c == '{' || c == '['))
+
+            if (!inString && (c == '(' || c == '{' || c == '['))
             {
                 depth++;
             }
-            else if (!inString && (c == ')' || c == '}' || c == ']'))
+
+            if (!inString && (c == ')' || c == '}' || c == ']'))
             {
                 depth--;
                 if (depth == 0)
@@ -99,7 +101,6 @@ public class ObjectCreationRulesTests
                     return code.Substring(i + 1).Trim();
                 }
             }
-            // nothing else to do: every other case needs no action any other character leaves the depth as it is
         }
 
         return "";

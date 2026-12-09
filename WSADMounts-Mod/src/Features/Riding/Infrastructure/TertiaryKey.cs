@@ -29,12 +29,12 @@ internal static class TertiaryKey
         {
             Pending = true;
         }
-        else if (!active)
+
+        if (!active)
         {
             Pending = false;
         }
 
-        // nothing else to do: every other case needs no action
         bool result = Pending;
         if (ModLog.IsDue("TertiaryKey.Poll", LogPace.Rare))
         {

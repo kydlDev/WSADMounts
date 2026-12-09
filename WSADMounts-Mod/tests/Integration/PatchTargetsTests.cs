@@ -110,37 +110,40 @@ public class PatchTargetsTests
             {
                 t.Type = tr;
             }
-            else if (arg.Value is string s)
+
+            if (arg.Value is string s)
             {
                 strings.Add(s);
             }
-            else if (arg.Value is CustomAttributeArgument[] arr && arr.Length > 0 && arr[0].Value is TypeReference)
+
+            if (arg.Value is CustomAttributeArgument[] arr && arr.Length > 0 && arr[0].Value is TypeReference)
             {
                 t.Args = arr.Select(x => (TypeReference)x.Value).ToList();
             }
-            else if (arg.Value is CustomAttributeArgument[] empty && empty.Length == 0 &&
-                     arg.Type.GetElementType().FullName == "System.Type")
+
+            if (arg.Value is CustomAttributeArgument[] empty && empty.Length == 0 &&
+                arg.Type.GetElementType().FullName == "System.Type")
             {
                 t.Args = new List<TypeReference>();
             }
-            else if (arg.Type.FullName == "HarmonyLib.MethodType")
+
+            if (arg.Type.FullName == "HarmonyLib.MethodType")
             {
                 t.Kind = Convert.ToInt32(arg.Value);
             }
-            // nothing else to do: every other case needs no action
         }
 
         if (strings.Count == 1)
         {
             t.Method = strings[0];
         }
-        else if (strings.Count >= 2)
+
+        if (strings.Count >= 2)
         {
             t.Type = t.Type ?? new TypeReference("", strings[0], null, null);
             t.Method = strings[1];
         } // (string type, string method)
 
-        // nothing else to do: every other case needs no action
         return t;
     }
 
