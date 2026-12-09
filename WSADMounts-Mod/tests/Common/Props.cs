@@ -2,6 +2,7 @@
 
 using System;
 using FsCheck;
+using FsCheckConfig = FsCheck.Configuration; // an alias: a mod namespace called Configuration would shadow the type
 
 namespace WSADMounts.Tests.Common;
 
@@ -19,9 +20,7 @@ internal static class Props
 
     public static void Check(Property property, int runs = DefaultRuns)
     {
-        Configuration
-            config = Configuration
-                .QuickThrowOnFailure; // qualified: a mod namespace called Configuration would shadow it
+        FsCheckConfig config = FsCheckConfig.QuickThrowOnFailure;
         config.MaxNbOfTest = runs;
         config.QuietOnSuccess = true;
         property.Check(config);
