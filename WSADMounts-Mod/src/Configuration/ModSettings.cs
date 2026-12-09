@@ -7,6 +7,7 @@ using BepInEx.Configuration;
 using KydlCore.Common;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
+using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Configuration;
 
@@ -102,6 +103,10 @@ internal static class ModSettings
     // [Animation]
     internal static ConfigEntry<BackwardAnimation> BackwardAnimationStyle { get; private set; }
 
+    // [Mounts] The mounts the player listed (user 2026-12-09): each gets its own "Mount - <prefab>" section, see
+    // MountOverrides
+    internal static ConfigEntry<string> AdjustedMounts { get; private set; }
+
     // [DebugLog]
     internal static ConfigEntry<bool> DebugLog { get; private set; }
 
@@ -163,6 +168,15 @@ internal static class ModSettings
             "backward walk, made for the Lox, Asksvin and Moose (other mounts use ReversedWalk). ReversedWalk: " +
             "the mount's own walk played in reverse. Moonwalk: the mount keeps its forward walk while it " +
             "moves backwards.");
+        AdjustedMounts = c.Bind("Mounts", "AdjustedMounts", string.Empty,
+            "The mount prefabs WSADMounts must leave alone, separated by commas (for example: Lox, Asksvin). Every " +
+            "prefab in this list gets its own section 'Mount - <prefab>' in this file and its own tab in the F6 menu " +
+            "with Disable All (on from the start: that mount rides exactly as in the normal game) and one Disable " +
+            "box for each part of the mod (custom controls, mount jump, mount attack, mount sprint) that you can " +
+            "use instead after switching Disable All off. The prefab name is the game's name of the creature " +
+            "(Lox, Asksvin, a modded mount's own name); the letter case does not matter. Removing a name removes " +
+            "its section.");
+        MountOverrides.Initialize(c); // before DropRemoved below: the sections of the listed mounts are bound first
         DebugLog = c.Bind("DebugLog", "Enable", false,
             "Writes detailed lines about everything the mod does to the BepInEx log (for bug reports). Leave off " +
             "while playing normally.");
@@ -189,7 +203,8 @@ internal static class ModSettings
             ModLog.Info($"Config: Backward Animation = {BackwardAnimationStyle.Value}");
         bool switches = EnableMod != null && CustomControlsEnable != null && MountJumpEnable != null;
         bool mounts = MountAttackEnable != null && MountSprintEnable != null && AttackKeys != null;
-        bool others = TertiaryAttackKey != null && BackwardAnimationStyle != null && DebugLog != null;
+        bool others = TertiaryAttackKey != null && BackwardAnimationStyle != null && DebugLog != null &&
+                      AdjustedMounts != null;
         ModLog.Verbose(
             $"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount " +
             $"jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, " +

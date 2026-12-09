@@ -5,6 +5,7 @@ using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
+using WSADMounts.Features.Riding.Domain;
 using WSADMounts.Features.Riding.Infrastructure;
 
 namespace WSADMounts.Integrations.Harmony;
@@ -27,7 +28,8 @@ internal static class SadleUpdateRidingPatch
         // off
         bool ridden = RidingFeature.Running != null && ___m_character != null && __instance.HaveValidUser();
         MountTuning.Update(__instance, ___m_character, ridden);
-        if (ridden && MountStop.Hold(__instance, ___m_character, ___m_monsterAI))
+        if (ridden && MountOverrides.Allows(___m_character, MountFunction.Controls) &&
+            MountStop.Hold(__instance, ___m_character, ___m_monsterAI))
         {
             // instant stop (D-041): MonsterAI must not run its own branches (idle wander) under a rider who stopped
             __result = true;

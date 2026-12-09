@@ -4,7 +4,7 @@
   "requireMods": [
     {
       "guid": "com.kydldev.WSADMounts",
-      "minVersion": "1.0.3"
+      "minVersion": "1.0.4"
     },
     {
       "guid": "com.kydldev.KydlCore",
@@ -59,6 +59,12 @@
       "section": "Animation",
       "key": "Backward Animation",
       "value": "BackwardWalk"
+    },
+    {
+      "guid": "com.kydldev.WSADMounts",
+      "section": "Mounts",
+      "key": "AdjustedMounts",
+      "value": ""
     },
     {
       "guid": "com.kydldev.WSADMounts",
@@ -127,6 +133,9 @@
     "ride-back-speed",
     "ride-stick-back-half",
     "ride-controls-off",
+    "ride-mount-leave-alone",
+    "ride-mount-one-part-off",
+    "ride-mount-other-prefab",
     "ride-real-key",
     "meta-ride-moved-fails",
     "ride-asksvin",
