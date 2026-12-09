@@ -26,11 +26,16 @@ internal static class TertiaryKey
         // only while the local player rides a saddle: a press on foot must not wait for the next ride
         bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
                       Player.m_localPlayer.GetDoodadController() is Sadle;
-        if (active && ModSettings.TertiaryAttackKey.Value.IsDown())
+        if (active)
+        {
+            LogHeldChanges(ModSettings.TertiaryAttackKey.Value);
+        }
+
+        if (active && KeyDown(ModSettings.TertiaryAttackKey.Value, out string source))
         {
             Pending = true;
-            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down, " +
-                           "press remembered for the next control frame");
+            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down " +
+                           $"({source}), press remembered for the next control frame");
         }
         else if (!active && ModSettings.TertiaryAttackKey != null && RidingFeature.AttackOn &&
                  ModSettings.TertiaryAttackKey.Value.IsDown())
@@ -54,6 +59,51 @@ internal static class TertiaryKey
         }
 
         return result;
+    }
+
+    private static bool _heldRaw, _heldGame;
+
+    /// <summary>
+    ///     The key went down this frame, by Unity's raw key state or by the game's own input (ZInput, the state its
+    ///     own attack buttons use; user 2026-12-09: the raw state alone missed presses while the mount moved).
+    ///     Expected outcome: true on a press; <paramref name="source" /> says which state saw it.
+    /// </summary>
+    private static bool KeyDown(BepInEx.Configuration.KeyboardShortcut shortcut, out string source)
+    {
+        source = "";
+        UnityEngine.KeyCode key = shortcut.MainKey;
+        if (key == UnityEngine.KeyCode.None)
+        {
+            return false;
+        }
+
+        bool raw = shortcut.IsDown();
+        bool game = ZInput.GetKeyDown(key);
+        foreach (UnityEngine.KeyCode modifier in shortcut.Modifiers)
+        {
+            game = game && ZInput.GetKey(modifier);
+        }
+
+        source = raw && game ? "Unity and game input" : raw ? "Unity input only" : "game input only";
+        return raw || game;
+    }
+
+    /// <summary>Logs when the key is seen held or released, by each input state (finds a state that misses it).</summary>
+    private static void LogHeldChanges(BepInEx.Configuration.KeyboardShortcut shortcut)
+    {
+        UnityEngine.KeyCode key = shortcut.MainKey;
+        if (key == UnityEngine.KeyCode.None)
+        {
+            return;
+        }
+
+        bool raw = UnityEngine.Input.GetKey(key), game = ZInput.GetKey(key);
+        if (raw != _heldRaw || game != _heldGame)
+        {
+            ModLog.Verbose($"TertiaryKey.Poll: key {key} held: Unity input {raw}, game input {game}");
+            _heldRaw = raw;
+            _heldGame = game;
+        }
     }
 
     /// <summary>
