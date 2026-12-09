@@ -43,7 +43,7 @@ public class Plugin : BaseUnityPlugin, IDisposable
     // heading (tests check it).
     public const string ModGuid = "com.kydldev.WSADMounts";
     public const string ModName = "WSADMounts";
-    public const string ModVersion = "1.0.4";
+    public const string ModVersion = "1.0.5";
     public const string BundleName = "wsadmounts";
 
     private ConfigReloader _cfgWatcher;

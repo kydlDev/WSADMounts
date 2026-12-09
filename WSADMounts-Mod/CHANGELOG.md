@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.5
+
+### Fixed
+- The Tertiary Attack Key (the third attack with Mount Attack Keys = OwnKeys) did nothing while the mount was moving: you had to stand still. The game reported the key as held but not as "just pressed" in that frame, so the press was missed. The mod now sees the key going from up to down the way the game does for its own attack buttons. Works with any key, including mouse buttons such as Mouse4, standing or with W held.
+
+### Testing
+- Unit tests: 198 passed.
+- Integration tests: 76 passed.
+- TestLab tests (in game with DrakesTestLab): the full suite of 55 tests per run (9 new: every attack while the mount walks on auto-run, with W held, and the real Tertiary key pressed with W held and standing), run 3 times in a row on the release build, all green.
+- Visual tests: 0 (no icon or view changed).
+- Coverage of the testable code: see the release gate. Mutation testing (Stryker) and static analysis (SonarQube): see the release gate.
 ## 1.0.4
 
 ### Added

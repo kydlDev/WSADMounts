@@ -76,6 +76,7 @@ internal static class TertiaryKey
         UnityEngine.KeyCode key = shortcut.MainKey;
         if (key == UnityEngine.KeyCode.None)
         {
+            ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare, $"KeyDown: returns false, key {key} is not set");
             return false;
         }
 
@@ -100,10 +101,12 @@ internal static class TertiaryKey
         _heldGame = game;
         if (track)
         {
+            ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare,
+                $"KeyDown: returns false, no ride (track {track}, key {key} held: Unity {raw}, game {game})");
             return false;
         }
 
-        List<string> seen = new List<string>();
+        List<string> seen = new();
         if (rawDown)
         {
             seen.Add("Unity key-down");
@@ -125,8 +128,11 @@ internal static class TertiaryKey
         }
 
         source = string.Join(" + ", seen.ToArray());
-        return seen.Count > 0;
+        bool pressed = seen.Count > 0;
+        ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare, $"KeyDown: returns {pressed} (seen by: {source})");
+        return pressed;
     }
+
     /// <summary>
     ///     Remembers a press as if the key went down (TestLab: it fakes the game's buttons, not Unity's key state).
     ///     Expected outcome: true when the press is now remembered, false while the Tertiary Attack Key is not active.
