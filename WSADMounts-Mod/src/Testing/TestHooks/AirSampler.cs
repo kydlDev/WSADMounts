@@ -1,3 +1,4 @@
+// AirSampler.cs - test-only sampler of the highest point a mount reaches after a jump mark
 using KydlCore.Common;
 using UnityEngine;
 

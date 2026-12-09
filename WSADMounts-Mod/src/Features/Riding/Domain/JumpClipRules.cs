@@ -1,3 +1,4 @@
+// JumpClipRules.cs - which mount has a hand-made jump clip and where the clip is during a jump
 using System;
 using WSADMounts.Core;
 

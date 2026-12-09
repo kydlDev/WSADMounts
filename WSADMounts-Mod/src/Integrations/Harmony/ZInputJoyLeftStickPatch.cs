@@ -1,3 +1,4 @@
+// ZInputJoyLeftStickPatch.cs - test-only patch that lets a lab test fake the controller's left stick
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;

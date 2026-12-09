@@ -1,3 +1,4 @@
+// MountSteerState.cs - what the mod knows about one saddled mount
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;

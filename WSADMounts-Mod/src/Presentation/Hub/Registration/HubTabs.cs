@@ -1,3 +1,4 @@
+// HubTabs.cs - what this mod puts into the KY hub of KydlCore
 using BepInEx.Configuration;
 using KydlCore.Common;
 using KydlCore.Features.Hub.Contracts;

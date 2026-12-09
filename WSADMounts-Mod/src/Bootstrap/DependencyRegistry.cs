@@ -1,3 +1,4 @@
+// DependencyRegistry.cs - the shared services every feature gets, built once at start-up
 using System;
 using KydlCore.Common;
 using KydlCore.Core;

@@ -1,3 +1,4 @@
+// ResolverSetUp.cs - installs the assembly resolver of the test process for every test of this project
 using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Integration;

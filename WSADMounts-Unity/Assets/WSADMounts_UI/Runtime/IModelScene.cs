@@ -1,3 +1,4 @@
+// IModelScene.cs - what a ModelViewportView talks to
 using System;
 using UnityEngine;
 

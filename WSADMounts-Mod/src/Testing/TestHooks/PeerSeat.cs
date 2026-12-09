@@ -1,3 +1,4 @@
+// PeerSeat.cs - test-only seat that shows the lab's second player riding a saddle
 using KydlCore.Common;
 using UnityEngine;
 

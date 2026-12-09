@@ -1,3 +1,4 @@
+// Plugin.cs - the BepInEx entry point of WSADMounts: logging, config, bundle, Harmony patches and the installer
 using System.IO;
 using System.Reflection;
 using BepInEx;

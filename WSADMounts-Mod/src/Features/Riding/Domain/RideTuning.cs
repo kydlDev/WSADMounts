@@ -1,3 +1,4 @@
+// RideTuning.cs - the movement values of a mount that the ride feel changes
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

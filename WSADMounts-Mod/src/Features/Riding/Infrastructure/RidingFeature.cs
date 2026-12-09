@@ -1,3 +1,4 @@
+// RidingFeature.cs - the riding feature
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Configuration;

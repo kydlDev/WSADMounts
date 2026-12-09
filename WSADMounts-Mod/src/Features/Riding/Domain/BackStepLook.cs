@@ -1,3 +1,4 @@
+// BackStepLook.cs - what a back-stepping mount shows
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>What a back-stepping mount shows (D-032, D-035).</summary>

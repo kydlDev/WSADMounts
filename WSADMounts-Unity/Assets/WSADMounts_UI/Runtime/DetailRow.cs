@@ -1,3 +1,4 @@
+// DetailRow.cs - one line of a DetailsView block
 namespace WSADMounts.Ui;
 
 /// <summary>

@@ -1,3 +1,4 @@
+// ModelViewportView.cs - a fixed-size viewport with one model in 3D
 using System;
 using System.Globalization;
 using KydlCore.Ui;

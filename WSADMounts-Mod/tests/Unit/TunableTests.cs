@@ -1,3 +1,4 @@
+// TunableTests.cs - the shared Tunable setting type (dev-only values)
 using System;
 using System.Reflection;
 using FsCheck;

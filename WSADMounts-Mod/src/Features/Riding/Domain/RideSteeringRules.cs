@@ -1,3 +1,4 @@
+// RideSteeringRules.cs - the steering rule of a ridden mount with the custom controls on
 using System;
 using WSADMounts.Core;
 

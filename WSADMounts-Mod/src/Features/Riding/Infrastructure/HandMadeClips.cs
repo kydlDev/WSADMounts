@@ -1,3 +1,4 @@
+// HandMadeClips.cs - the hand-made backward walk clips
 using System.Collections.Generic;
 using KydlCore.Common;
 using UnityEngine;

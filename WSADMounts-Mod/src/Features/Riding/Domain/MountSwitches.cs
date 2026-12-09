@@ -1,3 +1,4 @@
+// MountSwitches.cs - the player's switches that decide the mount actions
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

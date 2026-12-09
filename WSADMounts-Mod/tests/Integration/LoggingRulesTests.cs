@@ -1,3 +1,4 @@
+// LoggingRulesTests.cs - every method, return and catch logs a value (PROJECT_RULES 8)
 using System;
 using System.Collections.Generic;
 using System.IO;

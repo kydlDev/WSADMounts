@@ -1,3 +1,4 @@
+// ViewerOrbit.cs - where the viewer camera looks from
 using System;
 using System.Globalization;
 

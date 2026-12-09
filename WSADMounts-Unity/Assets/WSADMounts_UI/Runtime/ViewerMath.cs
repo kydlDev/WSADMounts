@@ -1,3 +1,4 @@
+// ViewerMath.cs - pure float math of the 3D viewer
 using System;
 
 namespace WSADMounts.Ui;

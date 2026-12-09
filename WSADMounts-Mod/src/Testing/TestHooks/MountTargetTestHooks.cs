@@ -1,3 +1,4 @@
+// MountTargetTestHooks.cs - testLab hooks for "the mount's attack really hits"
 using KydlCore.Common;
 using UnityEngine;
 

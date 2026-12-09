@@ -1,3 +1,4 @@
+// Props.cs - property-based test helpers: generators for the tests
 using System;
 using FsCheck;
 
