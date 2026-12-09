@@ -1,21 +1,21 @@
 // MountOverrides.cs - the per-mount choices: which parts of the mod act on which mount
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
+using ConfigurationManagerAttributes = WSADMounts.Configuration.ConfigurationManagerAttributes;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 
 /// <summary>
-///     The mounts the player listed in [Mounts] AdjustedMounts: each has its own config section
-///     "Mount - &lt;prefab&gt;" (bound and removed here as the list changes) with Disable All and one Disable box per
-///     part of the mod. The patches ask <see cref="Allows" /> for the mount in question; a mount that is not listed
-///     is treated as before. Values are read from the entries at call time, so a change applies at once.
+///     The mounts the player listed in [Mounts] AdjustedMounts: each has its own config section "Mount -
+///     &lt;prefab&gt;" (bound and removed here as the list changes) with Disable All and one Disable box per part of
+///     the mod. The patches ask <see cref="Allows" /> for the mount in question; a mount that is not listed is treated
+///     as before. Values are read from the entries at call time, so a change applies at once.
 /// </summary>
 internal static class MountOverrides
 {
@@ -105,7 +105,7 @@ internal static class MountOverrides
     private static ConfigDescription Described(string text, int n)
     {
         ModLog.Verbose($"MountOverrides.Described(n={n})");
-        return new ConfigDescription(text, null, new Configuration.ConfigurationManagerAttributes { Order = 1000 - n });
+        return new ConfigDescription(text, null, new ConfigurationManagerAttributes { Order = 1000 - n });
     }
 
     private static MountEntries BindSection(string prefab)
@@ -162,7 +162,9 @@ internal static class MountOverrides
         internal ConfigEntry<bool> Jump;
         internal ConfigEntry<bool> Sprint;
 
-        internal MountOverride Read() =>
-            new(All.Value, Controls.Value, Jump.Value, Attack.Value, Sprint.Value);
+        internal MountOverride Read()
+        {
+            return new MountOverride(All.Value, Controls.Value, Jump.Value, Attack.Value, Sprint.Value);
+        }
     }
 }

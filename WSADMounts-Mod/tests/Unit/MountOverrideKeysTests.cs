@@ -1,5 +1,6 @@
 // MountOverrideKeysTests.cs - the naming rules of the per-mount settings
 
+using System.Collections.Generic;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;
@@ -45,7 +46,7 @@ public class MountOverrideKeysTests
     [Test]
     public void ParseList_KeepsTheOrder_AndDropsRepeatsInAnyLetterCaseAndBadNames()
     {
-        var names = MountOverrideKeys.ParseList("Lox, asksvin ; LOX,, two words ,Moose");
+        List<string> names = MountOverrideKeys.ParseList("Lox, asksvin ; LOX,, two words ,Moose");
 
         Assert.That(names, Is.EqualTo(new[] { "Lox", "asksvin", "Moose" }));
     }

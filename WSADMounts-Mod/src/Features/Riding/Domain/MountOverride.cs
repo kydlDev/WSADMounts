@@ -55,12 +55,15 @@ internal readonly record struct MountOverride
         return allowed;
     }
 
-    private bool IsOff(MountFunction function) => function switch
+    private bool IsOff(MountFunction function)
     {
-        MountFunction.Controls => NoControls,
-        MountFunction.Jump => NoJump,
-        MountFunction.Attack => NoAttack,
-        MountFunction.Sprint => NoSprint,
-        _ => false
-    };
+        return function switch
+        {
+            MountFunction.Controls => NoControls,
+            MountFunction.Jump => NoJump,
+            MountFunction.Attack => NoAttack,
+            MountFunction.Sprint => NoSprint,
+            _ => false
+        };
+    }
 }
