@@ -42,6 +42,9 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 
 Edits to the file are picked up while the game runs.
 
+## Thanks
+Two features came from player feedback on Discord: the settings for each mount prefab (`[Mounts] AdjustedMounts` and the `Mount - <prefab>` sections) and the attack keys for mounts with two or three attacks (`Mount Attack Keys` and `Tertiary Attack Key`) were both requested by `NomaT`. Thank you for the feedback!
+
 ## Multiplayer
 Only you need the mod: you can join any server with it, and the server does not need it. Other players who also have it see your mount walk backwards and jump with the mod's animations; players without it see the game's normal forward walk while your mount moves backwards (like the Moonwalk style). When the server has the mod too, the versions must match.
 

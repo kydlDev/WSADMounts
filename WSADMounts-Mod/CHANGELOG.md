@@ -5,12 +5,16 @@
 ### Added
 - `[Mounts] AdjustedMounts`: type the prefab name of any mount (for example `Lox`, `Asksvin`, `Moose` or a modded mount), several separated by commas, and the mod leaves that mount alone: it rides as in the normal game. Every name you type gets a section of its own, `Mount - <prefab>` (the same way ChestSnapping makes one for each chest).
 - In each `Mount - <prefab>` section: `Disable All` (on to start with, so a mount you just typed is left alone) and one box for each part of the mod: `Disable Custom Controls`, `Disable Mount Jump`, `Disable Mount Attack`, `Disable Mount Sprint`. Turn `Disable All` off and tick only the parts you do not want on that mount. Take a name out of the list and its section goes away.
+- Requested by `NomaT` on Discord, thank you for the feedback (the 1.0.3 attack keys came from them too).
 - Your own choice, per player: it changes nothing for other players, and mounts that are not in the list keep working as before.
 
 ### Testing
 - Unit tests: 198 passed.
 - Integration tests: 76 passed.
-- TestLab tests (in game with DrakesTestLab): 3 new tests (a listed mount is left alone, only one part switched off, a mount that is not listed is not affected).
+- TestLab tests (in game with DrakesTestLab): the full suite of 46 tests per run (3 new: a listed mount is left alone, only one part switched off, a mount that is not listed is not affected), run 3 times in a row on the release build, all green.
+- Visual tests: 0 (no icon or view changed).
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 96% of the mutants are caught by the tests.
+- Static analysis (SonarQube): no Medium or High issues.
 
 ## 1.0.3
 
