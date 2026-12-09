@@ -45,6 +45,23 @@ internal static class TertiaryKey
     }
 
     /// <summary>
+    ///     Remembers a press as if the key went down (TestLab: it fakes the game's buttons, not Unity's key state).
+    ///     Expected outcome: true when the press is now remembered, false while the Tertiary Attack Key is not active.
+    /// </summary>
+    internal static bool RememberTestPress()
+    {
+        bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
+                      Player.m_localPlayer.GetDoodadController() is Sadle;
+        if (active)
+        {
+            Pending = true;
+        }
+
+        ModLog.Info($"TertiaryKey.RememberTestPress: key active {active}, press remembered {Pending}");
+        return active;
+    }
+
+    /// <summary>
     ///     The press the control frame uses; it is used up. Expected outcome: true when a press was remembered.
     /// </summary>
     internal static bool Take()
