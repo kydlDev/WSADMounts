@@ -1,6 +1,7 @@
 // TertiaryKey.cs - the mod's own Tertiary Attack Key
 
 using System.Collections.Generic;
+using System.Linq;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using UnityEngine;
@@ -82,17 +83,9 @@ internal static class TertiaryKey
             return false;
         }
 
-        bool raw = Input.GetKey(key), game = ZInput.GetKey(key, false);
-        bool rawDown = shortcut.IsDown(), gameDown = ZInput.GetKeyDown(key, false);
-        foreach (KeyCode modifier in shortcut.Modifiers)
-        {
-            bool held = Input.GetKey(modifier) || ZInput.GetKey(modifier, false);
-            raw = raw && held;
-            game = game && held;
-            rawDown = rawDown && held;
-            gameDown = gameDown && held;
-        }
-
+        bool mods = ModifiersHeld(shortcut);
+        bool raw = mods && Input.GetKey(key), game = mods && ZInput.GetKey(key, false);
+        bool rawDown = mods && shortcut.IsDown(), gameDown = mods && ZInput.GetKeyDown(key, false);
         if (raw != _heldRaw || game != _heldGame)
         {
             ModLog.Verbose($"TertiaryKey.Poll: key {key} held: Unity input {raw}, game input {game}");
@@ -108,31 +101,44 @@ internal static class TertiaryKey
             return false;
         }
 
-        List<string> seen = new();
-        if (rawDown)
-        {
-            seen.Add("Unity key-down");
-        }
-
-        if (gameDown)
-        {
-            seen.Add("game key-down");
-        }
-
-        if (edgeRaw)
-        {
-            seen.Add("Unity held");
-        }
-
-        if (edgeGame)
-        {
-            seen.Add("game held");
-        }
-
-        source = string.Join(" + ", seen.ToArray());
-        bool pressed = seen.Count > 0;
+        source = SeenBy(rawDown, gameDown, edgeRaw, edgeGame);
+        bool pressed = source.Length > 0;
         ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare, $"KeyDown: returns {pressed} (seen by: {source})");
         return pressed;
+    }
+
+    /// <summary>
+    ///     Every modifier of the shortcut is held (Unity or game input). Expected outcome: true without modifiers.
+    /// </summary>
+    private static bool ModifiersHeld(KeyboardShortcut shortcut)
+    {
+        bool all = shortcut.Modifiers.All(m => Input.GetKey(m) || ZInput.GetKey(m, false));
+        ModLog.Every("TertiaryKey.ModifiersHeld", LogPace.Rare, $"ModifiersHeld: returns {all} ({shortcut})");
+        return all;
+    }
+
+    /// <summary>
+    ///     Which of the four states saw the press, joined with " + ". Expected outcome: empty text when none did.
+    /// </summary>
+    private static string SeenBy(bool rawDown, bool gameDown, bool edgeRaw, bool edgeGame)
+    {
+        List<string> seen = new();
+        AddIf(seen, rawDown, "Unity key-down");
+        AddIf(seen, gameDown, "game key-down");
+        AddIf(seen, edgeRaw, "Unity held");
+        AddIf(seen, edgeGame, "game held");
+        string text = string.Join(" + ", seen.ToArray());
+        ModLog.Every("TertiaryKey.SeenBy", LogPace.Rare, $"SeenBy: returns '{text}' ({seen.Count} state(s))");
+        return text;
+    }
+
+    private static void AddIf(List<string> list, bool condition, string name)
+    {
+        ModLog.Every("TertiaryKey.AddIf", LogPace.Rare, $"AddIf: '{name}' seen {condition}, {list.Count} before");
+        if (condition)
+        {
+            list.Add(name);
+        }
     }
 
     /// <summary>
