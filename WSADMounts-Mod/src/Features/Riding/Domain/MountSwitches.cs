@@ -1,18 +1,20 @@
+
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
 
 /// <summary>
 /// The player's switches that decide the mount actions (D-037), each already combined with Enable Mod: [General] Enable Mount Jump,
-/// Enable Mount Attack and Enable Custom Controls (dodge never dismounts while the custom controls are on).
+/// Enable Mount Attack and Enable Custom Controls (dodge never dismounts while the custom controls are on), plus [General] Mount Attack Keys.
 /// </summary>
 internal readonly struct MountSwitches
 {
-    internal MountSwitches(bool jump, bool attack, bool controls)
+    internal MountSwitches(bool jump, bool attack, bool controls, MountAttackStyle attackStyle = MountAttackStyle.Cycle)
     {
         JumpOn = jump;
         AttackOn = attack;
         ControlsOn = controls;
+        AttackStyle = attackStyle;
 
         if (RuleLog.Due("MountSwitches.ctor", 2d))
         {
@@ -29,5 +31,8 @@ internal readonly struct MountSwitches
     /// <summary>The player's custom controls are on.</summary>
     internal bool ControlsOn { get; }
 
-    public override string ToString() => $"jumpOn={JumpOn} attackOn={AttackOn} controlsOn={ControlsOn}";
+    /// <summary>How the keys of a mount with several attacks work.</summary>
+    internal MountAttackStyle AttackStyle { get; }
+
+    public override string ToString() => $"jumpOn={JumpOn} attackOn={AttackOn} controlsOn={ControlsOn} attackStyle={AttackStyle}";
 }

@@ -8,7 +8,7 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 - **Stops on the spot**: let go of the keys and the mount stops at once and stays where it is - park it exactly where you want.
 - **Auto-run**: the auto-run key keeps the mount walking with no key held; steer it with A / D, press S to stop.
 - **Jump** (Space): the mount jumps with a hand-made jump for the Lox, Asksvin and Moose - front legs first, then the push from the hind legs, landing on the front feet. Jump onto rocks and climb ledges in a few jumps.
-- **Attack** with your mount: attack = its light attack (Lox and Asksvin: Bite, Moose: Horns), secondary attack = its other attacks in turn (Lox: Stomp; Moose: Hooves, Horn sweep; Asksvin: Headbutt, Pounce).
+- **Attack** with your mount: attack = its light attack (Lox and Asksvin: Bite, Moose: Horns), secondary attack = its other attacks in turn (Lox: Stomp; Moose: Hooves, Horn sweep; Asksvin: Headbutt, Pounce). With `Mount Attack Keys = OwnKeys` every attack has its own key instead: attack = light, secondary attack = the second attack, `Tertiary Attack Key` = the third attack (Moose: Horn sweep; Asksvin: Pounce).
 - **Faster sprint**: the sprint key runs faster than in the normal game and uses less saddle stamina.
 - **Better handling**: the ridden mount speeds up, slows down and turns much faster than in the normal game.
 - **Get off with Use (E)**: Space, attack and dodge no longer throw you off the mount.
@@ -32,6 +32,8 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 | General | Enable Custom Controls | true | Your own choice: on = all movement keys and walking backwards; off = the normal game's riding |
 | General | Enable Mount Jump | true | Your own choice: on = Space makes your mount jump; off = Space gets you off, as in the normal game |
 | General | Enable Mount Attack | true | Your own choice: on = attack / secondary attack make your mount attack; off = attacking gets you off, as in the normal game |
+| General | Mount Attack Keys | Cycle | Your own choice, for mounts with several attacks. Cycle: secondary attack does the other attacks in turn. OwnKeys: attack = light, secondary attack = second attack, Tertiary Attack Key = third attack |
+| General | Tertiary Attack Key | (empty) | Your own choice: the key for the third attack while Mount Attack Keys is OwnKeys (empty = none) |
 | General | Enable Mount Sprint | true | Your own choice: on = faster sprint with less stamina; off = your mount does not run at all |
 | Animation | Backward Animation | BackwardWalk | How your mount looks while it walks backwards: BackwardWalk / ReversedWalk / Moonwalk |
 | DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |

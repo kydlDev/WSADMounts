@@ -30,6 +30,16 @@ public class MountActionDecisionTests
     {
         var decision = new MountActionDecision(MountActionKind.Jump, true, false, true, false, "jump key");
 
-        Assert.That(decision.ToString(), Is.EqualTo("action=Jump take(jump=True attack=False secondary=True dodge=False) reason=jump key"));
+        Assert.That(decision.ToString(), Is.EqualTo("action=Jump take(jump=True attack=False secondary=True dodge=False tertiary=False) reason=jump key"));
+    }
+
+    [Test]
+    public void TakeTertiary_IsKept_ButIsNotAGamePress()
+    {
+        var decision = new MountActionDecision(MountActionKind.TertiaryAttack, false, false, false, false, "tertiary", takeTertiary: true);
+
+        Assert.That(decision.TakeTertiary, Is.True);
+        Assert.That(decision.AnyTaken, Is.False);
+        Assert.That(decision.ToString(), Does.Contain("tertiary=True"));
     }
 }

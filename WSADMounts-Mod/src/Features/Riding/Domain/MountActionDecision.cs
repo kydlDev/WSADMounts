@@ -8,7 +8,8 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly struct MountActionDecision
 {
-    internal MountActionDecision(MountActionKind action, bool takeJump, bool takeAttack, bool takeSecondary, bool takeDodge, string reason)
+    internal MountActionDecision(MountActionKind action, bool takeJump, bool takeAttack, bool takeSecondary, bool takeDodge, string reason,
+        bool takeTertiary = false)
     {
         Action = action;
         TakeJump = takeJump;
@@ -16,6 +17,7 @@ internal readonly struct MountActionDecision
         TakeSecondary = takeSecondary;
         TakeDodge = takeDodge;
         Reason = reason;
+        TakeTertiary = takeTertiary;
 
         if (RuleLog.Due("MountActionDecision.ctor", 2d))
         {
@@ -38,12 +40,15 @@ internal readonly struct MountActionDecision
     /// <summary>The mod takes the dodge press.</summary>
     internal bool TakeDodge { get; }
 
+    /// <summary>The mod uses the press of its own Tertiary Attack Key (nothing to take from the game: the game has no such button).</summary>
+    internal bool TakeTertiary { get; }
+
     /// <summary>The branch that decided (for the log).</summary>
     internal string Reason { get; }
 
-    /// <summary>Whether the game would still see a press that dismounts.</summary>
+    /// <summary>Whether the mod takes a press away from the game (the game would otherwise dismount the rider on it).</summary>
     internal bool AnyTaken => TakeJump || TakeAttack || TakeSecondary || TakeDodge;
 
     public override string ToString() =>
-        $"action={Action} take(jump={TakeJump} attack={TakeAttack} secondary={TakeSecondary} dodge={TakeDodge}) reason={Reason}";
+        $"action={Action} take(jump={TakeJump} attack={TakeAttack} secondary={TakeSecondary} dodge={TakeDodge} tertiary={TakeTertiary}) reason={Reason}";
 }

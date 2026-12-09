@@ -14,4 +14,10 @@ internal enum MountActionKind
 
     /// <summary>The next of the mount's other attacks, in turn (Lox Stomp; Moose Hooves, Horn sweep; Asksvin Headbutt, Pounce).</summary>
     HeavyAttack = 3,
+
+    /// <summary>Own-keys style: the mount's second attack (Moose Hooves, Asksvin Headbutt, Lox Stomp), on the secondary attack key.</summary>
+    SecondaryAttack = 4,
+
+    /// <summary>Own-keys style: the mount's third attack (Moose Horn sweep, Asksvin Pounce), on the Tertiary Attack Key.</summary>
+    TertiaryAttack = 5,
 }

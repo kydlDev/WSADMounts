@@ -37,12 +37,21 @@ public class MountSwitchesTests
             WSADMounts.Core.RuleLog.DebugOn = oldOn;
         }
 
-        Assert.That(lines, Has.Some.Contains("jumpOn=True attackOn=False controlsOn=True"));
+        Assert.That(lines, Has.Some.Contains("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+    }
+
+    [Test]
+    public void AttackStyle_DefaultsToCycle_AndKeepsTheGivenStyle()
+    {
+        Assert.That(new MountSwitches(true, true, true).AttackStyle, Is.EqualTo(MountAttackStyle.Cycle));
+        Assert.That(new MountSwitches(true, true, true, MountAttackStyle.OwnKeys).AttackStyle, Is.EqualTo(MountAttackStyle.OwnKeys));
     }
 
     [Test]
     public void ToString_NamesEverySwitch()
     {
-        Assert.That(new MountSwitches(true, false, true).ToString(), Is.EqualTo("jumpOn=True attackOn=False controlsOn=True"));
+        Assert.That(new MountSwitches(true, false, true).ToString(), Is.EqualTo("jumpOn=True attackOn=False controlsOn=True attackStyle=Cycle"));
+        Assert.That(new MountSwitches(false, true, false, MountAttackStyle.OwnKeys).ToString(),
+            Is.EqualTo("jumpOn=False attackOn=True controlsOn=False attackStyle=OwnKeys"));
     }
 }

@@ -1,3 +1,4 @@
+
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Features.Riding.Domain;
@@ -8,8 +9,9 @@ namespace WSADMounts.Integrations.Harmony;
 /// <summary>
 /// Rider side (D-037): while the local player rides a saddle, the game's Player.SetControls dismounts on jump, attack, secondary attack and
 /// dodge. This prefix asks <see cref="MountActionRules"/>; the presses of switched-on parts are taken from the game (no dismount, the rider
-/// does not swing) and become the mount's jump / attack (<see cref="MountActions"/>). Use (E) still dismounts (Player.Update, not here).
-/// Runs every frame: returns at once without one of the four presses (PROJECT_RULES 38). Valheim 1.0.30.
+/// does not swing) and become the mount's jump / attack (<see cref="MountActions"/>). The mod's own Tertiary Attack Key (own-keys style) is no
+/// game button: <see cref="TertiaryKey"/> remembers its press. Use (E) still dismounts (Player.Update, not here).
+/// Runs every frame: returns at once without one of the five presses (PROJECT_RULES 38). Valheim 1.0.30.
 /// </summary>
 [HarmonyPatch(typeof(Player), nameof(Player.SetControls))]
 internal static class PlayerSetControlsPatch
@@ -19,18 +21,19 @@ internal static class PlayerSetControlsPatch
 
     private static void Prefix(Player __instance, ref bool attack, ref bool attackHold, ref bool secondaryAttack, ref bool secondaryAttackHold, ref bool jump, ref bool dodge)
     {
-        if ((jump || attack || secondaryAttack || dodge) && RidingFeature.Running != null && __instance == Player.m_localPlayer
-            && __instance.GetDoodadController() is Sadle saddle)
+        bool mine = RidingFeature.Running != null && __instance == Player.m_localPlayer;
+        if (mine && (jump || attack || secondaryAttack || dodge || TertiaryKey.Pending) && __instance.GetDoodadController() is Sadle saddle)
         {
-            if (ModLog.IsDue("PlayerSetControlsPatch.press", 5d)) ModLog.Verbose($"PlayerSetControlsPatch: press while riding {saddle.name} (jump {jump}, attack {attack}, secondary {secondaryAttack}, dodge {dodge})");
-            Take(saddle, ref attack, ref attackHold, ref secondaryAttack, ref secondaryAttackHold, ref jump, ref dodge);
+            bool tertiary = TertiaryKey.Take();
+            if (ModLog.IsDue("PlayerSetControlsPatch.press", 5d)) ModLog.Verbose($"PlayerSetControlsPatch: press while riding {saddle.name} (jump {jump}, attack {attack}, secondary {secondaryAttack}, dodge {dodge}, tertiary {tertiary})");
+            Take(saddle, ref attack, ref attackHold, ref secondaryAttack, ref secondaryAttackHold, ref jump, ref dodge, tertiary);
         }
     }
 
-    private static void Take(Sadle saddle, ref bool attack, ref bool attackHold, ref bool secondaryAttack, ref bool secondaryAttackHold, ref bool jump, ref bool dodge)
+    private static void Take(Sadle saddle, ref bool attack, ref bool attackHold, ref bool secondaryAttack, ref bool secondaryAttackHold, ref bool jump, ref bool dodge, bool tertiary)
     {
-        var switches = new MountSwitches(RidingFeature.JumpOn, RidingFeature.AttackOn, RidingFeature.SteeringOn);
-        MountActionDecision decision = MountActionRules.Decide(new MountActionInput(jump, attack, secondaryAttack, dodge, switches));
+        var switches = new MountSwitches(RidingFeature.JumpOn, RidingFeature.AttackOn, RidingFeature.SteeringOn, RidingFeature.AttackStyle);
+        MountActionDecision decision = MountActionRules.Decide(new MountActionInput(jump, attack, secondaryAttack, dodge, switches, tertiary));
         if (decision.TakeJump) jump = false;
         if (decision.TakeAttack) { attack = false; attackHold = false; }
         if (decision.TakeSecondary) { secondaryAttack = false; secondaryAttackHold = false; }
