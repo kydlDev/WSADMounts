@@ -1,4 +1,3 @@
-
 // ResolverSetUp.cs - installs the assembly resolver and the debug log for every test of this project
 
 using System;
@@ -15,8 +14,8 @@ namespace WSADMounts.Tests.Unit;
 [SetUpFixture]
 public sealed class ResolverSetUp
 {
-    private Action<string> _oldSink;
     private Func<bool> _oldOn;
+    private Action<string> _oldSink;
 
     [OneTimeSetUp]
     public void Install()

@@ -11,6 +11,8 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly record struct RideFactors
 {
+    private const float SameWithin = 0.00001f;
+
     internal RideFactors(float sprintSpeed, float sprintStamina, float acceleration, float turn, float jump,
         bool sprintOn)
     {
@@ -63,8 +65,6 @@ internal readonly record struct RideFactors
 
         return speeds && others;
     }
-
-    private const float SameWithin = 0.00001f;
 
     // A range, not exact float equality (Sonar S1244): factors closer than this are the same setting. Stryker disable
     // once Equality : a difference of exactly 0.00001 is neither a real setting change nor reachable from the config
