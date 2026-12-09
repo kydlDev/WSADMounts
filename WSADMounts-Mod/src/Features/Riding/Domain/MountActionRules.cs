@@ -164,7 +164,8 @@ internal static class MountActionRules
             result = ThirdIndex;
         }
 
-        // Stryker disable once all : only decides whether the debug line is written
+        // nothing else to do: every other case needs no action Stryker disable once all : only decides whether the
+        // debug line is written
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"MountActionRules.OwnKeyIndex(kind={kind}, count={count}) -> {result}");

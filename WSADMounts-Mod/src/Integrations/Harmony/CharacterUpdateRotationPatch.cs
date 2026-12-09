@@ -1,5 +1,6 @@
 // CharacterUpdateRotationPatch.cs - a mount that steps back keeps facing ahead
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
@@ -16,6 +17,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     for every character every frame: returns at once unless one of this client's mounts steps back (rule 38).
 /// </summary>
 [HarmonyPatch(typeof(Character), "UpdateRotation")]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class CharacterUpdateRotationPatch
 {
     private static void Prefix(Character __instance, ref Vector3 ___m_moveDir, out Vector3 __state)

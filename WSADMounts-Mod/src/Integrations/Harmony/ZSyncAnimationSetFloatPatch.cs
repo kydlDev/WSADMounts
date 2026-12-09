@@ -1,5 +1,6 @@
 // ZSyncAnimationSetFloatPatch.cs - the base animator layer under a back step
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;
@@ -21,6 +22,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     1.0.30.
 /// </summary>
 [HarmonyPatch(typeof(ZSyncAnimation), nameof(ZSyncAnimation.SetFloat), typeof(int), typeof(float))]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class ZSyncAnimationSetFloatPatch
 {
     private static readonly int ForwardSpeed = ZSyncAnimation.GetHash("forward_speed");

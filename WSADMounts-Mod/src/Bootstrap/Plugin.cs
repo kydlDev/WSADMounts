@@ -1,5 +1,5 @@
-// Plugin.cs - the BepInEx entry point of WSADMounts: logging, config, bundle, Harmony patches and the installer
-
+using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -11,6 +11,8 @@ using WSADMounts.Configuration;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Infrastructure;
 using WSADMounts.Ui;
+
+// Plugin.cs - the BepInEx entry point of WSADMounts: logging, config, bundle, Harmony patches and the installer
 
 namespace WSADMounts.Bootstrap;
 
@@ -26,7 +28,9 @@ namespace WSADMounts.Bootstrap;
 [BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.0")]
 // Network check: ModSync.cs (KydlCore 1.2.0 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
 // docs\Dependencies.md.
-public class Plugin : BaseUnityPlugin
+[SuppressMessage("Major Code Smell", "S2339:Public constant members should not be used",
+    Justification = "BepInEx reads ModGuid, ModName and ModVersion from attributes, which need compile-time constants")]
+public class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
@@ -35,13 +39,13 @@ public class Plugin : BaseUnityPlugin
     public const string ModVersion = "1.0.3";
     public const string BundleName = "wsadmounts";
 
-    internal static Plugin Instance;
-
-    /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
-    internal static AssetBundle Bundle;
-
     private ConfigReloader _cfgWatcher;
     private ModInstaller _installer;
+
+    internal static Plugin Instance { get; private set; }
+
+    /// This mod's AssetBundle (null while the mod has none yet: Unity has not built one).
+    internal static AssetBundle Bundle { get; private set; }
 
     private void Awake()
     {
@@ -50,7 +54,7 @@ public class Plugin : BaseUnityPlugin
         RuleLog.Sink = ModLog.Verbose; // the pure code logs through ModLog (PROJECT_RULES 8)
         RuleLog.DebugOn = () => ModSettings.DebugLog != null && ModSettings.DebugLog.Value;
         ModLog.Info(ModName + " " + ModVersion + " loaded (dll built " +
-                    File.GetLastWriteTime(Assembly.GetExecutingAssembly().Location).ToString("yyyy-MM-dd HH:mm:ss") +
+                    File.GetLastWriteTime(typeof(Plugin).Assembly.Location).ToString("yyyy-MM-dd HH:mm:ss") +
                     ")");
 
         // the UI kit, its log, the input lock and the F6 hub belong to KydlCore: this mod sets no log sink / owner /
@@ -63,7 +67,7 @@ public class Plugin : BaseUnityPlugin
         Bundle = LoadBundle();
         // Harmony patches live in src/Integrations/Harmony (MIGRATION_PLAN A5); each one asks the FeatureRegistry
         // whether its feature runs
-        new Harmony(ModGuid).PatchAll(Assembly.GetExecutingAssembly());
+        new Harmony(ModGuid).PatchAll(typeof(Plugin).Assembly);
         _installer = new ModInstaller(Config);
         bool installed =
             _installer.Install(); // features + the mod's KY hub page (F6), started per their Enable switches
@@ -101,16 +105,25 @@ public class Plugin : BaseUnityPlugin
             _installer = null;
         }
 
-        if (_cfgWatcher != null)
-        {
-            _cfgWatcher.Dispose();
-            _cfgWatcher = null;
-        }
+        Dispose();
 
         ModLog.Verbose(
             $"Plugin: destroyed - config listener removed, " +
             $"installer {(hadInstaller ? "uninstalled" : "was never created")}, config " +
             $"watcher {(hadWatcher ? "disposed" : "was never created")}");
+    }
+
+    /// <summary>Releases what the plugin owns: the config file watcher.</summary>
+    public void Dispose()
+    {
+        bool had = _cfgWatcher != null;
+        if (had)
+        {
+            _cfgWatcher.Dispose();
+            _cfgWatcher = null;
+        }
+
+        ModLog.Verbose($"Plugin.Dispose: config watcher {(had ? "disposed" : "was never created")}");
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
@@ -129,7 +142,7 @@ public class Plugin : BaseUnityPlugin
     //    new mod.
     private static AssetBundle LoadBundle()
     {
-        var asm = Assembly.GetExecutingAssembly();
+        Assembly asm = typeof(Plugin).Assembly;
         foreach (string res in asm.GetManifestResourceNames())
         {
             if (res != BundleName && !res.EndsWith("." + BundleName))

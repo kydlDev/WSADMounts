@@ -284,6 +284,7 @@ internal static class MountSteering
         {
             ModLog.Verbose($"MountSteering.WriteZdo: {Name(state.Mount)} has no valid ZDO, nothing written");
         }
+        // nothing else to do: every other case needs no action
     }
 
     /// <summary>

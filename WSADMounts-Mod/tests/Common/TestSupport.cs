@@ -1,6 +1,7 @@
 // TestSupport.cs - test paths and helpers: where things are, assembly lookup and reflection
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 
@@ -92,6 +93,8 @@ internal static class TestPaths
 ///     production code is not changed for tests). Game assemblies are only loaded when a test touches a type that needs
 ///     them.
 /// </summary>
+[SuppressMessage("Major Code Smell", "S3885:Assembly.Load should be used instead of LoadFrom",
+    Justification = "The mod DLL and KydlCore.dll are loaded from build folders that are outside the probing paths")]
 internal static class ModAssembly
 {
     private const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static |

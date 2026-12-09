@@ -1,5 +1,7 @@
 // RideTuning.cs - the movement values of a mount that the ride feel changes
 
+using System;
+using System.Collections.Generic;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -9,7 +11,7 @@ namespace WSADMounts.Features.Riding.Domain;
 ///     m_turnSpeed, m_runTurnSpeed, m_runSpeed, m_jumpForce and the saddle's m_runStaminaDrain. Used for the prefab's
 ///     own values and for the values applied while it is ridden.
 /// </summary>
-internal readonly struct RideTuning
+internal readonly struct RideTuning : IEquatable<RideTuning>
 {
     internal RideTuning(float acceleration, float turnSpeed, float runTurnSpeed, float runSpeed, float runStaminaDrain,
         float jumpForce)
@@ -23,7 +25,10 @@ internal readonly struct RideTuning
 
         if (RuleLog.Due("RideTuning.ctor", LogPace.Often))
         {
-            RuleLog.Verbose($"RideTuning: {RuleLog.Shown(this)} (one sample every 2 s)");
+            RuleLog.Verbose(
+                $"RideTuning: acceleration={acceleration}, turnSpeed={turnSpeed}, runTurnSpeed={runTurnSpeed}, " +
+                $"runSpeed={runSpeed}, runStaminaDrain={runStaminaDrain}, jumpForce={jumpForce} (one sample " +
+                $"every 2 s)");
         }
     }
 
@@ -48,6 +53,55 @@ internal readonly struct RideTuning
     ///     Upward jump speed, m/s (the game's m_jumpForce, 10 on Lox / Asksvin / Moose: the Lox rises 2.4 m).
     /// </summary>
     internal float JumpForce { get; }
+
+    /// <summary>Same values in every field (value equality).</summary>
+    public bool Equals(RideTuning other)
+    {
+        bool same = EqualityComparer<float>.Default.Equals(Acceleration, other.Acceleration) &&
+                    EqualityComparer<float>.Default.Equals(TurnSpeed, other.TurnSpeed) &&
+                    EqualityComparer<float>.Default.Equals(RunTurnSpeed, other.RunTurnSpeed) &&
+                    EqualityComparer<float>.Default.Equals(RunSpeed, other.RunSpeed) &&
+                    EqualityComparer<float>.Default.Equals(RunStaminaDrain, other.RunStaminaDrain) &&
+                    EqualityComparer<float>.Default.Equals(JumpForce, other.JumpForce);
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideTuning.Equals", LogPace.Often,
+                $"RideTuning.Equals: {same} (this={this}, other={other})");
+        }
+
+        return same;
+    }
+
+    public override bool Equals(object obj)
+    {
+        bool same = obj is RideTuning other && Equals(other);
+        if (RuleLog.IsOn())
+        {
+            RuleLog.Every("RideTuning.Equals(object)", LogPace.Often, $"RideTuning.Equals(object): {same} (obj={obj})");
+        }
+
+        return same;
+    }
+
+    public override int GetHashCode()
+    {
+        unchecked
+        {
+            int hash = 17;
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(Acceleration);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(TurnSpeed);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(RunTurnSpeed);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(RunSpeed);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(RunStaminaDrain);
+            hash = hash * 31 + EqualityComparer<float>.Default.GetHashCode(JumpForce);
+            if (RuleLog.IsOn())
+            {
+                RuleLog.Every("RideTuning.GetHashCode", LogPace.Often, $"RideTuning.GetHashCode: {hash} (this={this})");
+            }
+
+            return hash;
+        }
+    }
 
     public override string ToString()
     {

@@ -1,5 +1,6 @@
 // BackwardWalkSync.cs - tells every client when a mount starts or stops stepping back, and with which style
 
+using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;
@@ -13,6 +14,8 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 ///     <see cref="BackwardWalkPlayer" /> on its own copy of the mount. Players who arrive later read the same facts
 ///     from the mount's ZDO when it loads (<see cref="ApplyFromZdo" />).
 /// </summary>
+[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
+    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class BackwardWalkSync
 {
     internal const string Rpc = "WSADMounts_BackStep_v1";

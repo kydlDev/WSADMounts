@@ -18,7 +18,7 @@ internal static class ModSync
     /// <summary>
     ///     The mod's ServerSync instance (made by KydlCore on first use, which is Start in Plugin.Awake).
     /// </summary>
-    public static readonly ConfigSync Sync =
+    internal static readonly ConfigSync Sync =
         KyNetwork.Register(Plugin.ModGuid, Plugin.ModName, Plugin.ModVersion, KyNetworkLevel.ClientOnly);
 
     /// <summary>

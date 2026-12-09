@@ -99,7 +99,7 @@ public class ObjectCreationRulesTests
                     return code.Substring(i + 1).Trim();
                 }
             }
-            // any other character leaves the depth as it is
+            // nothing else to do: every other case needs no action any other character leaves the depth as it is
         }
 
         return "";

@@ -22,9 +22,8 @@ internal sealed class JumpClipPlayer : MonoBehaviour
     private const float PoseCheckSeconds = 0.5f;
 
     // ZSyncAnimation keeps an animator bool in the mount's ZDO as an int 1 / 0 at 438569 + its hash (decompiled
-    // SetBool, Valheim 1.0.30);
-    // the Animator's own parameter is NOT readable this way (lab a4jclip1: "on ground False" the whole jump, the clip
-    // held 6 s)
+    // SetBool, Valheim 1.0.30). The Animator's own parameter is NOT readable this way (lab a4jclip1: "on ground False"
+    // the whole jump, the clip held 6 s)
     private static readonly int OnGroundZdoKey = 438569 + ZSyncAnimation.GetHash("onGround");
     private Animator _animator;
     private Character _character;

@@ -35,6 +35,8 @@ internal sealed class ModelViewerRig : IModelScene
     private const float MinZoom = 0.01f;
 
     /// <summary>The camera's near plane stays between these two values (metres).</summary>
+    private const float NearMargin = 1.2f;
+
     private const float MinNear = 0.01f;
 
     private const float MaxNear = 0.5f;
@@ -191,6 +193,7 @@ internal sealed class ModelViewerRig : IModelScene
             axis = "Z";
         }
 
+        // nothing else to do: every other case needs no action
         _model.transform.localRotation = lay;
         Bounds laid = WorldBounds(_model);
         _model.transform.position -=
@@ -261,7 +264,7 @@ internal sealed class ModelViewerRig : IModelScene
         _camera.transform.position = target + new Vector3(x, y, z);
         _camera.transform.LookAt(target, Vector3.up);
         // the nearest model point is at least this far from the camera; the near plane stays just in front of it
-        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * 1.2f, MinNear, MaxNear);
+        _camera.nearClipPlane = Mathf.Clamp(distance - pan.magnitude - _radius * NearMargin, MinNear, MaxNear);
         RenderLit();
         _renders++;
         float now = Time.realtimeSinceStartup;

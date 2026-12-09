@@ -1,5 +1,6 @@
 // ConfigOrder.cs - the order tag that BepInEx's Configuration Manager (F1) reads to sort the settings
 
+using System.Diagnostics.CodeAnalysis;
 using BepInEx.Configuration;
 using KydlCore.Common;
 using WSADMounts.Core;
@@ -12,6 +13,9 @@ namespace WSADMounts.Configuration;
 ///     the entries are bound instead, so the same order is kept by binding them in that order (user 2026-11-17:
 ///     [General] Enable Mod is the first setting of every mod, in both menus).
 /// </summary>
+[SuppressMessage("Major Code Smell",
+    "S3059:Types should not have members with visibility set higher than the type's visibility",
+    Justification = "BepInEx's Configuration Manager reads the public field Order by reflection")]
 internal sealed class ConfigurationManagerAttributes
 {
     public int? Order;
@@ -23,12 +27,12 @@ internal sealed class ConfigurationManagerAttributes
 /// </summary>
 internal static class ConfigOrder
 {
-    public const int FirstOrder = 1000, LastOrder = -1000;
+    internal const int FirstOrder = 1000, LastOrder = -1000;
 
     /// <summary>
     ///     The first entry of its category.
     /// </summary>
-    public static ConfigDescription First(string description)
+    internal static ConfigDescription First(string description)
     {
         var result =
             new ConfigDescription(description, null, new ConfigurationManagerAttributes { Order = FirstOrder });
@@ -50,7 +54,7 @@ internal static class ConfigOrder
     }
 
     /// <summary>The last entry of its category.</summary>
-    public static ConfigDescription Last(string description)
+    internal static ConfigDescription Last(string description)
     {
         var result = new ConfigDescription(description, null, new ConfigurationManagerAttributes { Order = LastOrder });
         if (RuleLog.IsOn())

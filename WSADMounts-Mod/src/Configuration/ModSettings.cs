@@ -1,6 +1,7 @@
 // ModSettings.cs - all settings of the mod: the player config (BepInEx entries) and the dev Tunables
 
 using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using BepInEx.Configuration;
 using KydlCore.Common;
@@ -17,35 +18,15 @@ namespace WSADMounts.Configuration;
 ///     KydlTools mod (F7) finds every static Tunable here by itself and lets the user change it in game - nothing to
 ///     register. When the user settles a value in game, it becomes the new fixed value / default here.
 /// </summary>
+[SuppressMessage("Major Code Smell",
+    "S3059:Types should not have members with visibility set higher than the type's visibility",
+    Justification = "KydlTools finds the public static Tunable fields of this class by reflection")]
+[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
+    Justification = "BepInEx keeps OrphanedEntries non-public in some builds; it is only read")]
 internal static class ModSettings
 {
     /// <summary>The (section, key) pairs of Old: two strings each.</summary>
     private const int PairSize = 2;
-
-    // [General] The player's own switch (user 2026-11-27, replaces D-010: no server sync): off = the mod is inert for
-    // this player, mounts ride as in the normal game.
-    public static ConfigEntry<bool> EnableMod;
-
-    // The player's own switch of the custom controls (D-011, D-019); the KY hub (F6) is the menu, the mod has no menu
-    // key.
-    public static ConfigEntry<bool> CustomControlsEnable;
-
-    // The player's own switches of the mount actions (D-037, default on): Space jumps, attacks attack with the mount,
-    // sprint runs faster.
-    public static ConfigEntry<bool> MountJumpEnable;
-    public static ConfigEntry<bool> MountAttackEnable;
-    public static ConfigEntry<bool> MountSprintEnable;
-
-    // How the keys of a mount with several attacks work (user 2026-12-09): Cycle = secondary attack does the other
-    // attacks in turn, OwnKeys = secondary attack = the second attack, the Tertiary Attack Key = the third attack.
-    public static ConfigEntry<MountAttackStyle> AttackKeys;
-    public static ConfigEntry<KeyboardShortcut> TertiaryAttackKey;
-
-    // [Animation]
-    public static ConfigEntry<BackwardAnimation> BackwardAnimationStyle;
-
-    // [DebugLog]
-    public static ConfigEntry<bool> DebugLog;
 
     // --- dev-only fixed values (Tunables): not in the config file, KydlTools changes them for testing
     // -----------------------------------
@@ -98,6 +79,31 @@ internal static class ModSettings
     public static readonly Tunable<float> RideJumpPushDelay = new("Riding", "RideJumpPushDelay", 0.25f, 0f, 0.6f,
         "Seconds from pressing jump to the moment a ridden mount pushes off with its hind legs and leaves the ground " +
         "(0-0.6 s; the front legs lift first).");
+
+    // [General] The player's own switch (user 2026-11-27, replaces D-010: no server sync): off = the mod is inert for
+    // this player, mounts ride as in the normal game.
+    internal static ConfigEntry<bool> EnableMod { get; private set; }
+
+    // The player's own switch of the custom controls (D-011, D-019); the KY hub (F6) is the menu, the mod has no menu
+    // key.
+    internal static ConfigEntry<bool> CustomControlsEnable { get; private set; }
+
+    // The player's own switches of the mount actions (D-037, default on): Space jumps, attacks attack with the mount,
+    // sprint runs faster.
+    internal static ConfigEntry<bool> MountJumpEnable { get; private set; }
+    internal static ConfigEntry<bool> MountAttackEnable { get; private set; }
+    internal static ConfigEntry<bool> MountSprintEnable { get; private set; }
+
+    // How the keys of a mount with several attacks work (user 2026-12-09): Cycle = secondary attack does the other
+    // attacks in turn, OwnKeys = secondary attack = the second attack, the Tertiary Attack Key = the third attack.
+    internal static ConfigEntry<MountAttackStyle> AttackKeys { get; private set; }
+    internal static ConfigEntry<KeyboardShortcut> TertiaryAttackKey { get; private set; }
+
+    // [Animation]
+    internal static ConfigEntry<BackwardAnimation> BackwardAnimationStyle { get; private set; }
+
+    // [DebugLog]
+    internal static ConfigEntry<bool> DebugLog { get; private set; }
 
     /// <summary>
     ///     Is the mod switched on ([General] Enable Mod, the player's own switch)? Off = inert: no effects.

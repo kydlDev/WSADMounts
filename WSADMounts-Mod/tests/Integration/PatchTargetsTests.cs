@@ -127,6 +127,7 @@ public class PatchTargetsTests
             {
                 t.Kind = Convert.ToInt32(arg.Value);
             }
+            // nothing else to do: every other case needs no action
         }
 
         if (strings.Count == 1)
@@ -139,6 +140,7 @@ public class PatchTargetsTests
             t.Method = strings[1];
         } // (string type, string method)
 
+        // nothing else to do: every other case needs no action
         return t;
     }
 
@@ -220,8 +222,12 @@ public class PatchTargetsTests
                     hits = ty.Methods.Where(m =>
                             m.IsConstructor && !m.IsStatic && SameArgs(m, t.Args ?? new List<TypeReference>()))
                         .ToList(); break;
-                case 4: hits = ty.Methods.Where(m => m.IsConstructor && m.IsStatic).ToList(); break;
-                default: hits = ty.Methods.Where(m => m.Name == t.Method && SameArgs(m, t.Args)).ToList(); break;
+                case 4:
+                    hits = ty.Methods.Where(m => m.IsConstructor && m.IsStatic).ToList();
+                    break;
+                default:
+                    hits = ty.Methods.Where(m => m.Name == t.Method && SameArgs(m, t.Args)).ToList();
+                    break;
             }
 
             if (hits.Count > 1 && t.Args == null && t.Kind == 0)

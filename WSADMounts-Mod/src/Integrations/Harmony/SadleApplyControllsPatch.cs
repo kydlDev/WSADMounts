@@ -1,5 +1,6 @@
 // SadleApplyControllsPatch.cs - rider side: replaces the game's saddle controls while the local player rides
 
+using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;
@@ -19,6 +20,8 @@ namespace WSADMounts.Integrations.Harmony;
 ///     code path.
 /// </summary>
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.ApplyControlls))]
+[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
+    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class SadleApplyControllsPatch
 {
     private const string ControlsRpc = "Controls";
