@@ -1,7 +1,7 @@
 using BenchmarkDotNet.Attributes;
 using WSADMounts.Features.Riding.Domain;
 
-namespace WSADMounts.Benchmarks;
+namespace WSADMounts.Tests.Benchmarks;
 
 /// <summary>
 ///     BackwardWalkRules.NextPhase runs every frame on every mount that steps back (BackwardWalkPlayer.Update,

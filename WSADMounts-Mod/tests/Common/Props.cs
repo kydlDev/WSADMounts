@@ -1,7 +1,7 @@
 using System;
 using FsCheck;
 
-namespace WSADMounts.Tests;
+namespace WSADMounts.Tests.Common;
 
 /// <summary>
 ///     Property-based tests (Claude\testing\TEST_QUALITY.md). A property is a rule that must hold for EVERY input;

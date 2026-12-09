@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Mono.Cecil;
+using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Integration;
 

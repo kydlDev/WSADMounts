@@ -1,5 +1,6 @@
 using System.IO;
 using System.Linq;
+using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Integration;
 
