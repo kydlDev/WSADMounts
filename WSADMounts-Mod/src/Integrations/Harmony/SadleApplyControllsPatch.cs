@@ -26,12 +26,15 @@ internal static class SadleApplyControllsPatch
 {
     private const string ControlsRpc = "Controls";
 
+    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
+        Justification = "Harmony binds the parameters to the game's method arguments and fields by name")]
     private static bool Prefix(Sadle __instance, Vector3 moveDir, Vector3 lookDir, ref bool run, bool autoRun,
         bool block, Character ___m_character, ZNetView ___m_nview)
     {
         BlockSprint(ref run, "keys");
-        bool runOriginal = !RidingFeature.SteeringOn || Player.m_localPlayer == null || ___m_character == null ||
-                           ___m_nview == null || !___m_nview.IsValid();
+        bool noPlayer = Player.m_localPlayer == null || ___m_character == null;
+        bool noView = ___m_nview == null || !___m_nview.IsValid();
+        bool runOriginal = !RidingFeature.SteeringOn || noPlayer || noView;
         if (runOriginal)
         {
             if (ModLog.IsDue("SadleApplyControllsPatch.vanilla", LogPace.Seldom))

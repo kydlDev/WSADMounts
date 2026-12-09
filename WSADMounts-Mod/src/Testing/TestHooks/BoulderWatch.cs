@@ -41,7 +41,8 @@ internal sealed class BoulderWatch : MonoBehaviour
         Vector3 p = transform.position;
         _peak = Mathf.Max(_peak, p.y);
         bool grounded = _mount.IsOnGround();
-        if (_touchdown.Length == 0 && grounded && !_wasGrounded && _peak - _start > JumpHeight && _rocks.Count > 0)
+        bool touchedDown = grounded && !_wasGrounded && _peak - _start > JumpHeight;
+        if (_touchdown.Length == 0 && touchedDown && _rocks.Count > 0)
         {
             Vector3 toMiddle = _rocks[0].center - p;
             _touchdown =

@@ -54,14 +54,15 @@ internal readonly struct RideFactors : IEquatable<RideFactors>
     /// <summary>Same factors (the applied values need no update).</summary>
     internal bool SameAs(RideFactors other)
     {
+        bool speeds = Near(SprintSpeed, other.SprintSpeed) && Near(SprintStamina, other.SprintStamina) &&
+                      Near(Acceleration, other.Acceleration);
+        bool others = Near(Turn, other.Turn) && Near(Jump, other.Jump) && SprintOn == other.SprintOn;
         if (RuleLog.IsOn())
         {
             RuleLog.Every("RideFactors.SameAs", LogPace.Often, $"RideFactors.SameAs(other={other})");
         }
 
-        return Near(SprintSpeed, other.SprintSpeed) && Near(SprintStamina, other.SprintStamina) &&
-               Near(Acceleration, other.Acceleration)
-               && Near(Turn, other.Turn) && Near(Jump, other.Jump) && SprintOn == other.SprintOn;
+        return speeds && others;
     }
 
     // A range, not exact float equality (Sonar S1244): factors closer than this are the same setting. Stryker disable

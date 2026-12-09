@@ -345,11 +345,10 @@ internal static class MountActions
             // Pounce, lab a4act1)
             ItemDrop drop = prefab != null ? prefab.GetComponent<ItemDrop>() : null;
             string name = drop != null ? drop.m_itemData.m_shared.m_name : null;
+            Func<ItemDrop.ItemData, bool> free = i => !result.Contains(i) && i.HavePrimaryAttack();
             ItemDrop.ItemData item =
-                carried.Find(i => i.m_dropPrefab == prefab && !result.Contains(i) && i.HavePrimaryAttack())
-                ?? carried.Find(i =>
-                    name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && !result.Contains(i) &&
-                    i.HavePrimaryAttack());
+                carried.Find(i => i.m_dropPrefab == prefab && free(i))
+                ?? carried.Find(i => name != null && i.m_shared.m_name == name && i.m_dropPrefab == null && free(i));
             if (item != null)
             {
                 result.Add(item);

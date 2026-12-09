@@ -50,7 +50,9 @@ internal readonly struct MountActionInput : IEquatable<MountActionInput>
     internal bool Tertiary { get; }
 
     /// <summary>Any of the five presses (the patch returns at once without one).</summary>
-    internal bool AnyPress => Jump || Attack || Secondary || Dodge || Tertiary;
+    internal bool AnyPress => Jump || AnyAttack || Tertiary;
+
+    private bool AnyAttack => Attack || Secondary || Dodge;
 
     /// <summary>Same values in every field (value equality).</summary>
     public bool Equals(MountActionInput other)

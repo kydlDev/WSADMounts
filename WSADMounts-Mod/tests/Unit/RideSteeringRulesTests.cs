@@ -1,5 +1,6 @@
 // RideSteeringRulesTests.cs - every branch of the steering rule, in its priority order
 
+using System.Diagnostics.CodeAnalysis;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;
@@ -9,6 +10,8 @@ public class RideSteeringRulesTests
 {
     private const float Tol = 0.0001f;
 
+    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
+        Justification = "A test builder with optional parameters, so each test names only what it changes")]
     private static RideInput Input(float mx, float mz, float lx = 0f, float lz = 1f, bool run = false,
         bool autoRun = false, bool block = false, bool cruising = false)
     {

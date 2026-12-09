@@ -1,6 +1,7 @@
 // ViewerMath.cs - pure float math of the 3D viewer
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace WSADMounts.Ui;
 
@@ -144,6 +145,8 @@ internal static class ViewerMath
     /// The camera's right and up axes (unit vectors in world space) for a yaw / pitch, as Orbit places the camera: the
     /// camera looks at the model, so right stays level and up tilts with the pitch. Yaw 0, pitch 0 = right (1, 0, 0),
     /// up (0, 1, 0).
+    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
+        Justification = "The six out values are the two axis vectors of a UI plug-in that has no vector type here")]
     internal static void CameraAxes(float yawDeg, float pitchDeg, out float rx, out float ry, out float rz,
         out float ux, out float uy, out float uz)
     {

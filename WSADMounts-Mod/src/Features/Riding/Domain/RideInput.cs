@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
@@ -13,6 +14,8 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly struct RideInput : IEquatable<RideInput>
 {
+    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
+        Justification = "One immutable value of eight control readings, filled in one place from the game input")]
     internal RideInput(float moveX, float moveZ, float lookX, float lookZ, bool run, bool autoRunPressed, bool block,
         bool cruising)
     {

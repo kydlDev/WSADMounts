@@ -73,7 +73,7 @@ internal static class BoulderTestHooks
         }
 
         Vector3 forward = _forward;
-        var right = new Vector3(forward.z, 0f, -forward.x);
+        var right = Vector3.Cross(Vector3.up, forward);
         float half = (float)size / 2f;
         Vector3 centre = behind && PlacedBounds.Count > 0
             ? Behind(PlacedBounds[PlacedBounds.Count - 1], forward, half)

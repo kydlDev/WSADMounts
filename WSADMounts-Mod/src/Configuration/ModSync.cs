@@ -25,7 +25,7 @@ internal static class ModSync
     ///     Starts the version check (the first use of this class does it). Called once in Plugin.Awake. Expected
     ///     outcome: true.
     /// </summary>
-    public static bool Start()
+    internal static bool Start()
     {
         bool required = Sync.ModRequired;
         ModLog.Verbose(
