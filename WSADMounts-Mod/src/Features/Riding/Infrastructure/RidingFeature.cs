@@ -49,25 +49,6 @@ internal sealed class RidingFeature : IFeature
     internal static bool SprintBlocked => Running != null && ModSettings.On && ModSettings.MountSprintEnable != null &&
                                           !ModSettings.MountSprintEnable.Value;
 
-    /// <summary>The custom steering is active for this mount (the player's switch and the mount's choices).</summary>
-    internal static bool SteeringOnFor(Character mount) =>
-        SteeringOn && MountOverrides.Allows(mount, MountFunction.Controls);
-
-    /// <summary>The mount jump is on for this mount.</summary>
-    internal static bool JumpOnFor(Character mount) => JumpOn && MountOverrides.Allows(mount, MountFunction.Jump);
-
-    /// <summary>The mount attack is on for this mount.</summary>
-    internal static bool AttackOnFor(Character mount) =>
-        AttackOn && MountOverrides.Allows(mount, MountFunction.Attack);
-
-    /// <summary>The faster sprint is on for this mount.</summary>
-    internal static bool SprintOnFor(Character mount) =>
-        SprintOn && MountOverrides.Allows(mount, MountFunction.Sprint);
-
-    /// <summary>The mount may not run at all: the player's switch is off (and the mount's choices allow it).</summary>
-    internal static bool SprintBlockedFor(Character mount) =>
-        SprintBlocked && MountOverrides.Allows(mount, MountFunction.Sprint);
-
     public string Id => FeatureId;
 
     public bool IsEnabled()
@@ -96,5 +77,35 @@ internal sealed class RidingFeature : IFeature
         ModLog.State("riding feature", "started", "stopped",
             "Enable Mod off or mod unloading: mounts ride as in the normal game");
         return Running == null;
+    }
+
+    /// <summary>The custom steering is active for this mount (the player's switch and the mount's choices).</summary>
+    internal static bool SteeringOnFor(Character mount)
+    {
+        return SteeringOn && MountOverrides.Allows(mount, MountFunction.Controls);
+    }
+
+    /// <summary>The mount jump is on for this mount.</summary>
+    internal static bool JumpOnFor(Character mount)
+    {
+        return JumpOn && MountOverrides.Allows(mount, MountFunction.Jump);
+    }
+
+    /// <summary>The mount attack is on for this mount.</summary>
+    internal static bool AttackOnFor(Character mount)
+    {
+        return AttackOn && MountOverrides.Allows(mount, MountFunction.Attack);
+    }
+
+    /// <summary>The faster sprint is on for this mount.</summary>
+    internal static bool SprintOnFor(Character mount)
+    {
+        return SprintOn && MountOverrides.Allows(mount, MountFunction.Sprint);
+    }
+
+    /// <summary>The mount may not run at all: the player's switch is off (and the mount's choices allow it).</summary>
+    internal static bool SprintBlockedFor(Character mount)
+    {
+        return SprintBlocked && MountOverrides.Allows(mount, MountFunction.Sprint);
     }
 }
