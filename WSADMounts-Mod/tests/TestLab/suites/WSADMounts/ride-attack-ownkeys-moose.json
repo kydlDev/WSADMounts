@@ -1,0 +1,85 @@
+{
+  "name": "ride-attack-ownkeys-moose",
+  "description": "Mount Attack Keys = OwnKeys: attack = Horns, secondary = Hooves every time (no cycling), the Tertiary Attack Key = Horn sweep",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "General/Mount Attack Keys": "OwnKeys"
+      }
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "Attack",
+      "expect": "LightAttack started moose_horns"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "SecondaryAttack started moose_hooves"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "mountActionCheck",
+      "button": "SecondaryAttack",
+      "expect": "SecondaryAttack started moose_hooves",
+      "label": "the second press is Hooves again, it does not cycle to the sweep"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.tertiaryPress",
+      "expect": "pressed",
+      "label": "the Tertiary Attack Key goes down"
+    },
+    {
+      "do": "wait",
+      "seconds": 2
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "moose_horns_sweep",
+      "label": "the third attack (Horn sweep) started"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    }
+  ]
+}

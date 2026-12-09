@@ -82,6 +82,18 @@ internal static class MountActionTestHooks
     }
 
     /// <summary>
+    ///     Presses the mod's own Tertiary Attack Key (own-keys style): the press is remembered like a real key-down.
+    ///     Returns "pressed" or "not active" (the style is not OwnKeys, or the player does not ride).
+    /// </summary>
+    [TestHook("WSADMounts.tertiaryPress")]
+    private static string TertiaryPress()
+    {
+        string answer = TertiaryKey.RememberTestPress() ? "pressed" : "not active";
+        ModLog.Info($"MountActionTestHooks.TertiaryPress: {answer}");
+        return answer;
+    }
+
+    /// <summary>
     ///     Whether the test mount is free for a new attack (the game refuses one during an attack). Returns "idle" or
     ///     "in attack".
     /// </summary>
