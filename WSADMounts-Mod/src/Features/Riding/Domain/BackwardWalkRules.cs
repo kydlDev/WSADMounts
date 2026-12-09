@@ -59,12 +59,12 @@ internal static class BackwardWalkRules
         {
             result = BackStepLook.Moonwalk;
         }
-        else if (style == BackwardAnimation.BackwardWalk && handMadeClipLoaded)
+
+        if (style == BackwardAnimation.BackwardWalk && handMadeClipLoaded)
         {
             result = BackStepLook.BackwardWalk;
         }
 
-        // nothing else to do: every other case needs no action
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"BackwardWalkRules.PickLook(style={style}, clip loaded={handMadeClipLoaded}) -> {result}");
@@ -94,12 +94,12 @@ internal static class BackwardWalkRules
         {
             result = backStepFactor;
         }
-        else if (look == BackStepLook.BackwardWalk)
+
+        if (look == BackStepLook.BackwardWalk)
         {
             result = -1f;
         }
 
-        // nothing else to do: every other case needs no action
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"BackwardWalkRules.PlaybackRate({look}, factor {backStepFactor:0.##}) -> {result:0.##}");
@@ -134,11 +134,11 @@ internal static class BackwardWalkRules
             {
                 exact = i;
             }
-            else if (loose < 0 && n.StartsWith("walk", StringComparison.Ordinal) && !variant)
+
+            if (loose < 0 && n.StartsWith("walk", StringComparison.Ordinal) && !variant)
             {
                 loose = i;
             }
-            // nothing else to do: every other case needs no action
         }
 
         int result = exact >= 0 ? exact : loose;

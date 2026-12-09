@@ -41,13 +41,13 @@ internal static class SadleUpdateRidingPatch
         {
             StepBack(___m_character, state);
         }
-        else if (ModLog.IsDue("SadleUpdateRidingPatch.vanilla", LogPace.Rare))
+
+        if (state == null && ModLog.IsDue("SadleUpdateRidingPatch.vanilla", LogPace.Rare))
         {
             ModLog.Verbose(
                 $"SadleUpdateRidingPatch: no back step (riding {__result}, any mount " +
                 $"backing {MountSteering.AnyBacking}) - the game walks the mount");
         }
-        // nothing else to do: every other case needs no action
     }
 
     private static void StepBack(Character mount, MountSteerState state)

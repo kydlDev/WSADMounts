@@ -155,17 +155,18 @@ internal static class MountActionRules
         {
             result = SecondIndex;
         }
-        else if (kind == MountActionKind.SecondaryAttack && count == 1)
+
+        if (kind == MountActionKind.SecondaryAttack && count == 1)
         {
             result = LightIndex;
         }
-        else if (kind == MountActionKind.TertiaryAttack && count >= ThirdIndex + 1)
+
+        if (kind == MountActionKind.TertiaryAttack && count >= ThirdIndex + 1)
         {
             result = ThirdIndex;
         }
 
-        // nothing else to do: every other case needs no action Stryker disable once all : only decides whether the
-        // debug line is written
+        // Stryker disable once all : only decides whether the debug line is written
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose($"MountActionRules.OwnKeyIndex(kind={kind}, count={count}) -> {result}");

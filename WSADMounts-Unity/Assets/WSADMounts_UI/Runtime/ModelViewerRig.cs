@@ -182,18 +182,19 @@ internal sealed class ModelViewerRig : IModelScene
         // ones 90 deg around Y
         Quaternion lay = Quaternion.identity;
         string axis = "X";
-        if (local.y >= local.x && local.y >= local.z)
+        bool yLongest = local.y >= local.x && local.y >= local.z;
+        if (yLongest)
         {
             lay = Quaternion.Euler(0f, 0f, -QuarterTurn);
             axis = "Y";
         }
-        else if (local.z >= local.x && local.z >= local.y)
+
+        if (!yLongest && local.z >= local.x && local.z >= local.y)
         {
             lay = Quaternion.Euler(0f, QuarterTurn, 0f);
             axis = "Z";
         }
 
-        // nothing else to do: every other case needs no action
         _model.transform.localRotation = lay;
         Bounds laid = WorldBounds(_model);
         _model.transform.position -=
