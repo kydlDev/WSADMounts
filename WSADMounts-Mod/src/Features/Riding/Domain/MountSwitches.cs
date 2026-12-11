@@ -41,15 +41,15 @@ internal readonly record struct MountSwitches
     public override string ToString()
     {
         {
-            string returnedAt40 =
+            string toString =
                 $"jumpOn={JumpOn} attackOn={AttackOn} controlsOn={ControlsOn} attackStyle={AttackStyle}";
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("MountSwitches.ToString:40", LogPace.Often,
-                    $"MountSwitches.ToString: returns {returnedAt40} (line 40)");
+                    $"MountSwitches.ToString: returns {toString} (line 40)");
             }
 
-            return returnedAt40;
+            return toString;
         }
     }
 }

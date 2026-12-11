@@ -55,15 +55,15 @@ internal readonly record struct MountActionInput
     public override string ToString()
     {
         {
-            string returnedAt52 =
+            string toString =
                 $"jump={Jump} attack={Attack} secondary={Secondary} dodge={Dodge} tertiary={Tertiary} {Switches}";
             if (RuleLog.IsOn())
             {
                 RuleLog.Every("MountActionInput.ToString:52", LogPace.Often,
-                    $"MountActionInput.ToString: returns {returnedAt52} (line 52)");
+                    $"MountActionInput.ToString: returns {toString} (line 52)");
             }
 
-            return returnedAt52;
+            return toString;
         }
     }
 }
