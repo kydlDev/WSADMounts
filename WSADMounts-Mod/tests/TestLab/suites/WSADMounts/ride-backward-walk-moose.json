@@ -18,6 +18,11 @@
     {
       "check": "noErrors",
       "source": "WSADMounts"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
     }
   ]
 }

@@ -20,31 +20,7 @@
       "prefab": "Moose"
     },
     {
-      "do": "pressKey",
-      "button": "AutoRun",
-      "frames": 12
-    },
-    {
-      "do": "wait",
-      "seconds": 1.5
-    },
-    {
-      "do": "hook",
-      "name": "WSADMounts.mark",
-      "expect": "marked"
-    },
-    {
-      "do": "wait",
-      "seconds": 1
-    },
-    {
-      "do": "hook",
-      "name": "WSADMounts.moved",
-      "args": {
-        "dir": "forward",
-        "min": 1
-      },
-      "expect": "ok",
+      "do": "autoRunUntilWalking",
       "label": "the Moose is walking (auto-run) while the attacks are pressed"
     },
     {
@@ -110,6 +86,11 @@
     {
       "check": "noErrors",
       "source": "WSADMounts"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
     }
   ]
 }

@@ -14,39 +14,7 @@
       "prefab": "Moose"
     },
     {
-      "do": "hook",
-      "name": "WSADMounts.rideInput",
-      "args": {
-        "x": 0,
-        "z": 1,
-        "seconds": 25,
-        "run": false
-      },
-      "expect": "armed",
-      "label": "W is held down for 25 s"
-    },
-    {
-      "do": "wait",
-      "seconds": 1.5
-    },
-    {
-      "do": "hook",
-      "name": "WSADMounts.mark",
-      "expect": "marked"
-    },
-    {
-      "do": "wait",
-      "seconds": 1
-    },
-    {
-      "do": "hook",
-      "name": "WSADMounts.moved",
-      "args": {
-        "dir": "forward",
-        "min": 1
-      },
-      "expect": "ok",
-      "label": "W is still held and the mount walks"
+      "do": "holdWUntilWalking"
     },
     {
       "do": "hook",
@@ -130,6 +98,11 @@
     {
       "check": "noErrors",
       "source": "WSADMounts"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
     }
   ]
 }

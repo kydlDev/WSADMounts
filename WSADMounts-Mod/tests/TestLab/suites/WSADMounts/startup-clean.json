@@ -20,7 +20,9 @@
       "notContains": "FAIL",
       "label": "InGameTests"
     },
-    { "do": "cleanArena" }
+    {
+      "do": "cleanArena"
+    }
   ],
   "asserts": [
     {
@@ -30,6 +32,11 @@
     {
       "check": "noErrors",
       "source": "KydlCore"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
     }
   ]
 }
