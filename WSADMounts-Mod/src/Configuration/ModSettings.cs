@@ -2,6 +2,7 @@
 
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
 using KydlCore.Common;
@@ -201,16 +202,28 @@ internal static class ModSettings
             (s, e) => ModLog.Info($"Config: Tertiary Attack Key = {TertiaryAttackKey.Value}");
         BackwardAnimationStyle.SettingChanged += (s, e) =>
             ModLog.Info($"Config: Backward Animation = {BackwardAnimationStyle.Value}");
-        bool switches = EnableMod != null && CustomControlsEnable != null && MountJumpEnable != null;
-        bool mounts = MountAttackEnable != null && MountSprintEnable != null && AttackKeys != null;
-        bool others = TertiaryAttackKey != null && BackwardAnimationStyle != null && DebugLog != null &&
-                      AdjustedMounts != null;
         ModLog.Verbose(
             $"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount " +
             $"jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, " +
             $"attack keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Value}, backward " +
             $"animation {BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
-        return switches && mounts && others;
+        return AllBound();
+    }
+
+    /// <summary>Expected outcome: true when every player entry is bound.</summary>
+    private static bool AllBound()
+    {
+        bool all = new ConfigEntryBase[]
+        {
+            EnableMod, CustomControlsEnable, MountJumpEnable, MountAttackEnable, MountSprintEnable, AttackKeys,
+            TertiaryAttackKey, BackwardAnimationStyle, DebugLog, AdjustedMounts
+        }.All(entry => entry != null);
+        if (RuleLog.IsOn())
+        {
+            ModLog.Verbose($"ModSettings.AllBound: returns {all}");
+        }
+
+        return all;
     }
 
     /// <summary>

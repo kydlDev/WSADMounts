@@ -1,3 +1,5 @@
+// ReturnNameRulesTests.cs - a returned value is named after what it holds (checked on the sources)
+
 using System;
 using System.Collections.Generic;
 using System.IO;

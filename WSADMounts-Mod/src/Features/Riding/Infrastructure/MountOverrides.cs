@@ -21,6 +21,9 @@ internal static class MountOverrides
 {
     private const int EntryCount = 5;
 
+    // the first entry of a section gets this order, each next one one less
+    private const int OrderTop = 1000;
+
     private static readonly Dictionary<string, MountEntries> Bound = new(StringComparer.OrdinalIgnoreCase);
     private static ConfigFile _config;
 
@@ -105,7 +108,7 @@ internal static class MountOverrides
     private static ConfigDescription Described(string text, int n)
     {
         ModLog.Verbose($"MountOverrides.Described(n={n})");
-        return new ConfigDescription(text, null, new ConfigurationManagerAttributes { Order = 1000 - n });
+        return new ConfigDescription(text, null, new ConfigurationManagerAttributes { Order = OrderTop - n });
     }
 
     private static MountEntries BindSection(string prefab)

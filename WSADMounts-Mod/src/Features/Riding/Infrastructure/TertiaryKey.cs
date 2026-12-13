@@ -41,14 +41,9 @@ internal static class TertiaryKey
             ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down " +
                            $"({source}), press remembered for the next control frame");
         }
-        else if (!active && ModSettings.TertiaryAttackKey != null && RidingFeature.AttackOn &&
-                 ModSettings.TertiaryAttackKey.Value.IsDown())
+        else
         {
-            // a press that is not used: says why (own-keys style off, or no saddle controller this frame)
-            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down but " +
-                           $"is ignored (own-keys style {RidingFeature.AttackStyle == MountAttackStyle.OwnKeys}, " +
-                           $"local player {Player.m_localPlayer != null}, " +
-                           $"controller {Player.m_localPlayer?.GetDoodadController()})");
+            LogIgnoredPress(active);
         }
 
         if (!active)
@@ -63,6 +58,24 @@ internal static class TertiaryKey
         }
 
         return result;
+    }
+
+    /// <summary>
+    ///     A press that is not used says why (own-keys style off, or no saddle controller this frame). Expected
+    ///     outcome: nothing is logged while the key is not pressed or the press is used.
+    /// </summary>
+    private static void LogIgnoredPress(bool active)
+    {
+        ModLog.Every("TertiaryKey.LogIgnoredPress", LogPace.Rare, $"LogIgnoredPress: key active {active}");
+        bool ignored = !active && ModSettings.TertiaryAttackKey != null && RidingFeature.AttackOn &&
+                       ModSettings.TertiaryAttackKey.Value.IsDown();
+        if (ignored)
+        {
+            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Value.MainKey} went down but " +
+                           $"is ignored (own-keys style {RidingFeature.AttackStyle == MountAttackStyle.OwnKeys}, " +
+                           $"local player {Player.m_localPlayer != null}, " +
+                           $"controller {Player.m_localPlayer?.GetDoodadController()})");
+        }
     }
 
     /// <summary>
@@ -86,14 +99,7 @@ internal static class TertiaryKey
         bool mods = ModifiersHeld(shortcut);
         bool raw = mods && Input.GetKey(key), game = mods && ZInput.GetKey(key, false);
         bool rawDown = mods && shortcut.IsDown(), gameDown = mods && ZInput.GetKeyDown(key, false);
-        if (raw != _heldRaw || game != _heldGame)
-        {
-            ModLog.Verbose($"TertiaryKey.Poll: key {key} held: Unity input {raw}, game input {game}");
-        }
-
-        bool edgeRaw = raw && !_heldRaw, edgeGame = game && !_heldGame;
-        _heldRaw = raw;
-        _heldGame = game;
+        TrackHeld(key, raw, game, out bool edgeRaw, out bool edgeGame);
         if (track)
         {
             ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare,
@@ -105,6 +111,23 @@ internal static class TertiaryKey
         bool pressed = source.Length > 0;
         ModLog.Every("TertiaryKey.KeyDown", LogPace.Rare, $"KeyDown: returns {pressed} (seen by: {source})");
         return pressed;
+    }
+
+    /// <summary>
+    ///     Remembers the held states of this frame and finds the change from not held to held. Expected outcome:
+    ///     <paramref name="edgeRaw" /> / <paramref name="edgeGame" /> are true on the frame the state went down.
+    /// </summary>
+    private static void TrackHeld(KeyCode key, bool raw, bool game, out bool edgeRaw, out bool edgeGame)
+    {
+        if (raw != _heldRaw || game != _heldGame)
+        {
+            ModLog.Verbose($"TertiaryKey.Poll: key {key} held: Unity input {raw}, game input {game}");
+        }
+
+        edgeRaw = raw && !_heldRaw;
+        edgeGame = game && !_heldGame;
+        _heldRaw = raw;
+        _heldGame = game;
     }
 
     /// <summary>
