@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+### Changed
+- Needs KydlCore 1.2.4 or newer (it was 1.2.3). With it the mod writes its texts to `config/WSADMounts/translation/English.json`; add `German.json`, `French.json` ... next to it (the file name is the game language) to translate the mod's menu. A key a language file lacks stays English.
+
 ## 1.0.5
 
 ### Fixed

@@ -30,8 +30,8 @@ namespace WSADMounts.Bootstrap;
 // HARD dependency on KydlCore (T-070): BepInEx loads KydlCore first and refuses to load this mod without it (or with an
 // older one). The version here = the KydlCore version in manifest.json (a test checks it). Raise both together when the
 // mod needs a newer KydlCore.
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.3")]
-// Network check: ModSync.cs (KydlCore 1.2.3 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
+[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.4")]
+// Network check: ModSync.cs (KydlCore 1.2.4 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
 // docs\Dependencies.md.
 [SuppressMessage("Major Code Smell", "S3881:\"IDisposable\" should be implemented correctly",
     Justification = "Dispose() carries one log line because every method of the mod logs (project rule)")]
@@ -43,7 +43,7 @@ public class Plugin : BaseUnityPlugin, IDisposable
     // heading (tests check it).
     public const string ModGuid = "com.kydldev.WSADMounts";
     public const string ModName = "WSADMounts";
-    public const string ModVersion = "1.0.5";
+    public const string ModVersion = "1.0.6";
     public const string BundleName = "wsadmounts";
 
     private ConfigReloader _cfgWatcher;
