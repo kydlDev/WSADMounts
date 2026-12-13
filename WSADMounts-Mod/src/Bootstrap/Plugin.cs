@@ -194,14 +194,16 @@ public class Plugin : BaseUnityPlugin, IDisposable
     {
         AssetBundle bundle;
         using (Stream stream = asm.GetManifestResourceStream(res))
-        using (var ms = new MemoryStream())
         {
-            if (stream != null)
+            using (var ms = new MemoryStream())
             {
-                stream.CopyTo(ms);
-            }
+                if (stream != null)
+                {
+                    stream.CopyTo(ms);
+                }
 
-            bundle = AssetBundle.LoadFromMemory(ms.ToArray());
+                bundle = AssetBundle.LoadFromMemory(ms.ToArray());
+            }
         }
 
         if (bundle != null)
