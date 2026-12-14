@@ -5,6 +5,14 @@
 ### Changed
 - Needs KydlCore 1.2.4 or newer (it was 1.2.3). With it the mod writes its texts to `config/WSADMounts/translation/English.json`; add `German.json`, `French.json` ... next to it (the file name is the game language) to translate the mod's menu. A key a language file lacks stays English.
 
+### Testing
+- Unit tests: 198 passed.
+- Integration tests: 85 passed.
+- TestLab tests (in game with DrakesTestLab): the full suite of 55 tests per run, run 3 times on the release build, all green.
+- Visual tests: 0 (no icon or view changed).
+- Coverage of the testable code: 100%. Mutation testing (Stryker): 96% of the mutants are caught by the tests.
+- Static analysis (SonarQube): no Medium or High issues.
+
 ## 1.0.5
 
 ### Fixed

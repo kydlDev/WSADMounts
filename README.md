@@ -40,6 +40,10 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 
 Edits to the file are picked up while the game runs.
 
+## Translation
+
+WSADMounts writes `config/WSADMounts/translation/English.json` the first time the game starts (KydlCore 1.2.4). To play it in your language, copy that file to `German.json`, `French.json` or the name of your language, and translate the right-hand side of each line. A line you leave out stays English.
+
 ## Multiplayer
 Only you need the mod: you can join any server with it, and the server does not need it. Other players who also have it see your mount walk backwards and jump with the mod's animations; players without it see the game's normal forward walk while your mount moves backwards (like the Moonwalk style). When the server has the mod too, the versions must match.
 
