@@ -18,8 +18,6 @@ namespace WSADMounts.Testing;
 ///     exception counts as FAIL. Results land in the session report. Keep them cheap and read-only: they also run in
 ///     players' games when GameProbe is installed there (it never is for players).
 /// </summary>
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Kydl.GameProbe finds and calls the in-game tests by reflection")]
 internal static class InGameTests
 {
     /// The player config is bound and the mod is switched on.

@@ -18,8 +18,6 @@ namespace WSADMounts.Integrations.Harmony;
 ///     1.0.21.
 /// </summary>
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.UpdateRiding))]
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class SadleUpdateRidingPatch
 {
     private static void Postfix(Sadle __instance, ref bool __result, Character ___m_character, MonsterAI ___m_monsterAI)

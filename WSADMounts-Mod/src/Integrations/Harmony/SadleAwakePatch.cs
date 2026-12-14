@@ -12,8 +12,6 @@ namespace WSADMounts.Integrations.Harmony;
 ///     A saddled mount loaded on this client: read its back step from the ZDO (late joiners, zone loads).
 /// </summary>
 [HarmonyPatch(typeof(Sadle), "Awake")]
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class SadleAwakePatch
 {
     private static void Postfix(Character ___m_character, ZNetView ___m_nview)

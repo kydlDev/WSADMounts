@@ -15,8 +15,6 @@ namespace WSADMounts.Integrations.Harmony;
 ///     Does nothing unless a test armed <see cref="RideTestStick" />.
 /// </summary>
 [HarmonyPatch(typeof(ZInput), nameof(ZInput.GetJoyLeftStick))]
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class ZInputJoyLeftStickPatch
 {
     private static void Postfix(ref Vector2 __result)

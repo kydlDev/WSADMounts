@@ -13,9 +13,6 @@ namespace WSADMounts.Configuration;
 ///     the entries are bound instead, so the same order is kept by binding them in that order (user 2026-11-17:
 ///     [General] Enable Mod is the first setting of every mod, in both menus).
 /// </summary>
-[SuppressMessage("Major Code Smell",
-    "S3059:Types should not have members with visibility set higher than the type's visibility",
-    Justification = "BepInEx's Configuration Manager reads the public field Order by reflection")]
 internal sealed class ConfigurationManagerAttributes
 {
     public int? Order;

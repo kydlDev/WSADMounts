@@ -20,14 +20,10 @@ namespace WSADMounts.Integrations.Harmony;
 ///     code path.
 /// </summary>
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.ApplyControlls))]
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class SadleApplyControllsPatch
 {
     private const string ControlsRpc = "Controls";
 
-    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
-        Justification = "Harmony binds the parameters to the game's method arguments and fields by name")]
     private static bool Prefix(Sadle __instance, Vector3 moveDir, Vector3 lookDir, ref bool run, bool autoRun,
         bool block, Character ___m_character, ZNetView ___m_nview)
     {

@@ -20,11 +20,6 @@ namespace WSADMounts.Configuration;
 ///     KydlTools mod (F7) finds every static Tunable here by itself and lets the user change it in game - nothing to
 ///     register. When the user settles a value in game, it becomes the new fixed value / default here.
 /// </summary>
-[SuppressMessage("Major Code Smell",
-    "S3059:Types should not have members with visibility set higher than the type's visibility",
-    Justification = "KydlTools finds the public static Tunable fields of this class by reflection")]
-[SuppressMessage("Major Code Smell", "S3011:Make sure that this accessibility bypass is safe here",
-    Justification = "BepInEx keeps OrphanedEntries non-public in some builds; it is only read")]
 internal static class ModSettings
 {
     /// <summary>The (section, key) pairs of Old: two strings each.</summary>

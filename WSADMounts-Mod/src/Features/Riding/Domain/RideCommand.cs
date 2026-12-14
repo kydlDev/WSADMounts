@@ -12,9 +12,6 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly record struct RideCommand
 {
-    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
-        Justification =
-            "One immutable value of eight fields (face, move, speed, back, cruising, reason) filled in one place")]
     internal RideCommand(float faceX, float faceZ, float moveX, float moveZ, RideSpeed speed, bool back, bool cruising,
         string reason)
     {

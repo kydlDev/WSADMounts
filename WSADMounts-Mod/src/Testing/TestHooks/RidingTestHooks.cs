@@ -14,8 +14,6 @@ namespace WSADMounts.Testing.TestHooks;
 ///     control patch), and judge what happened. Judging hooks return "ok" or "bad: ..." (the lab compares with expect
 ///     "ok": `do: hook` ignores min / max), and log the measured numbers either way.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
-    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class RidingTestHooks
 {
     /// <summary>The spawned mount stands this far above the ground (metres).</summary>

@@ -12,8 +12,6 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 ///     press, each client starts <see cref="JumpClipPlayer" /> on its own copy. A jump is short, so a player who
 ///     arrives in the middle of one simply sees the game's pose.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
-    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class JumpSync
 {
     internal const string Rpc = "WSADMounts_Jump_v1";

@@ -18,8 +18,6 @@ namespace WSADMounts.Integrations.Harmony;
 ///     frame: returns at once without one of the five presses (PROJECT_RULES 38). Valheim 1.0.30.
 /// </summary>
 [HarmonyPatch(typeof(Player), nameof(Player.SetControls))]
-[SuppressMessage("Major Code Smell", "S1144:Unused private types or members should be removed",
-    Justification = "Harmony calls the Prefix / Postfix of a patch class by reflection")]
 internal static class PlayerSetControlsPatch
 {
     private static readonly AccessTools.FieldRef<Sadle, Character> MountOf =
@@ -49,9 +47,6 @@ internal static class PlayerSetControlsPatch
         }
     }
 
-    [SuppressMessage("Major Code Smell", "S107:Methods should not have too many parameters",
-        Justification =
-            "The ref parameters mirror the game's Player.SetControls arguments, which the patch edits in place")]
     private static void Take(Sadle saddle, ref bool attack, ref bool attackHold, ref bool secondaryAttack,
         ref bool secondaryAttackHold, ref bool jump, ref bool dodge, bool tertiary)
     {

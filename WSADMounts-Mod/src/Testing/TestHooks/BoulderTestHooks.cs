@@ -14,8 +14,6 @@ namespace WSADMounts.Testing.TestHooks;
 ///     the animation looks"). One of the game's rocks, scaled to a flat boulder, stands in the mount's path;
 ///     <see cref="BoulderWatch" /> remembers whether the mount stood on its top. TEST ONLY.
 /// </summary>
-[SuppressMessage("Major Code Smell", "S4055:String literals should not be duplicated or localized",
-    Justification = "The mod has English texts only (user rule: no other languages), so there are no resource files")]
 internal static class BoulderTestHooks
 {
     /// <summary>A rock mesh thinner than this (metres) is scaled as if it were this thick.</summary>
