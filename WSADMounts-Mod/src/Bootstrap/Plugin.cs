@@ -1,5 +1,6 @@
 // Plugin.cs - the BepInEx entry point of the mod: binds the config, installs the patches, loads the bundle
 
+using System;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -31,7 +32,7 @@ namespace WSADMounts.Bootstrap;
 [BepInDependency("com.kydldev.KydlCore", "1.3.0")]
 // Network check: ModSync.cs (KydlCore 1.2.4 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
 // docs\Dependencies.md.
-public class Plugin : BaseUnityPlugin
+public sealed class Plugin : BaseUnityPlugin, IDisposable
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
@@ -109,13 +110,21 @@ public class Plugin : BaseUnityPlugin
             _installer = null;
         }
 
-        _cfgWatcher?.Dispose(); // the config file watcher is the only thing the plugin owns besides the installer
-        _cfgWatcher = null;
+        Dispose();
 
         ModLog.Verbose(
             $"Plugin: destroyed - config listener removed, " +
             $"installer {(hadInstaller ? "uninstalled" : "was never created")}, config " +
             $"watcher {(hadWatcher ? "disposed" : "was never created")}");
+    }
+
+    /// <summary>Releases what the plugin owns: the config file watcher.</summary>
+    public void Dispose()
+    {
+        bool had = _cfgWatcher != null;
+        _cfgWatcher?.Dispose();
+        _cfgWatcher = null;
+        ModLog.Verbose($"Plugin.Dispose: config watcher {(had ? "disposed" : "was not set")}");
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)
