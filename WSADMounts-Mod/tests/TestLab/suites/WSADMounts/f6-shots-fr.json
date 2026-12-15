@@ -5,7 +5,7 @@
   "steps": [
     {
       "do": "hook",
-      "name": "kc.arena",
+      "name": "WSADMounts.arena",
       "contains": "arena at",
       "label": "start on the arena spot"
     },
