@@ -17,7 +17,10 @@ namespace WSADMounts.Testing.TestHooks;
 /// </summary>
 internal static class ConfigTextTestHooks
 {
-    private static string Slug => KyConfigTextRules.Slug(Plugin.ModName);
+    /// <summary>How many missing keys the log line names.</summary>
+    private const int ShownMissing = 8;
+
+    private static string Slug => KyConfigTextRules.Slug(Plugin.Instance.Info.Metadata.Name);
 
     /// <summary>
     ///     The keys of the texts of every shown config entry (entries tagged Browsable=false are left out).
@@ -82,7 +85,7 @@ internal static class ConfigTextTestHooks
     {
         var missing = Keys().Where(k => !Has(k)).ToList();
         ModLog.Verbose("ConfigTextTestHooks.CfgTextMissing: " + missing.Count + " missing: " +
-                       string.Join(", ", missing.Take(8).ToArray()));
+                       string.Join(", ", missing.Take(ShownMissing).ToArray()));
         return missing.Count;
     }
 
@@ -109,6 +112,10 @@ internal static class ConfigTextTestHooks
         else if (kind == "name")
         {
             key2 = KyConfigTextRules.NameKey(Slug, section, key);
+        }
+        else
+        {
+            // kind = desc: the description key set above
         }
 
         string text = Plugin.Instance.Config.ContainsKey(new ConfigDefinition(section, key)) ? Loc.T(key2) : "";
