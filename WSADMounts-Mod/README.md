@@ -47,7 +47,7 @@ Two features came from player feedback on Discord: the settings for each mount p
 
 ## Translation
 
-WSADMounts writes `config/WSADMounts/translation/English.json` the first time the game starts (KydlCore 1.2.4). To play it in your language, copy that file to `German.json`, `French.json` or the name of your language, and translate the right-hand side of each line. A line you leave out stays English.
+WSADMounts writes `config/WSADMounts/translation/English.json` the first time the game starts (KydlCore 1.3.0). It lists the in-game texts and the settings page texts (section names, setting names, descriptions and drop-down values; the `.cfg` file itself stays English). To play it in your language, copy that file to `German.json`, `French.json` or the name of your language, and translate the right-hand side of each line. A line you leave out stays English.
 
 ## Multiplayer
 Only you need the mod: you can join any server with it, and the server does not need it. Other players who also have it see your mount walk backwards and jump with the mod's animations; players without it see the game's normal forward walk while your mount moves backwards (like the Moonwalk style). When the server has the mod too, the versions must match.

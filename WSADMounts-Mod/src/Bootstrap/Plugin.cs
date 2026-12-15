@@ -1,7 +1,6 @@
 // Plugin.cs - the BepInEx entry point of the mod: binds the config, installs the patches, loads the bundle
 
 using System;
-using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -30,7 +29,7 @@ namespace WSADMounts.Bootstrap;
 // HARD dependency on KydlCore (T-070): BepInEx loads KydlCore first and refuses to load this mod without it (or with an
 // older one). The version here = the KydlCore version in manifest.json (a test checks it). Raise both together when the
 // mod needs a newer KydlCore.
-[BepInDependency(KydlCore.Bootstrap.Plugin.ModGuid, "1.2.4")]
+[BepInDependency("com.kydldev.KydlCore", "1.3.0")]
 // Network check: ModSync.cs (KydlCore 1.2.4 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
 // docs\Dependencies.md.
 public class Plugin : BaseUnityPlugin, IDisposable
@@ -64,6 +63,9 @@ public class Plugin : BaseUnityPlugin, IDisposable
         // lock and has no menu key
         ModSync.Start(); // the version check against a server that has the mod too (KydlCore KyNetwork, ClientOnly)
         ModSettings.Bind(Config);
+        // 1.3.0: section names, setting names, descriptions and drop-down values go into the translation table, so the
+        // F6 page shows them in the player's language (the .cfg file stays English)
+        KyConfigText.Register(Config);
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(UiText.En); // Ui. = WSADMounts.Ui (the Unity project's views and texts, linked into the mod)
 

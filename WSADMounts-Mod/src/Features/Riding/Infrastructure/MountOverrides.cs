@@ -135,6 +135,7 @@ internal static class MountOverrides
                 Described(after + "On: " + prefab + " runs and uses saddle stamina as in the normal game, " +
                           "WSADMounts' faster sprint and its Enable Mount Sprint switch do not apply to it.", 4))
         };
+        KyConfigText.Register(_config); // the new section's texts join the translation table (1.3.0)
         ModLog.Verbose($"MountOverrides.BindSection: returns the {EntryCount} entries of section '{section}'");
         return e;
     }

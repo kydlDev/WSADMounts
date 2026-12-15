@@ -1,12 +1,10 @@
 // InGameTests.cs - in-game tests that the user's Kydl.GameProbe finds and runs by name
 
-using System.Diagnostics.CodeAnalysis;
 using BepInEx.Bootstrap;
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Bootstrap;
 using WSADMounts.Configuration;
-using Plugin = KydlCore.Bootstrap.Plugin;
 
 namespace WSADMounts.Testing;
 
@@ -20,6 +18,8 @@ namespace WSADMounts.Testing;
 /// </summary>
 internal static class InGameTests
 {
+    private const string CoreGuid = "com.kydldev.KydlCore";
+
     /// The player config is bound and the mod is switched on.
     private static string Startup_ConfigBound()
     {
@@ -59,11 +59,11 @@ internal static class InGameTests
     /// KydlCore (hard dependency, T-070) is loaded: it owns the KY hub (F6) with this mod's tabs.
     private static string Startup_CoreLoaded()
     {
-        bool loaded = Chainloader.PluginInfos.ContainsKey(Plugin.ModGuid);
+        bool loaded = Chainloader.PluginInfos.ContainsKey(CoreGuid);
         ModLog.Verbose("InGameTests: Startup_CoreLoaded " + loaded);
         return loaded
-            ? "PASS: " + Plugin.ModGuid + " is loaded"
-            : "FAIL: " + Plugin.ModGuid + " is not loaded (this mod requires it)";
+            ? "PASS: " + CoreGuid + " is loaded"
+            : "FAIL: " + CoreGuid + " is not loaded (this mod requires it)";
     }
 
     /// The local player exists once a world is loaded (example of a World_ test; replace with the mod's own checks).
