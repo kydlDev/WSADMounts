@@ -1,6 +1,5 @@
 // SadleApplyControllsPatch.cs - rider side: replaces the game's saddle controls while the local player rides
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;

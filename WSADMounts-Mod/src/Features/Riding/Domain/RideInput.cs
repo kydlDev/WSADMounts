@@ -1,6 +1,5 @@
 // RideInput.cs - what the rider's client knows in one control tick, copied out of the game
 
-using System.Diagnostics.CodeAnalysis;
 using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;

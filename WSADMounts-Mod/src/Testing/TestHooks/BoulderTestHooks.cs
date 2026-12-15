@@ -1,7 +1,6 @@
 // BoulderTestHooks.cs - testLab hooks for jumping a ridden mount onto a boulder
 
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;

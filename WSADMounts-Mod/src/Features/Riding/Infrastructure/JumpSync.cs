@@ -1,6 +1,5 @@
 // JumpSync.cs - tells every client that a mount jumps
 
-using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;

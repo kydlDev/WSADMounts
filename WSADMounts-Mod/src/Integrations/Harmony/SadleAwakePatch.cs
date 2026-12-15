@@ -1,6 +1,5 @@
 // SadleAwakePatch.cs - a saddled mount loaded on this client
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;

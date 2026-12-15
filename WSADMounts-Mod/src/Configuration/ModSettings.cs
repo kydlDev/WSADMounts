@@ -1,7 +1,6 @@
 // ModSettings.cs - all settings of the mod: the player config (BepInEx entries) and the dev Tunables
 
 using System.Collections;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;

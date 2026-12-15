@@ -1,6 +1,5 @@
 // PlayerSetControlsPatch.cs - rider side: replaces the game's player controls while the local player rides a saddle
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;

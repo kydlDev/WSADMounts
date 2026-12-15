@@ -1,6 +1,5 @@
 // SadleUpdateRidingPatch.cs - owner side: walks the ridden mount with the steering decision
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Configuration;

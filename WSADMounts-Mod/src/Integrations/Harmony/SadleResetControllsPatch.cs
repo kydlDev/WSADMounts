@@ -1,6 +1,5 @@
 // SadleResetControllsPatch.cs - resets the saddle controls when the rider leaves or loses control
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Features.Riding.Infrastructure;

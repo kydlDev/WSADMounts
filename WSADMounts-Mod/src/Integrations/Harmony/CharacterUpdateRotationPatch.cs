@@ -1,6 +1,5 @@
 // CharacterUpdateRotationPatch.cs - a mount that steps back keeps facing ahead
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using UnityEngine;

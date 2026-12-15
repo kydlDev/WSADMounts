@@ -1,6 +1,5 @@
 // RidingTestHooks.cs - testLab hooks for the riding feature
 
-using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Configuration;

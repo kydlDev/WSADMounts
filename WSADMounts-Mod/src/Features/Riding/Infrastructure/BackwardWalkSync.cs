@@ -1,6 +1,5 @@
 // BackwardWalkSync.cs - tells every client when a mount starts or stops stepping back, and with which style
 
-using System.Diagnostics.CodeAnalysis;
 using KydlCore.Common;
 using UnityEngine;
 using WSADMounts.Core;

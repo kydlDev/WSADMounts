@@ -1,6 +1,5 @@
 // ZSyncAnimationSetFloatPatch.cs - the base animator layer under a back step
 
-using System.Diagnostics.CodeAnalysis;
 using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;
