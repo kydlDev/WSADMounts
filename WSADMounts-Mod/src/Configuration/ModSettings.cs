@@ -4,6 +4,7 @@ using System.Collections;
 using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
+using HarmonyLib;
 using KydlCore.Common;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
@@ -28,7 +29,7 @@ internal static class ModSettings
     // -----------------------------------
 
     /// <summary>Back-step speed as a share of the mount's forward walk speed (D-017: half).</summary>
-    public static readonly Tunable<float> BackStepSpeedFactor = new("Riding", "BackStepSpeedFactor", 0.5f, 0.1f, 1f,
+    internal static readonly Tunable<float> BackStepSpeedFactor = new("Riding", "BackStepSpeedFactor", 0.5f, 0.1f, 1f,
         "Speed of a mount stepping backwards, as a share of its forward walk speed (0.1-1.0; 0.5 = half the walk " +
         "speed).");
 
@@ -36,12 +37,12 @@ internal static class ModSettings
     ///     Run speed of a ridden mount as a factor of its own run speed (D-037; Lox 7, Asksvin 9, Moose 12.6 m/s in the
     ///     game).
     /// </summary>
-    public static readonly Tunable<float> SprintSpeedFactor = new("Riding", "SprintSpeedFactor", 1.3f, 1f, 2f,
+    internal static readonly Tunable<float> SprintSpeedFactor = new("Riding", "SprintSpeedFactor", 1.3f, 1f, 2f,
         "Run speed of a ridden mount with Enable Mount Sprint on, as a factor of the mount's own run speed (1.0-2.0; " +
         "1 = the game's run).");
 
     /// <summary>Saddle stamina a ridden mount uses while running, as a factor of the game's drain (D-037).</summary>
-    public static readonly Tunable<float> SprintStaminaFactor = new("Riding", "SprintStaminaFactor", 0.7f, 0.25f, 1f,
+    internal static readonly Tunable<float> SprintStaminaFactor = new("Riding", "SprintStaminaFactor", 0.7f, 0.25f, 1f,
         "Saddle stamina a ridden mount uses per second of running with Enable Mount Sprint on, as a factor of the " +
         "game's drain (0.25-1.0; 1 = the game's drain).");
 
@@ -49,14 +50,14 @@ internal static class ModSettings
     ///     Acceleration of a ridden mount as a factor of its own (D-037; the game's 0.5 makes starting and stopping
     ///     slow).
     /// </summary>
-    public static readonly Tunable<float> RideAccelerationFactor = new("Riding", "RideAccelerationFactor", 3f, 1f, 6f,
+    internal static readonly Tunable<float> RideAccelerationFactor = new("Riding", "RideAccelerationFactor", 3f, 1f, 6f,
         "How fast a ridden mount speeds up and slows down, as a factor of its own acceleration (1-6; 1 = the game's " +
         "value 0.5).");
 
     /// <summary>
     ///     Turn rate of a ridden mount as a factor of its own (D-037; Lox and Moose turn 70 deg/s walking in the game).
     /// </summary>
-    public static readonly Tunable<float> RideTurnFactor = new("Riding", "RideTurnFactor", 3f, 1f, 5f,
+    internal static readonly Tunable<float> RideTurnFactor = new("Riding", "RideTurnFactor", 3f, 1f, 5f,
         "How fast a ridden mount turns, walking and running, as a factor of its own turn rate (1-5; 1 = the game's " +
         "value, Lox 70 deg/s walking; 3 = 210 deg/s).");
 
@@ -64,7 +65,7 @@ internal static class ModSettings
     ///     Jump force of a ridden mount as a factor of its own (D-039; force 10 lifts the Lox 2.4 m, the height grows
     ///     with the factor squared).
     /// </summary>
-    public static readonly Tunable<float> RideJumpFactor = new("Riding", "RideJumpFactor", 1f, 1f, 2f,
+    internal static readonly Tunable<float> RideJumpFactor = new("Riding", "RideJumpFactor", 1f, 1f, 2f,
         "How hard a ridden mount jumps, as a factor of its own jump force (1-2; 1 = the game's jump, the Lox rises " +
         "2.4 m; 1.2 = about 3.5 m).");
 
@@ -72,7 +73,7 @@ internal static class ModSettings
     ///     Seconds from Space to the push of the hind legs, when the mount leaves the ground (D-039: front feet first,
     ///     then the push).
     /// </summary>
-    public static readonly Tunable<float> RideJumpPushDelay = new("Riding", "RideJumpPushDelay", 0.25f, 0f, 0.6f,
+    internal static readonly Tunable<float> RideJumpPushDelay = new("Riding", "RideJumpPushDelay", 0.25f, 0f, 0.6f,
         "Seconds from pressing jump to the moment a ridden mount pushes off with its hind legs and leaves the ground " +
         "(0-0.6 s; the front legs lift first).");
 
@@ -108,13 +109,13 @@ internal static class ModSettings
     /// <summary>
     ///     Is the mod switched on ([General] Enable Mod, the player's own switch)? Off = inert: no effects.
     /// </summary>
-    public static bool On => EnableMod == null || EnableMod.Value;
+    internal static bool On => EnableMod == null || EnableMod.Value;
 
     /// <summary>
     ///     The gate of one feature (IFeature.IsEnabled): Enable Mod AND its own [General] Enable &lt;Feature&gt;. Read
     ///     at call time, never cached, so a config change applies at once (PROJECT_RULES 17).
     /// </summary>
-    public static bool FeatureOn(ConfigEntry<bool> ownEnable)
+    internal static bool FeatureOn(ConfigEntry<bool> ownEnable)
     {
         if (RuleLog.IsOn())
         {
@@ -125,7 +126,7 @@ internal static class ModSettings
     }
 
     /// <summary>Expected outcome: every player entry is bound (returns that check).</summary>
-    public static bool Bind(ConfigFile c)
+    internal static bool Bind(ConfigFile c)
     {
         string[]
             savedLines =
@@ -252,8 +253,7 @@ internal static class ModSettings
     // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same way)
     private static IDictionary OrphanedEntries(ConfigFile c)
     {
-        PropertyInfo orphans = typeof(ConfigFile).GetProperty("OrphanedEntries",
-            BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
         var dict = orphans?.GetValue(c, null) as IDictionary;
         if (RuleLog.IsOn())
         {

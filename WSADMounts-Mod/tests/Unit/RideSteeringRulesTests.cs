@@ -9,17 +9,20 @@ public class RideSteeringRulesTests
 {
     private const float Tol = 0.0001f;
 
-    private static RideInput Input(float mx, float mz, float lx = 0f, float lz = 1f, bool run = false,
-        bool autoRun = false, bool block = false, bool cruising = false)
+    /// <summary>
+    ///     Builds the input; <paramref name="keys" /> holds the held keys: run, auto (auto-run press), block, cruise.
+    /// </summary>
+    private static RideInput Input(float mx, float mz, float lx = 0f, float lz = 1f, string keys = "")
     {
-        return new RideInput(mx, mz, lx, lz, run, autoRun, block, cruising);
+        return new RideInput(new RideVector(mx, mz), new RideVector(lx, lz), keys.Contains("run"),
+            keys.Contains("auto"), keys.Contains("block"), keys.Contains("cruise"));
     }
 
     [TestCase(0f, 0f)]
     [TestCase(float.NaN, 1f)]
     public void Decide_NoLookDirection_KeepsEverything(float lx, float lz)
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 1f, lx, lz, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 1f, lx, lz, "cruise"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.NoLook));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.NoChange));
         Assert.That(c.Cruising, Is.True, "a broken camera reading must not end cruising");
@@ -82,7 +85,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_RunWithDirection_Runs()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(-1f, 0f, run: true));
+        RideCommand c = RideSteeringRules.Decide(Input(-1f, 0f, keys: "run"));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Run));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.MoveCameraRelative));
     }
@@ -91,7 +94,7 @@ public class RideSteeringRulesTests
     [TestCase(true)]
     public void Decide_BackKey_StepsBackFacingTheCamera_AtWalk(bool run)
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, 0f, 2f, run));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, 0f, 2f, run ? "run" : ""));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.StepBack));
         Assert.That(c.Back, Is.True);
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Walk), "the back step never runs");
@@ -123,7 +126,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_RunAlone_RunsAhead()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, run: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "run"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.RunAhead));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Run));
         Assert.That(c.MoveZ, Is.EqualTo(1f).Within(Tol));
@@ -132,7 +135,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_BlockAlone_TurnsInPlace()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, block: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "block"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.TurnInPlace));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Turn));
         Assert.That(c.FaceZ, Is.EqualTo(1f).Within(Tol));
@@ -143,7 +146,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_AutoRunPress_StartsCruising()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, autoRun: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "auto"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.Cruise));
         Assert.That(c.Cruising, Is.True);
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Walk));
@@ -152,7 +155,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_Cruising_KeepsGoing_AndRunsWithTheRunKey()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, run: true, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "run cruise"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.Cruise));
         Assert.That(c.Cruising, Is.True);
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Run));
@@ -161,7 +164,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_AutoRunPressWhileCruising_Stops()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, autoRun: true, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "auto cruise"));
         Assert.That(c.Cruising, Is.False);
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.Stopped));
     }
@@ -170,7 +173,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_SideKeyWhileCruising_SteersAndKeepsCruising()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(1f, 0f, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(1f, 0f, keys: "cruise"));
         Assert.That(c.Cruising, Is.True);
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.MoveCameraRelative));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Walk));
@@ -179,7 +182,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_KeysReleasedWhileCruising_KeepsWalkingAhead()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, 0f, keys: "cruise"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.Cruise));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Walk));
     }
@@ -187,7 +190,7 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_BackKeyWhileCruising_StopsWithoutBackStep()
     {
-        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, cruising: true));
+        RideCommand c = RideSteeringRules.Decide(Input(0f, -1f, keys: "cruise"));
         Assert.That(c.Reason, Is.EqualTo(RideSteeringRules.CruiseStop));
         Assert.That(c.Speed, Is.EqualTo(RideSpeed.Stop));
         Assert.That(c.Back, Is.False);
@@ -197,9 +200,9 @@ public class RideSteeringRulesTests
     [Test]
     public void Decide_HalfBackStickWhileCruising_StopsToo_SmallPullDoesNot()
     {
-        Assert.That(RideSteeringRules.Decide(Input(0f, -0.5f, cruising: true)).Reason,
+        Assert.That(RideSteeringRules.Decide(Input(0f, -0.5f, keys: "cruise")).Reason,
             Is.EqualTo(RideSteeringRules.CruiseStop));
-        Assert.That(RideSteeringRules.Decide(Input(0f, -0.2f, cruising: true)).Cruising, Is.True);
+        Assert.That(RideSteeringRules.Decide(Input(0f, -0.2f, keys: "cruise")).Cruising, Is.True);
     }
 
     [TestCase(false, true, -1f, true)] // S stopped the cruise and is still held -> latched
@@ -218,9 +221,9 @@ public class RideSteeringRulesTests
     {
         RideCommand noLook = RideSteeringRules.Decide(Input(0f, 1f, 0f, 0f));
         RideCommand back = RideSteeringRules.Decide(Input(0f, -1f));
-        RideCommand cruise = RideSteeringRules.Decide(Input(0f, 0f, cruising: true));
-        RideCommand runAhead = RideSteeringRules.Decide(Input(0f, 0f, run: true));
-        RideCommand turn = RideSteeringRules.Decide(Input(0f, 0f, block: true));
+        RideCommand cruise = RideSteeringRules.Decide(Input(0f, 0f, keys: "cruise"));
+        RideCommand runAhead = RideSteeringRules.Decide(Input(0f, 0f, keys: "run"));
+        RideCommand turn = RideSteeringRules.Decide(Input(0f, 0f, keys: "block"));
         Assert.Multiple(() =>
         {
             Assert.That(noLook.Back, Is.False, "no look");

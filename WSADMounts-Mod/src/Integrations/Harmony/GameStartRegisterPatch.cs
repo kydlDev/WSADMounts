@@ -14,7 +14,7 @@ namespace WSADMounts.Integrations.Harmony;
 [HarmonyPatch(typeof(Game), "Start")]
 internal static class GameStartRegisterPatch
 {
-    private static void Postfix()
+    internal static void Postfix()
     {
         bool registered = BackwardWalkSync.Register();
         string state = registered ? "registered" : "NOT registered (ZRoutedRpc is not ready)";

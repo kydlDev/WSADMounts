@@ -13,7 +13,7 @@ namespace WSADMounts.Integrations.Harmony;
 [HarmonyPatch(typeof(Sadle), "ResetControlls")]
 internal static class SadleResetControllsPatch
 {
-    private static void Postfix(Sadle __instance)
+    internal static void Postfix(Sadle __instance)
     {
         bool stopped = MountSteering.Reset(__instance);
         ModLog.Verbose($"SadleResetControllsPatch: controls reset, back step stopped {stopped}");

@@ -1,6 +1,5 @@
 // Plugin.cs - the BepInEx entry point of the mod: binds the config, installs the patches, loads the bundle
 
-using System;
 using System.IO;
 using System.Reflection;
 using BepInEx;
@@ -32,14 +31,14 @@ namespace WSADMounts.Bootstrap;
 [BepInDependency("com.kydldev.KydlCore", "1.3.0")]
 // Network check: ModSync.cs (KydlCore 1.2.4 KyNetwork, ClientOnly). Nothing is synced from the server. Reason in
 // docs\Dependencies.md.
-public class Plugin : BaseUnityPlugin, IDisposable
+public class Plugin : BaseUnityPlugin
 {
     // ModGuid never changes after the first release. ModVersion = manifest.json version_number = newest CHANGELOG
     // heading (tests check it).
-    public const string ModGuid = "com.kydldev.WSADMounts";
-    public const string ModName = "WSADMounts";
-    public const string ModVersion = "1.0.6";
-    public const string BundleName = "wsadmounts";
+    internal const string ModGuid = "com.kydldev.WSADMounts";
+    internal const string ModName = "WSADMounts";
+    internal const string ModVersion = "1.0.6";
+    internal const string BundleName = "wsadmounts";
 
     private ConfigReloader _cfgWatcher;
     private ModInstaller _installer;
@@ -110,35 +109,13 @@ public class Plugin : BaseUnityPlugin, IDisposable
             _installer = null;
         }
 
-        Dispose();
+        _cfgWatcher?.Dispose(); // the config file watcher is the only thing the plugin owns besides the installer
+        _cfgWatcher = null;
 
         ModLog.Verbose(
             $"Plugin: destroyed - config listener removed, " +
             $"installer {(hadInstaller ? "uninstalled" : "was never created")}, config " +
             $"watcher {(hadWatcher ? "disposed" : "was never created")}");
-    }
-
-    /// <summary>Releases what the plugin owns: the config file watcher.</summary>
-    public void Dispose()
-    {
-        Dispose(true);
-        GC.SuppressFinalize(this);
-        string watcher = _cfgWatcher == null ? "gone" : "still set";
-        ModLog.Verbose($"Plugin.Dispose: done, finalizer suppressed (config watcher {watcher})");
-    }
-
-    /// <summary>The dispose pattern: only the managed config watcher is owned here.</summary>
-    protected virtual void Dispose(bool disposing)
-    {
-        bool had = disposing && _cfgWatcher != null;
-        if (had)
-        {
-            _cfgWatcher.Dispose();
-            _cfgWatcher = null;
-        }
-
-        ModLog.Verbose(
-            $"Plugin.Dispose(disposing={disposing}): config watcher {(had ? "disposed" : "left as it was")}");
     }
 
     private void OnSettingChanged(object sender, SettingChangedEventArgs e)

@@ -11,13 +11,12 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly record struct RideInput
 {
-    internal RideInput(float moveX, float moveZ, float lookX, float lookZ, bool run, bool autoRunPressed, bool block,
-        bool cruising)
+    internal RideInput(RideVector move, RideVector look, bool run, bool autoRunPressed, bool block, bool cruising)
     {
-        MoveX = moveX;
-        MoveZ = moveZ;
-        LookX = lookX;
-        LookZ = lookZ;
+        MoveX = move.X;
+        MoveZ = move.Z;
+        LookX = look.X;
+        LookZ = look.Z;
         Run = run;
         AutoRunPressed = autoRunPressed;
         Block = block;
@@ -26,7 +25,7 @@ internal readonly record struct RideInput
         if (RuleLog.Due("RideInput.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
-                $"RideInput: moveX={moveX}, moveZ={moveZ}, lookX={lookX}, lookZ={lookZ}, run={run}, " +
+                $"RideInput: move=({move.X},{move.Z}), look=({look.X},{look.Z}), run={run}, " +
                 $"autoRunPressed={autoRunPressed}, block={block}, cruising={cruising} (one sample every 2 s)");
         }
     }

@@ -25,7 +25,7 @@ internal static class ZSyncAnimationSetFloatPatch
 {
     private static readonly int ForwardSpeed = ZSyncAnimation.GetHash("forward_speed");
 
-    private static void Prefix(ZSyncAnimation __instance, int hash, ref float value)
+    internal static void Prefix(ZSyncAnimation __instance, int hash, ref float value)
     {
         if (MountSteering.AnyBacking && hash == ForwardSpeed && value < 0f && MountSteering.IsBacking(__instance))
         {

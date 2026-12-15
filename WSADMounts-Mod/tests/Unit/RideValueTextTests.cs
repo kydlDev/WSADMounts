@@ -10,7 +10,7 @@ public class RideValueTextTests
     [Test]
     public void RideInput_ToString_NamesEveryValue()
     {
-        var input = new RideInput(0.5f, -1f, 0.25f, 0.75f, true, false, true, false);
+        var input = new RideInput(new RideVector(0.5f, -1f), new RideVector(0.25f, 0.75f), true, false, true, false);
 
         Assert.That(input.ToString(),
             Is.EqualTo("move=(0.5,-1) look=(0.25,0.75) run=True autoRunPressed=False block=True cruising=False"));
@@ -19,7 +19,8 @@ public class RideValueTextTests
     [Test]
     public void RideCommand_ToString_NamesEveryValue()
     {
-        var command = new RideCommand(0f, 1f, 0.5f, -1f, RideSpeed.Walk, true, false, "test-reason");
+        var command = new RideCommand(new RideVector(0f, 1f), new RideVector(0.5f, -1f), RideSpeed.Walk, true, false,
+            "test-reason");
 
         Assert.That(command.ToString(),
             Is.EqualTo("test-reason: speed=Walk back=True face=(0,1) move=(0.5,-1) cruising=False"));
@@ -28,9 +29,9 @@ public class RideValueTextTests
     [Test]
     public void RideValues_WithTheSameFields_AreEqual()
     {
-        var a = new RideInput(1f, 0f, 0f, 1f, false, false, false, true);
-        var b = new RideInput(1f, 0f, 0f, 1f, false, false, false, true);
-        var c = new RideInput(1f, 0f, 0f, 1f, false, false, false, false);
+        var a = new RideInput(new RideVector(1f, 0f), new RideVector(0f, 1f), false, false, false, true);
+        var b = new RideInput(new RideVector(1f, 0f), new RideVector(0f, 1f), false, false, false, true);
+        var c = new RideInput(new RideVector(1f, 0f), new RideVector(0f, 1f), false, false, false, false);
 
         Assert.Multiple(() =>
         {

@@ -23,12 +23,16 @@ internal static class SadleApplyControllsPatch
 {
     private const string ControlsRpc = "Controls";
 
-    private static bool Prefix(Sadle __instance, Vector3 moveDir, Vector3 lookDir, ref bool run, bool autoRun,
-        bool block, Character ___m_character, ZNetView ___m_nview)
+    private static readonly AccessTools.FieldRef<Sadle, ZNetView> ViewOf =
+        AccessTools.FieldRefAccess<Sadle, ZNetView>("m_nview");
+
+    internal static bool Prefix(Sadle __instance, Vector3 moveDir, Vector3 lookDir, ref bool run, bool autoRun,
+        bool block, Character ___m_character)
     {
+        ZNetView nview = ViewOf(__instance);
         BlockSprint(ref run, "keys", ___m_character);
         bool noPlayer = Player.m_localPlayer == null || ___m_character == null;
-        bool noView = ___m_nview == null || !___m_nview.IsValid();
+        bool noView = nview == null || !nview.IsValid();
         bool steering = RidingFeature.SteeringOnFor(___m_character);
         bool runOriginal = !steering || noPlayer || noView;
         if (runOriginal)
@@ -38,7 +42,7 @@ internal static class SadleApplyControllsPatch
                 ModLog.Verbose(
                     $"SadleApplyControllsPatch: vanilla controls (steering on {steering}, " +
                     $"player {Player.m_localPlayer != null}, view " +
-                    $"valid {___m_nview != null && ___m_nview.IsValid()})");
+                    $"valid {nview != null && nview.IsValid()})");
             }
 
             return runOriginal;
@@ -47,12 +51,12 @@ internal static class SadleApplyControllsPatch
         bool testInput = RideTestInput.Apply(ref moveDir, ref run); // TEST ONLY, inert unless a lab test armed it
         BlockSprint(ref run, "test input", ___m_character);
         MountSteerState state = MountSteering.For(__instance, ___m_character);
-        RideCommand command = MountSteering.Steer(state, moveDir, lookDir, run, autoRun, block, ___m_nview.IsOwner());
+        RideCommand command = MountSteering.Steer(state, moveDir, lookDir, run, autoRun, block, nview.IsOwner());
 
         // the game's RPC: rideDir (0 = keep the last one), speed (the game's Sadle.Speed int), the rider's skill factor
         Vector3 rideDir = state.Back ? state.Move : state.Face;
         float skill = Player.m_localPlayer.GetSkills().GetSkillFactor(Skills.SkillType.Ride);
-        ___m_nview.InvokeRPC(ControlsRpc, rideDir, (int)command.Speed, skill);
+        nview.InvokeRPC(ControlsRpc, rideDir, (int)command.Speed, skill);
         ModLog.Every("SadleApplyControllsPatch.sent", LogPace.Often,
             $"SadleApplyControllsPatch: sent {ControlsRpc} dir=({rideDir.x:0.##},{rideDir.z:0.##}) " +
             $"speed={command.Speed} skill={skill:0.##} back={state.Back} testInput={testInput}");

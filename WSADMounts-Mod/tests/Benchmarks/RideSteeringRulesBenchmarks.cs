@@ -19,9 +19,9 @@ public class RideSteeringRulesBenchmarks
     [GlobalSetup]
     public void Setup()
     {
-        _forward = new RideInput(0.7f, 0.7f, 0.6f, 0.8f, false, false, false, false);
-        _back = new RideInput(0f, -1f, 0.6f, 0.8f, false, false, false, false);
-        _idle = new RideInput(0f, 0f, 0.6f, 0.8f, false, false, false, false);
+        _forward = new RideInput(new RideVector(0.7f, 0.7f), new RideVector(0.6f, 0.8f), false, false, false, false);
+        _back = new RideInput(new RideVector(0f, -1f), new RideVector(0.6f, 0.8f), false, false, false, false);
+        _idle = new RideInput(new RideVector(0f, 0f), new RideVector(0.6f, 0.8f), false, false, false, false);
     }
 
     [Benchmark(Baseline = true)]

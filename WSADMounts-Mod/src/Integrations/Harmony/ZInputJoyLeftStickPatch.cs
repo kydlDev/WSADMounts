@@ -16,7 +16,7 @@ namespace WSADMounts.Integrations.Harmony;
 [HarmonyPatch(typeof(ZInput), nameof(ZInput.GetJoyLeftStick))]
 internal static class ZInputJoyLeftStickPatch
 {
-    private static void Postfix(ref Vector2 __result)
+    internal static void Postfix(ref Vector2 __result)
     {
         if (RideTestStick.Armed && RideTestStick.Apply(ref __result))
         {

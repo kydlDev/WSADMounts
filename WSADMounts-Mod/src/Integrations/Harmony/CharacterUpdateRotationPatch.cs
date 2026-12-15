@@ -18,7 +18,7 @@ namespace WSADMounts.Integrations.Harmony;
 [HarmonyPatch(typeof(Character), "UpdateRotation")]
 internal static class CharacterUpdateRotationPatch
 {
-    private static void Prefix(Character __instance, ref Vector3 ___m_moveDir, out Vector3 __state)
+    internal static void Prefix(Character __instance, ref Vector3 ___m_moveDir, out Vector3 __state)
     {
         __state = Vector3.zero;
         if (MountSteering.AnyBacking && MountSteering.IsBacking(__instance))
@@ -31,7 +31,7 @@ internal static class CharacterUpdateRotationPatch
         }
     }
 
-    private static void Postfix(ref Vector3 ___m_moveDir, Vector3 __state)
+    internal static void Postfix(ref Vector3 ___m_moveDir, Vector3 __state)
     {
         if (__state != Vector3.zero)
         {

@@ -11,13 +11,12 @@ namespace WSADMounts.Features.Riding.Domain;
 /// </summary>
 internal readonly record struct RideCommand
 {
-    internal RideCommand(float faceX, float faceZ, float moveX, float moveZ, RideSpeed speed, bool back, bool cruising,
-        string reason)
+    internal RideCommand(RideVector face, RideVector move, RideSpeed speed, bool back, bool cruising, string reason)
     {
-        FaceX = faceX;
-        FaceZ = faceZ;
-        MoveX = moveX;
-        MoveZ = moveZ;
+        FaceX = face.X;
+        FaceZ = face.Z;
+        MoveX = move.X;
+        MoveZ = move.Z;
         Speed = speed;
         Back = back;
         Cruising = cruising;
@@ -26,7 +25,7 @@ internal readonly record struct RideCommand
         if (RuleLog.Due("RideCommand.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
-                $"RideCommand: faceX={faceX}, faceZ={faceZ}, moveX={moveX}, moveZ={moveZ}, speed={speed}, " +
+                $"RideCommand: face=({face.X},{face.Z}), move=({move.X},{move.Z}), speed={speed}, " +
                 $"back={back}, cruising={cruising}, reason={reason} (one sample every 2 s)");
         }
     }

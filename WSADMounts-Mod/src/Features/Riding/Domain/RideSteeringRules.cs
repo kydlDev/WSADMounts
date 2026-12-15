@@ -55,7 +55,8 @@ internal static class RideSteeringRules
         // Stryker disable once Equality : the exact float boundary 0.0001 cannot come from a real camera direction
         if (lookLength < MinLookLength || float.IsNaN(lookLength))
         {
-            result = new RideCommand(0f, 0f, 0f, 0f, RideSpeed.NoChange, false, input.Cruising, NoLook);
+            result = new RideCommand(new RideVector(0f, 0f), new RideVector(0f, 0f), RideSpeed.NoChange, false,
+                input.Cruising, NoLook);
         }
         else
         {
@@ -69,7 +70,8 @@ internal static class RideSteeringRules
             if (input.Cruising && hasMove && input.MoveZ < -BackThreshold)
             {
                 // user 2026-11-25 (D-041): with auto-run on, S stops the mount (no back step on that press)
-                result = new RideCommand(0f, 0f, 0f, 0f, RideSpeed.Stop, false, false, CruiseStop);
+                result = new RideCommand(new RideVector(0f, 0f), new RideVector(0f, 0f), RideSpeed.Stop, false, false,
+                    CruiseStop);
             }
             else
             {
@@ -125,8 +127,9 @@ internal static class RideSteeringRules
         bool back = input.MoveZ < -BackThreshold;
         RideSpeed speed = !back && input.Run ? RideSpeed.Run : RideSpeed.Walk;
         RideCommand result = back
-            ? new RideCommand(fx, fz, wx, wz, speed, true, false, StepBack)
-            : new RideCommand(wx, wz, wx, wz, speed, false, cruising, MoveCameraRelative);
+            ? new RideCommand(new RideVector(fx, fz), new RideVector(wx, wz), speed, true, false, StepBack)
+            : new RideCommand(new RideVector(wx, wz), new RideVector(wx, wz), speed, false, cruising,
+                MoveCameraRelative);
         if (RuleLog.Due("RideSteeringRules.WithMove", LogEverySeconds))
         {
             RuleLog.Verbose(
@@ -161,19 +164,23 @@ internal static class RideSteeringRules
         RideCommand result;
         if (cruising)
         {
-            result = new RideCommand(fx, fz, fx, fz, input.Run ? RideSpeed.Run : RideSpeed.Walk, false, true, Cruise);
+            result = new RideCommand(new RideVector(fx, fz), new RideVector(fx, fz),
+                input.Run ? RideSpeed.Run : RideSpeed.Walk, false, true, Cruise);
         }
         else if (input.Run)
         {
-            result = new RideCommand(fx, fz, fx, fz, RideSpeed.Run, false, false, RunAhead);
+            result = new RideCommand(new RideVector(fx, fz), new RideVector(fx, fz), RideSpeed.Run, false, false,
+                RunAhead);
         }
         else if (input.Block)
         {
-            result = new RideCommand(fx, fz, 0f, 0f, RideSpeed.Turn, false, false, TurnInPlace);
+            result = new RideCommand(new RideVector(fx, fz), new RideVector(0f, 0f), RideSpeed.Turn, false, false,
+                TurnInPlace);
         }
         else
         {
-            result = new RideCommand(0f, 0f, 0f, 0f, RideSpeed.Stop, false, false, Stopped);
+            result = new RideCommand(new RideVector(0f, 0f), new RideVector(0f, 0f), RideSpeed.Stop, false, false,
+                Stopped);
         }
 
         if (RuleLog.Due("RideSteeringRules.NoMove", LogEverySeconds))

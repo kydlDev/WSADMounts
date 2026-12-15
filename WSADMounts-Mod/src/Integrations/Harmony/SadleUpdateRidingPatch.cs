@@ -19,7 +19,8 @@ namespace WSADMounts.Integrations.Harmony;
 [HarmonyPatch(typeof(Sadle), nameof(Sadle.UpdateRiding))]
 internal static class SadleUpdateRidingPatch
 {
-    private static void Postfix(Sadle __instance, ref bool __result, Character ___m_character, MonsterAI ___m_monsterAI)
+    internal static void Postfix(Sadle __instance, ref bool __result, Character ___m_character,
+        MonsterAI ___m_monsterAI)
     {
         // ride feel (D-037): ridden values while a rider is on, the mount's own values back afterwards or with the mod
         // off

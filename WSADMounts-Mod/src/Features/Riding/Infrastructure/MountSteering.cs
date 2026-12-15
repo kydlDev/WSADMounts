@@ -107,7 +107,8 @@ internal static class MountSteering
         }
 
         bool autoRunPress = CountAutoRun(state, autoRun);
-        var input = new RideInput(moveDir.x, moveDir.z, lookDir.x, lookDir.z, run, autoRunPress, block, state.Cruising);
+        var input = new RideInput(new RideVector(moveDir.x, moveDir.z), new RideVector(lookDir.x, lookDir.z), run,
+            autoRunPress, block, state.Cruising);
         RideCommand command = RideSteeringRules.Decide(input);
         state.Cruising = command.Cruising;
         state.BackLatched =
