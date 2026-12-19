@@ -10,80 +10,50 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// <summary>
 ///     The mod's Tertiary Attack Key (own-keys style, user 2026-12-09), read through KydlCore's KyKey (user
 ///     2026-12-18: a mod must not decide how its key is read). The game's controls reach Player.SetControls from the
-///     physics step while a key-down only lasts one frame, so <see cref="Poll" /> (Plugin.Update, every frame)
-///     remembers a press until the next control frame takes it with <see cref="Take" />.
+///     physics step while a key-down only lasts one frame, so the key REMEMBERS a press (KyKey.Remembered, user
+///     2026-12-19: this mod's way, now part of KyKey) until the next control frame takes it with <see cref="Take" />.
 /// </summary>
 internal static class TertiaryKey
 {
     /// <summary>A press is remembered and not used yet (the patch returns at once without a press).</summary>
-    internal static bool Pending { get; private set; }
+    internal static bool Pending => ModSettings.TertiaryAttackKey != null && ModSettings.TertiaryAttackKey.Pending;
 
     /// <summary>
-    ///     Every frame: remembers the key press while the own-keys style and Enable Mount Attack are on and the player
-    ///     rides a saddle, forgets it otherwise. Expected outcome: true while a press is remembered.
+    ///     Tells the key when a press counts: while the own-keys style and Enable Mount Attack are on and the local
+    ///     player rides a saddle (a press on foot must not wait for the next ride). Called once after the settings are
+    ///     bound. Expected outcome: the key remembers.
     /// </summary>
-    internal static bool Poll()
+    internal static void Register()
     {
-        // only while the local player rides a saddle: a press on foot must not wait for the next ride
+        ModSettings.TertiaryAttackKey.Remembered(Active);
+        ModLog.Verbose(
+            $"TertiaryKey.Register: key {ModSettings.TertiaryAttackKey.Id} remembers a press while a saddle is ridden");
+    }
+
+    /// <summary>
+    ///     Does a press count now (own-keys style on, local player on a saddle)? Expected outcome: false on foot.
+    /// </summary>
+    internal static bool Active()
+    {
         bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
                       Player.m_localPlayer.GetDoodadController() is Sadle;
-        bool down = ModSettings.TertiaryAttackKey != null && ModSettings.TertiaryAttackKey.Pressed();
-        if (active && down)
-        {
-            Pending = true;
-            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Shown} went down, " +
-                           "press remembered for the next control frame");
-        }
-        else
-        {
-            LogIgnoredPress(active, down);
-        }
-
-        if (!active)
-        {
-            Pending = false;
-        }
-
-        bool result = Pending;
-        if (ModLog.IsDue("TertiaryKey.Poll", LogPace.Rare))
-        {
-            ModLog.Verbose($"TertiaryKey.Poll: key active {active}, press remembered {result} (one sample every 10 s)");
-        }
-
-        return result;
+        ModLog.Every("TertiaryKey.Active", LogPace.Rare, $"TertiaryKey.Active: returns {active}");
+        return active;
     }
 
     /// <summary>
-    ///     A press that is not used says why (own-keys style off, or no saddle controller this frame). Expected
-    ///     outcome: nothing is logged while the key is not pressed or the press is used.
-    /// </summary>
-    private static void LogIgnoredPress(bool active, bool down)
-    {
-        ModLog.Every("TertiaryKey.LogIgnoredPress", LogPace.Rare, $"LogIgnoredPress: key active {active}, down {down}");
-        bool ignored = !active && down && RidingFeature.AttackOn;
-        if (ignored)
-        {
-            ModLog.Verbose($"TertiaryKey.Poll: key {ModSettings.TertiaryAttackKey.Shown} went down but " +
-                           $"is ignored (own-keys style {RidingFeature.AttackStyle == MountAttackStyle.OwnKeys}, " +
-                           $"local player {Player.m_localPlayer != null}, " +
-                           $"controller {Player.m_localPlayer?.GetDoodadController()})");
-        }
-    }
-
-    /// <summary>
-    ///     Remembers a press as if the key went down (TestLab: it fakes the game's buttons, not Unity's key state).
-    ///     Expected outcome: true when the press is now remembered, false while the Tertiary Attack Key is not active.
+    ///     Makes the key behave as if it went down (TestLab: it fakes the game's buttons, not Unity's key state).
+    ///     Expected outcome: true when the press counts now, false while the Tertiary Attack Key is not active.
     /// </summary>
     internal static bool RememberTestPress()
     {
-        bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
-                      Player.m_localPlayer.GetDoodadController() is Sadle;
+        bool active = Active();
         if (active)
         {
-            Pending = true;
+            ModSettings.TertiaryAttackKey.SimulatePress();
         }
 
-        ModLog.Info($"TertiaryKey.RememberTestPress: key active {active}, press remembered {Pending}");
+        ModLog.Info($"TertiaryKey.RememberTestPress: key active {active}");
         return active;
     }
 
@@ -92,15 +62,8 @@ internal static class TertiaryKey
     /// </summary>
     internal static bool Take()
     {
-        bool result = Pending;
-        Pending = false;
-        if (result)
-        {
-            ModLog.Verbose(
-                $"TertiaryKey.Take: the Tertiary Attack Key press is used by this control frame " +
-                $"(key {ModSettings.TertiaryAttackKey?.Shown})");
-        }
-
+        bool result = ModSettings.TertiaryAttackKey != null && ModSettings.TertiaryAttackKey.Take();
+        ModLog.Every("TertiaryKey.Take", LogPace.Rare, $"TertiaryKey.Take: returns {result}");
         return result;
     }
 }

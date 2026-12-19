@@ -63,6 +63,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         // lock and has no menu key
         ModSync.Start(); // the version check against a server that has the mod too (KydlCore KyNetwork, ClientOnly)
         ModSettings.Bind(Config);
+        TertiaryKey.Register(); // the key remembers a press until the next control frame (KyKey.Remembered)
         // 1.3.0: section names, setting names, descriptions and drop-down values go into the translation table, so the
         // F6 page shows them in the player's language (the .cfg file stays English)
         KyConfigText.Register(Config);
@@ -97,7 +98,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
             _cfgWatcher.Tick();
         }
 
-        TertiaryKey.Poll(); // remembers a Tertiary Attack Key press until the next control frame
     }
 
     private void OnDestroy()
