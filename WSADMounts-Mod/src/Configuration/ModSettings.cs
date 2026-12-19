@@ -94,7 +94,7 @@ internal static class ModSettings
     // How the keys of a mount with several attacks work (user 2026-12-09): Cycle = secondary attack does the other
     // attacks in turn, OwnKeys = secondary attack = the second attack, the Tertiary Attack Key = the third attack.
     internal static ConfigEntry<MountAttackStyle> AttackKeys { get; private set; }
-    internal static ConfigEntry<KeyboardShortcut> TertiaryAttackKey { get; private set; }
+    internal static KyKey TertiaryAttackKey { get; private set; }
 
     // [Animation]
     internal static ConfigEntry<BackwardAnimation> BackwardAnimationStyle { get; private set; }
@@ -152,10 +152,10 @@ internal static class ModSettings
             "attack has its own key: attack = light attack, secondary attack = the second attack, the " +
             "Tertiary Attack Key = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has no " +
             "third attack). Only used while Enable Mount Attack is on.");
-        TertiaryAttackKey = c.Bind("General", "Tertiary Attack Key", KeyboardShortcut.Empty,
+        TertiaryAttackKey = KyKey.Bind(c, "General", "Tertiary Attack Key", KeyboardShortcut.Empty,
             "Your own choice: the key that makes your mount do its third attack while Mount Attack Keys is OwnKeys " +
             "(empty = no key, the third attack is not available). Pick a key the game does not use while you " +
-            "ride.");
+            "ride");
         MountSprintEnable = c.Bind("General", "Enable Mount Sprint", true,
             "Your own choice: on = the sprint key makes your mount run faster than in the normal game and use less " +
             "saddle stamina; off = your mount does not run at all, it only walks.");
@@ -193,14 +193,14 @@ internal static class ModSettings
         MountSprintEnable.SettingChanged +=
             (s, e) => ModLog.Info($"Config: Enable Mount Sprint = {MountSprintEnable.Value}");
         AttackKeys.SettingChanged += (s, e) => ModLog.Info($"Config: Mount Attack Keys = {AttackKeys.Value}");
-        TertiaryAttackKey.SettingChanged +=
-            (s, e) => ModLog.Info($"Config: Tertiary Attack Key = {TertiaryAttackKey.Value}");
+        TertiaryAttackKey.Setting.SettingChanged +=
+            (s, e) => ModLog.Info($"Config: Tertiary Attack Key = {TertiaryAttackKey.Shown}");
         BackwardAnimationStyle.SettingChanged += (s, e) =>
             ModLog.Info($"Config: Backward Animation = {BackwardAnimationStyle.Value}");
         ModLog.Verbose(
             $"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount " +
             $"jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, " +
-            $"attack keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Value}, backward " +
+            $"attack keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Shown}, backward " +
             $"animation {BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
         return AllBound();
     }
@@ -211,7 +211,7 @@ internal static class ModSettings
         bool all = new ConfigEntryBase[]
         {
             EnableMod, CustomControlsEnable, MountJumpEnable, MountAttackEnable, MountSprintEnable, AttackKeys,
-            TertiaryAttackKey, BackwardAnimationStyle, DebugLog, AdjustedMounts
+            TertiaryAttackKey?.Setting, BackwardAnimationStyle, DebugLog, AdjustedMounts
         }.All(entry => entry != null);
         if (RuleLog.IsOn())
         {
