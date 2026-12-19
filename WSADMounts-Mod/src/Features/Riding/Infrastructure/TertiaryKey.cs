@@ -25,7 +25,7 @@ internal static class TertiaryKey
     /// </summary>
     internal static void Register()
     {
-        ModSettings.TertiaryAttackKey.Remembered(Active);
+        ModSettings.TertiaryAttackKey.Context("riding").Remembered(Active);
         ModLog.Verbose(
             $"TertiaryKey.Register: key {ModSettings.TertiaryAttackKey.Id} remembers a press while a saddle is ridden");
     }
