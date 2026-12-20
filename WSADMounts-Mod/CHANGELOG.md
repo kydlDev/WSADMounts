@@ -6,6 +6,7 @@
 - Needs KydlCore 1.3.0 or newer (it was 1.2.3). With it the mod writes its texts to `config/WSADMounts/translation/English.json`; add `German.json`, `French.json` ... next to it (the file name is the game language) to translate the mod's menu. A key a language file lacks stays English.
 - The settings page (F6) shows every section name, setting name, description and drop-down value in your language too: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English. That includes the settings of each `Mount - <prefab>` section.
 - Every caught error is written to the log with its exact error, and the code was cleaned and checked with the same rules as KydlCore.
+- The Tertiary Attack Key is read through KydlCore's shared key helper: it only acts while you are riding and playing (not in chat, the console or a menu), a press is never lost between two frames, and the log warns when another KydlDev mod binds the same key. The key is keyboard-only; with a controller the game's own attack buttons work as before.
 
 ### Testing
 - Unit tests: 198 passed.

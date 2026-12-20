@@ -34,7 +34,7 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 | General | Enable Mount Jump | true | Your own choice: on = Space makes your mount jump; off = Space gets you off, as in the normal game |
 | General | Enable Mount Attack | true | Your own choice: on = attack / secondary attack make your mount attack; off = attacking gets you off, as in the normal game |
 | General | Mount Attack Keys | Cycle | Your own choice, for mounts with several attacks. Cycle: secondary attack does the other attacks in turn. OwnKeys: attack = light, secondary attack = second attack, Tertiary Attack Key = third attack |
-| General | Tertiary Attack Key | (empty) | Your own choice: the key for the third attack while Mount Attack Keys is OwnKeys (empty = none) |
+| General | Tertiary Attack Key | (empty) | Your own choice: the key for the third attack while Mount Attack Keys is OwnKeys (empty = none; keyboard only, a controller uses the game's own attack buttons) |
 | General | Enable Mount Sprint | true | Your own choice: on = faster sprint with less stamina; off = your mount does not run at all |
 | Mounts | AdjustedMounts | (empty) | Your own choice: prefab names (comma separated) of mounts the mod leaves alone. Each name adds a `Mount - <prefab>` section with `Disable All` (on to start with) and one box each for `Disable Custom Controls`, `Disable Mount Jump`, `Disable Mount Attack`, `Disable Mount Sprint` |
 | Animation | Backward Animation | BackwardWalk | How your mount looks while it walks backwards: BackwardWalk / ReversedWalk / Moonwalk |

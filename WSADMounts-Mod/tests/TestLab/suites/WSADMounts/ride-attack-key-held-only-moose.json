@@ -1,0 +1,75 @@
+{
+  "name": "ride-attack-key-held-only-moose",
+  "description": "KyKey: a Tertiary Attack Key that is only HELD (no key-down) is not a press, so no third attack starts; a real press right after it does start one (positive control)",
+  "timeout": 150,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "setConfig",
+      "values": {
+        "General/Mount Attack Keys": "OwnKeys",
+        "General/Tertiary Attack Key": "B"
+      }
+    },
+    {
+      "do": "rideStart",
+      "prefab": "Moose"
+    },
+    {
+      "do": "wait",
+      "seconds": 1
+    },
+    {
+      "do": "pressKey",
+      "key": "B",
+      "down": false,
+      "frames": 45,
+      "label": "hold B for 45 frames without a key-down"
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "notContains": "TertiaryAttack started",
+      "label": "a held-only key starts no attack"
+    },
+    {
+      "do": "pressKey",
+      "key": "B",
+      "frames": 3,
+      "label": "a real press of B"
+    },
+    {
+      "do": "wait",
+      "seconds": 1.5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.lastMountAction",
+      "contains": "TertiaryAttack started moose_horns_sweep",
+      "label": "the real press starts the third attack"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    }
+  ]
+}
