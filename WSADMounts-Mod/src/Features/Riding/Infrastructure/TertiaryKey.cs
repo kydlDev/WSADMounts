@@ -3,15 +3,14 @@
 using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
-using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 
 /// <summary>
-///     The mod's Tertiary Attack Key (own-keys style, user 2026-12-09), read through KydlCore's KyKey (user
-///     2026-12-18: a mod must not decide how its key is read). The game's controls reach Player.SetControls from the
-///     physics step while a key-down only lasts one frame, so the key REMEMBERS a press (KyKey.Remembered, user
-///     2026-12-19: this mod's way, now part of KyKey) until the next control frame takes it with <see cref="Take" />.
+///     The mod's Tertiary Attack Key (own-keys style, user 2026-12-09), read through KydlCore's KyKey (user 2026-12-18:
+///     a mod must not decide how its key is read). The game's controls reach Player.SetControls from the physics step
+///     while a key-down only lasts one frame, so the key REMEMBERS a press (KyKey.Remembered, user 2026-12-19: this
+///     mod's way, now part of KyKey) until the next control frame takes it with <see cref="Take" />.
 /// </summary>
 internal static class TertiaryKey
 {

@@ -97,7 +97,6 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         {
             _cfgWatcher.Tick();
         }
-
     }
 
     private void OnDestroy()
