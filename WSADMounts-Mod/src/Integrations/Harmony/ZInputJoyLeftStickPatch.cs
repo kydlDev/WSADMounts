@@ -20,8 +20,12 @@ internal static class ZInputJoyLeftStickPatch
     {
         if (RideTestStick.Armed && RideTestStick.Apply(ref __result))
         {
-            ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
-                $"ZInputJoyLeftStickPatch: the game reads the faked left stick ({__result.x:0.##},{__result.y:0.##})");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
+                    $"ZInputJoyLeftStickPatch: the game reads the faked left stick " +
+                        $"({__result.x:0.##},{__result.y:0.##})");
+            }
         }
     }
 }

@@ -63,8 +63,8 @@ internal static class JumpClipRules
             next = Finished;
             why = "too long";
         }
-        // Stryker disable once Equality : at time == TouchTime Math.Max(next, TouchTime) is next, so
-        // "<" and "<=" give the same clip time
+        // Stryker disable once Equality : at time == TouchTime Math.Max(next, TouchTime) is next, so "<" and "<=" give
+        // the same clip time
         else if (time < TouchTime && leftGround && onGround)
         {
             next = Math.Max(next, TouchTime);

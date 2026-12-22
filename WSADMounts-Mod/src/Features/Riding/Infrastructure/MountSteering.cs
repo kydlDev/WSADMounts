@@ -72,8 +72,11 @@ internal static class MountSteering
                 $"MountSteering: new state for {Name(mount)} (tracked {tracked}, {States.Count} mount(s) known)");
         }
 
-        ModLog.Every("MountSteering.For", LogPace.Seldom,
-            $"MountSteering: {States.Count} mount(s) known, {Backing.Count} stepping back");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountSteering.For", LogPace.Seldom,
+                $"MountSteering: {States.Count} mount(s) known, {Backing.Count} stepping back");
+        }
         return state;
     }
 
@@ -115,8 +118,11 @@ internal static class MountSteering
             RideSteeringRules.BackLatch(state.BackLatched, command.Reason == RideSteeringRules.CruiseStop, heldZ);
         bool back = command.Back && isOwner;
         Publish(state, command, back, moveDir, run, block, isOwner);
-        ModLog.Every("MountSteering.Steer", LogPace.Often,
-            $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountSteering.Steer", LogPace.Often,
+                $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
+        }
         return command;
     }
 

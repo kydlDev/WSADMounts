@@ -57,9 +57,12 @@ internal static class SadleApplyControllsPatch
         Vector3 rideDir = state.Back ? state.Move : state.Face;
         float skill = Player.m_localPlayer.GetSkills().GetSkillFactor(Skills.SkillType.Ride);
         nview.InvokeRPC(ControlsRpc, rideDir, (int)command.Speed, skill);
-        ModLog.Every("SadleApplyControllsPatch.sent", LogPace.Often,
-            $"SadleApplyControllsPatch: sent {ControlsRpc} dir=({rideDir.x:0.##},{rideDir.z:0.##}) " +
-            $"speed={command.Speed} skill={skill:0.##} back={state.Back} testInput={testInput}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SadleApplyControllsPatch.sent", LogPace.Often,
+                $"SadleApplyControllsPatch: sent {ControlsRpc} dir=({rideDir.x:0.##},{rideDir.z:0.##}) " +
+                $"speed={command.Speed} skill={skill:0.##} back={state.Back} testInput={testInput}");
+        }
         return runOriginal;
     }
 

@@ -59,8 +59,11 @@ internal static class HandMadeClips
         }
 
         AnimationClip result = asset.Length > 0 ? Cache[asset] : null;
-        ModLog.Every("HandMadeClips.Named", LogPace.Seldom,
-            $"HandMadeClips.Named({prefabName}, '{asset}') -> {(result != null ? result.name : "none")}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("HandMadeClips.Named", LogPace.Seldom,
+                $"HandMadeClips.Named({prefabName}, '{asset}') -> {(result != null ? result.name : "none")}");
+        }
         return result;
     }
 }

@@ -25,9 +25,13 @@ internal static class CharacterUpdateRotationPatch
         {
             __state = ___m_moveDir;
             ___m_moveDir = Vector3.zero;
-            ModLog.Every("CharacterUpdateRotationPatch.hide", LogPace.Often,
-                $"CharacterUpdateRotationPatch: {__instance.m_name} turns by its look direction while stepping back " +
-                $"(move ({__state.x:0.##},{__state.z:0.##}) hidden for the turn)");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("CharacterUpdateRotationPatch.hide", LogPace.Often,
+                    $"CharacterUpdateRotationPatch: {__instance.m_name} turns by its look direction while stepping " +
+                        $"back " +
+                    $"(move ({__state.x:0.##},{__state.z:0.##}) hidden for the turn)");
+            }
         }
     }
 
@@ -36,9 +40,13 @@ internal static class CharacterUpdateRotationPatch
         if (__state != Vector3.zero)
         {
             ___m_moveDir = __state;
-            ModLog.Every("CharacterUpdateRotationPatch.restore", LogPace.Often,
-                $"CharacterUpdateRotationPatch: move direction ({__state.x:0.##},{__state.z:0.##}) restored after " +
-                $"the turn");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("CharacterUpdateRotationPatch.restore", LogPace.Often,
+                    $"CharacterUpdateRotationPatch: move direction ({__state.x:0.##},{__state.z:0.##}) restored " +
+                        $"after " +
+                    $"the turn");
+            }
         }
     }
 }

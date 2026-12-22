@@ -19,7 +19,10 @@ internal static class SadleAwakePatch
         BackwardWalkSync.Register();
         JumpSync.Register();
         BackwardWalkSync.ApplyFromZdo(___m_character);
-        ModLog.Every("SadleAwakePatch", LogPace.Rare,
-            $"SadleAwakePatch: saddle of {(___m_character != null ? ___m_character.m_name : "<none>")} loaded");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SadleAwakePatch", LogPace.Rare,
+                $"SadleAwakePatch: saddle of {(___m_character != null ? ___m_character.m_name : "<none>")} loaded");
+        }
     }
 }

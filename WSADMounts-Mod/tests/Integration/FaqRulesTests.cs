@@ -29,7 +29,7 @@ public class FaqRulesTests
     [Test]
     public void Faq_HasAtLeastTenFiles()
     {
-        if ("WSADMounts" == "KydlTools")
+        if (Path.GetFileName(TestPaths.ProjectRoot.TrimEnd('\\', '/')) == "KydlTools")
         {
             Assert.Ignore("KydlTools is never released: no FAQ minimum");
         }

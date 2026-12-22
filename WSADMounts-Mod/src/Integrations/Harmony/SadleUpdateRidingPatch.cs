@@ -33,8 +33,11 @@ internal static class SadleUpdateRidingPatch
             __result = true;
         }
 
-        ModLog.Every("SadleUpdateRidingPatch.Postfix", LogPace.Often,
-            $"SadleUpdateRidingPatch.Postfix: ridden {ridden}, riding {__result}, mount {___m_character}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SadleUpdateRidingPatch.Postfix", LogPace.Often,
+                $"SadleUpdateRidingPatch.Postfix: ridden {ridden}, riding {__result}, mount {___m_character}");
+        }
         ApplyBackStep(__instance, ___m_character, __result);
     }
 
@@ -62,9 +65,12 @@ internal static class SadleUpdateRidingPatch
         mount.SetLookDir(state.Face);
         mount.SetMoveDir(state.Move * factor);
         mount.SetRun(false);
-        ModLog.Every("SadleUpdateRidingPatch.back", LogPace.Often,
-            $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) " +
-            $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, " +
-            $"velocity {mount.GetVelocity().magnitude:0.##} m/s");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("SadleUpdateRidingPatch.back", LogPace.Often,
+                $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) " +
+                $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, " +
+                $"velocity {mount.GetVelocity().magnitude:0.##} m/s");
+        }
     }
 }

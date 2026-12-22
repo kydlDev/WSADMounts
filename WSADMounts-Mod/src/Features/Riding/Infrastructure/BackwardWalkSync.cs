@@ -69,10 +69,13 @@ internal static class BackwardWalkSync
         }
         else
         {
-            ModLog.Every("BackwardWalkSync.ApplyFromZdo", LogPace.Rare,
-                $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO " +
-                $"says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it " +
-                $"is not shown stepping back");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("BackwardWalkSync.ApplyFromZdo", LogPace.Rare,
+                    $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO " +
+                    $"says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it " +
+                    $"is not shown stepping back");
+            }
         }
     }
 

@@ -36,7 +36,10 @@ internal static class TertiaryKey
     {
         bool active = RidingFeature.TertiaryKeyActive && Player.m_localPlayer != null &&
                       Player.m_localPlayer.GetDoodadController() is Sadle;
-        ModLog.Every("TertiaryKey.Active", LogPace.Rare, $"TertiaryKey.Active: returns {active}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("TertiaryKey.Active", LogPace.Rare, $"TertiaryKey.Active: returns {active}");
+        }
         return active;
     }
 
@@ -62,7 +65,10 @@ internal static class TertiaryKey
     internal static bool Take()
     {
         bool result = ModSettings.TertiaryAttackKey != null && ModSettings.TertiaryAttackKey.Take();
-        ModLog.Every("TertiaryKey.Take", LogPace.Rare, $"TertiaryKey.Take: returns {result}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("TertiaryKey.Take", LogPace.Rare, $"TertiaryKey.Take: returns {result}");
+        }
         return result;
     }
 }

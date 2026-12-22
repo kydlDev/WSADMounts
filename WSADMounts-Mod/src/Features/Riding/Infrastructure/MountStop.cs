@@ -61,9 +61,13 @@ internal static class MountStop
 
         ai?.StopMoving();
         mount.SetMoveDir(Vector3.zero);
-        ModLog.Every("MountStop.hold", LogPace.Often,
-            $"MountStop: {mount.m_name} held still (was {new Vector2(before.x, before.z).magnitude:0.00} m/s on the " +
-            $"ground)");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("MountStop.hold", LogPace.Often,
+                $"MountStop: {mount.m_name} held still (was {new Vector2(before.x, before.z).magnitude:0.00} m/s on " +
+                    $"the " +
+                $"ground)");
+        }
         return hold;
     }
 }

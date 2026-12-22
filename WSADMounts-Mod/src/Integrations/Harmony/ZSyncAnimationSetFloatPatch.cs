@@ -29,9 +29,12 @@ internal static class ZSyncAnimationSetFloatPatch
         {
             float was = value;
             value = -value;
-            ModLog.Every("ZSyncAnimationSetFloatPatch.base", LogPace.Often,
-                $"ZSyncAnimationSetFloatPatch: forward_speed {was:0.##} -> {value:0.##} (base layer walks while " +
-                $"stepping back)");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("ZSyncAnimationSetFloatPatch.base", LogPace.Often,
+                    $"ZSyncAnimationSetFloatPatch: forward_speed {was:0.##} -> {value:0.##} (base layer walks while " +
+                    $"stepping back)");
+            }
         }
     }
 }

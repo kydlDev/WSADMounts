@@ -14,7 +14,7 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// <summary>
 ///     Shows a back step (D-032, D-035): a PlayableGraph with one AnimationClipPlayable on the mount's Animator.
 ///     ReversedWalk: the mount's own walk clip with its time driven BACKWARDS; BackwardWalk: the mod's hand-made
-///     backward clip played forwards ( <see cref="BackwardWalkRules.NextPhase" />); Moonwalk: no player at all (the
+///     backward clip played forwards (<see cref="BackwardWalkRules.NextPhase" />); Moonwalk: no player at all (the
 ///     game's forward walk plays on). Added when the back step starts, removed when it ends (the game's animator
 ///     controller then plays on). Runs on every client that sees the mount (BackwardWalkSync tells it when and which
 ///     style).
@@ -50,9 +50,12 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         {
             Phase = BackwardWalkRules.NextPhase(Phase, Time.deltaTime, Length, _rate);
             _clip.SetTime(Phase);
-            ModLog.Every("BackwardWalkPlayer.Update", LogPace.Often,
-                $"BackwardWalkPlayer: {name} {Look} clip {ClipName} at {Phase:0.00}/{Length:0.00} s " +
-                $"(rate {_rate:0.##})");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("BackwardWalkPlayer.Update", LogPace.Often,
+                    $"BackwardWalkPlayer: {name} {Look} clip {ClipName} at {Phase:0.00}/{Length:0.00} s " +
+                    $"(rate {_rate:0.##})");
+            }
         }
     }
 
@@ -63,10 +66,14 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         if (_graph.IsValid())
         {
             _graph.Evaluate(0f);
-            ModLog.Every("BackwardWalkPlayer.LateUpdate", LogPace.Often,
-                $"BackwardWalkPlayer.LateUpdate: {name} drew {ClipName} at {Phase:0.00}/{Length:0.00} s after the " +
-                $"game's animator ran (a pose written in Update is replaced by the animator, so the clip would " +
-                $"not show)");
+            if (RuleLog.IsOn())
+            {
+                ModLog.Every("BackwardWalkPlayer.LateUpdate", LogPace.Often,
+                    $"BackwardWalkPlayer.LateUpdate: {name} drew {ClipName} at {Phase:0.00}/{Length:0.00} s after " +
+                        $"the " +
+                    $"game's animator ran (a pose written in Update is replaced by the animator, so the clip would " +
+                    $"not show)");
+            }
         }
     }
 
@@ -175,8 +182,11 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         }
 
         int index = BackwardWalkRules.PickWalkClip(Names);
-        ModLog.Every("BackwardWalkPlayer.WalkClipOf", LogPace.Rare,
-            $"BackwardWalkPlayer: walk clip {index} of {clips.Length}");
+        if (RuleLog.IsOn())
+        {
+            ModLog.Every("BackwardWalkPlayer.WalkClipOf", LogPace.Rare,
+                $"BackwardWalkPlayer: walk clip {index} of {clips.Length}");
+        }
         return index >= 0 ? clips[index] : null;
     }
 
