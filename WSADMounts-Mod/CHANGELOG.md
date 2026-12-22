@@ -9,8 +9,8 @@
 - The Tertiary Attack Key is read through KydlCore's shared key helper: it only acts while you are riding and playing (not in chat, the console or a menu), a press is never lost between two frames, and the log warns when another KydlDev mod binds the same key. The key is keyboard-only; with a controller the game's own attack buttons work as before.
 
 ### Testing
-- Unit tests: 198 passed.
-- Integration tests: 85 passed.
+- Unit tests: 204 passed.
+- Integration tests: 93 passed.
 - TestLab tests (in game with DrakesTestLab): the full suite of 58 tests per run (3 more than before, among them the photographs of the settings pages in English and in French), run 6 times on the release build: 5 runs all green, 1 run with a single failed test (a jump-landing check that missed its input while the PC was busy with other work; it passed in the other 5 runs).
 - Visual tests: 4 (pictures of the 4 settings pages General, Animation, Mounts and DebugLog, looked at in the test run: texts, values and drop-down lists are right and nothing is cut off).
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 96% of the mutants are caught by the tests.

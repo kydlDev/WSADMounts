@@ -18,14 +18,12 @@ internal static class ZInputJoyLeftStickPatch
 {
     internal static void Postfix(ref Vector2 __result)
     {
-        if (RideTestStick.Armed && RideTestStick.Apply(ref __result))
+        // the stick is faked first, whatever the debug log says; only the line depends on it
+        if (RideTestStick.Armed && RideTestStick.Apply(ref __result) && RuleLog.IsOn())
         {
-            if (RuleLog.IsOn())
-            {
-                ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
-                    $"ZInputJoyLeftStickPatch: the game reads the faked left stick " +
-                    $"({__result.x:0.##},{__result.y:0.##})");
-            }
+            ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
+                $"ZInputJoyLeftStickPatch: the game reads the faked left stick " +
+                $"({__result.x:0.##},{__result.y:0.##})");
         }
     }
 }
