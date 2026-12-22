@@ -64,6 +64,7 @@ internal static class HandMadeClips
             ModLog.Every("HandMadeClips.Named", LogPace.Seldom,
                 $"HandMadeClips.Named({prefabName}, '{asset}') -> {(result != null ? result.name : "none")}");
         }
+
         return result;
     }
 }

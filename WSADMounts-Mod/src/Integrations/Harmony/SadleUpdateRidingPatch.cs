@@ -38,6 +38,7 @@ internal static class SadleUpdateRidingPatch
             ModLog.Every("SadleUpdateRidingPatch.Postfix", LogPace.Often,
                 $"SadleUpdateRidingPatch.Postfix: ridden {ridden}, riding {__result}, mount {___m_character}");
         }
+
         ApplyBackStep(__instance, ___m_character, __result);
     }
 

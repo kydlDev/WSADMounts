@@ -70,7 +70,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             {
                 ModLog.Every("BackwardWalkPlayer.LateUpdate", LogPace.Often,
                     $"BackwardWalkPlayer.LateUpdate: {name} drew {ClipName} at {Phase:0.00}/{Length:0.00} s after " +
-                        $"the " +
+                    $"the " +
                     $"game's animator ran (a pose written in Update is replaced by the animator, so the clip would " +
                     $"not show)");
             }
@@ -187,6 +187,7 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             ModLog.Every("BackwardWalkPlayer.WalkClipOf", LogPace.Rare,
                 $"BackwardWalkPlayer: walk clip {index} of {clips.Length}");
         }
+
         return index >= 0 ? clips[index] : null;
     }
 

@@ -24,7 +24,7 @@ internal static class ZInputJoyLeftStickPatch
             {
                 ModLog.Every("ZInputJoyLeftStickPatch", LogPace.Seldom,
                     $"ZInputJoyLeftStickPatch: the game reads the faked left stick " +
-                        $"({__result.x:0.##},{__result.y:0.##})");
+                    $"({__result.x:0.##},{__result.y:0.##})");
             }
         }
     }

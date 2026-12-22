@@ -77,6 +77,7 @@ internal static class MountSteering
             ModLog.Every("MountSteering.For", LogPace.Seldom,
                 $"MountSteering: {States.Count} mount(s) known, {Backing.Count} stepping back");
         }
+
         return state;
     }
 
@@ -123,6 +124,7 @@ internal static class MountSteering
             ModLog.Every("MountSteering.Steer", LogPace.Often,
                 $"MountSteering: {Name(state.Mount)} {state.Facts()} speed={command.Speed}");
         }
+
         return command;
     }
 

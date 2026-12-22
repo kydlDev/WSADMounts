@@ -99,6 +99,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
                     $"animator {(_animator != null ? "present" : "missing")} (no jump clip is playing, the game's " +
                     $"own pose stays)");
             }
+
             return;
         }
 
@@ -110,9 +111,10 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         {
             ModLog.Every("JumpClipPlayer.LateUpdate", LogPace.Quick,
                 $"JumpClipPlayer.LateUpdate: {name} drew the jump clip at {_time:0.00}/{JumpClipRules.EndTime:0.00} " +
-                    $"s " +
+                $"s " +
                 $"after the game's animator ran (a pose written in Update is replaced by the animator)");
         }
+
         _poseAfterEvaluate = PoseSum();
         if (Time.unscaledTime >= _nextPoseCheck)
         {
@@ -213,10 +215,11 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         {
             ModLog.Every("JumpClipPlayer.PoseSum", LogPace.Often,
                 $"JumpClipPlayer.PoseSum: {name} {bones} bone(s), rotation sum {sum:0.0000} (compared before and " +
-                    $"after " +
+                $"after " +
                 $"the end of the frame to see whether something replaced our pose; 0 bones means that check can tell " +
                 $"nothing)");
         }
+
         return sum;
     }
 

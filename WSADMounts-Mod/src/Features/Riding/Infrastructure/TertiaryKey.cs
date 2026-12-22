@@ -40,6 +40,7 @@ internal static class TertiaryKey
         {
             ModLog.Every("TertiaryKey.Active", LogPace.Rare, $"TertiaryKey.Active: returns {active}");
         }
+
         return active;
     }
 
@@ -69,6 +70,7 @@ internal static class TertiaryKey
         {
             ModLog.Every("TertiaryKey.Take", LogPace.Rare, $"TertiaryKey.Take: returns {result}");
         }
+
         return result;
     }
 }

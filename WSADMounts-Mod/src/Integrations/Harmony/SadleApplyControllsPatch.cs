@@ -63,6 +63,7 @@ internal static class SadleApplyControllsPatch
                 $"SadleApplyControllsPatch: sent {ControlsRpc} dir=({rideDir.x:0.##},{rideDir.z:0.##}) " +
                 $"speed={command.Speed} skill={skill:0.##} back={state.Back} testInput={testInput}");
         }
+
         return runOriginal;
     }
 
