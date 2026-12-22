@@ -2,7 +2,11 @@
 
 ## 1.0.6
 
+### Fixed
+- Together with the mod FiresFixes, a mount that steps back did not move its legs properly (its walk animation got the wrong direction). WSADMounts now sets the animation before the other mod reads it.
+
 ### Changed
+- Costs less while you play: log lines that are written every frame are no longer prepared while the debug log is off.
 - Needs KydlCore 1.3.0 or newer (it was 1.2.3). With it the mod writes its texts to `config/WSADMounts/translation/English.json`; add `German.json`, `French.json` ... next to it (the file name is the game language) to translate the mod's menu. A key a language file lacks stays English.
 - The settings page (F6) shows every section name, setting name, description and drop-down value in your language too: they are in `English.json` next to the other texts, and the `.cfg` file itself stays English. That includes the settings of each `Mount - <prefab>` section.
 - Every caught error is written to the log with its exact error, and the code was cleaned and checked with the same rules as KydlCore.

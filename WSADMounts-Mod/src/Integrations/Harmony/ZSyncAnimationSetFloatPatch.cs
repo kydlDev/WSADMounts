@@ -23,6 +23,9 @@ internal static class ZSyncAnimationSetFloatPatch
 {
     private static readonly int ForwardSpeed = ZSyncAnimation.GetHash("forward_speed");
 
+    // Runs before the prefixes of other mods: one that writes the animator itself (FiresFixes does, lab 2026-12-22)
+    // must get the flipped value, else the mount steps back with the idle pose.
+    [HarmonyPriority(Priority.First)]
     internal static void Prefix(ZSyncAnimation __instance, int hash, ref float value)
     {
         if (MountSteering.AnyBacking && hash == ForwardSpeed && value < 0f && MountSteering.IsBacking(__instance))
