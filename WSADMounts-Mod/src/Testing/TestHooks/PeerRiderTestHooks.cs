@@ -18,8 +18,8 @@ internal static class PeerRiderTestHooks
 {
     /// <summary>
     ///     Writes the other player's character id into the saddle's "user" ZDO value (what Sadle.RPC_RequestControl
-    ///     writes, without the ownership change), and seats her on the saddle (PeerSeat). Returns "user set <id>
-    ///         , seated True, ..." or "no ...".
+    ///     writes, without the ownership change), and seats her on the saddle (PeerSeat). Returns "user set &lt;id&gt;,
+    ///     seated True, ..." or "no ...".
     /// </summary>
     [TestHook("WSADMounts.peerRider")]
     private static string PeerRider()

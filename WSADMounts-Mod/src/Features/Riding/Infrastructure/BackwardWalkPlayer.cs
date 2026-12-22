@@ -14,11 +14,10 @@ namespace WSADMounts.Features.Riding.Infrastructure;
 /// <summary>
 ///     Shows a back step (D-032, D-035): a PlayableGraph with one AnimationClipPlayable on the mount's Animator.
 ///     ReversedWalk: the mount's own walk clip with its time driven BACKWARDS; BackwardWalk: the mod's hand-made
-///     backward clip played forwards (
-///     <see cref="BackwardWalkRules.NextPhase" />);
-///     Moonwalk: no player at all (the game's forward walk plays on). Added when the back step starts, removed when it
-///     ends (the game's animator controller then plays on). Runs on every client that sees the mount (BackwardWalkSync
-///     tells it when and which style).
+///     backward clip played forwards ( <see cref="BackwardWalkRules.NextPhase" />); Moonwalk: no player at all (the
+///     game's forward walk plays on). Added when the back step starts, removed when it ends (the game's animator
+///     controller then plays on). Runs on every client that sees the mount (BackwardWalkSync tells it when and which
+///     style).
 /// </summary>
 internal sealed class BackwardWalkPlayer : MonoBehaviour
 {

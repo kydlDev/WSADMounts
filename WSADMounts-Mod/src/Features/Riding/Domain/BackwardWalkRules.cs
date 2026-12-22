@@ -9,10 +9,10 @@ namespace WSADMounts.Features.Riding.Domain;
 /// <summary>
 ///     The look of a back step (D-032, D-035): <see cref="BackStepLook.ReversedWalk" /> plays the mount's own walk clip
 ///     backwards (any mount with a walk clip); <see cref="BackStepLook.BackwardWalk" /> plays the mod's hand-made
-///     backward clip, which exists for the game's Lox, Asksvin and Moose only -
-///     every other mount, and those three while their clip is missing from the bundle, show the reversed walk;
-///     <see cref="BackStepLook.Moonwalk" /> plays no clip of the mod (the game's forward walk goes on). Pure: which
-///     look, which clip, and the clip time stepping on (unit-tested).
+///     backward clip, which exists for the game's Lox, Asksvin and Moose only - every other mount, and those three
+///     while their clip is missing from the bundle, show the reversed walk; <see cref="BackStepLook.Moonwalk" /> plays
+///     no clip of the mod (the game's forward walk goes on). Pure: which look, which clip, and the clip time stepping
+///     on (unit-tested).
 /// </summary>
 internal static class BackwardWalkRules
 {

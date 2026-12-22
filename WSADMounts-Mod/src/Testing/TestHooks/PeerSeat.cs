@@ -11,10 +11,9 @@ namespace WSADMounts.Testing.TestHooks;
 ///     player SEATED on the test mount. A rider's client keeps its character on the saddle's attach point
 ///     (Player.AttachStart / UpdateAttach) and sets the saddle's attach animation bool, both synced to other clients
 ///     through the character's ZDO. The virtual player runs no game, so this component does it for her on this client:
-///     every frame her character's ZDO position / rotation = the attach point, her ZDO animation bool
-///     = the saddle's attach
-///     animation. Added by the peerSeat hook, removed with the mount (rideReset) or after <see cref="MaxSeconds" /> (a
-///     failed test never resets).
+///     every frame her character's ZDO position / rotation = the attach point, her ZDO animation bool = the saddle's
+///     attach animation. Added by the peerSeat hook, removed with the mount (rideReset) or after
+///     <see cref="MaxSeconds" /> (a failed test never resets).
 /// </summary>
 internal sealed class PeerSeat : MonoBehaviour
 {

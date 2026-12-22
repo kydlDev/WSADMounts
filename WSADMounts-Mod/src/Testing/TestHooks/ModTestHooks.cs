@@ -11,12 +11,11 @@ namespace WSADMounts.Testing.TestHooks;
 
 /// <summary>
 ///     DrakesTestLab hooks (spec 8.7) for the suite in tests/TestLab/suites/WSADMounts. A hook is a static method with
-///     [TestHook("name")];
-///     DrakesTestLab finds it by the attribute's NAME (the mod has no reference to DrakesTestLab; TestHookAttribute
-///     comes from KydlCore.dll: KydlCore.Common.TestHookAttribute). Names start with "WSADMounts." so two mods never
-///     clash. Hooks call the REAL code paths, never a copy of a rule. Reads return short values a suite compares with
-///     expect / contains / notContains (NOT min / max: a `do: hook` step silently ignores them, PROJECT_RULES 21). A
-///     hook that returns false for a reason logs that reason.
+///     [TestHook("name")]; DrakesTestLab finds it by the attribute's NAME (the mod has no reference to DrakesTestLab;
+///     TestHookAttribute comes from KydlCore.dll: KydlCore.Common.TestHookAttribute). Names start with "WSADMounts." so
+///     two mods never clash. Hooks call the REAL code paths, never a copy of a rule. Reads return short values a suite
+///     compares with expect / contains / notContains (NOT min / max: a `do: hook` step silently ignores them,
+///     PROJECT_RULES 21). A hook that returns false for a reason logs that reason.
 /// </summary>
 internal static class ModTestHooks
 {

@@ -31,8 +31,7 @@ internal static class BoulderTestHooks
     private const float MinFlatLength = 1e-6f;
 
     // lab a4bld1: rock4_forest's collision box (27.8 x 16.8 x 24.2 m) is far bigger than the rock you see, so it
-    // floated as a thin slab;
-    // a rock is used only when its colliders match its visible mesh (BoulderSpawn checks it)
+    // floated as a thin slab; a rock is used only when its colliders match its visible mesh (BoulderSpawn checks it)
     private static readonly string[] Rocks =
     {
         "rock1_mountain", "rock2_mountain", "rock3_mountain", "rock4_coast", "rock2_heath", "rock3_ice", "rock4_forest",

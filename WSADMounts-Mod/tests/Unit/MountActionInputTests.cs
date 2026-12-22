@@ -5,8 +5,8 @@ using WSADMounts.Features.Riding.Domain;
 namespace WSADMounts.Tests.Unit;
 
 /// <summary>
-///     The patch returns at once without a press, so each of the five presses alone has to count
-///     (per-file limit 85 %, user 2026-12-22).
+///     The patch returns at once without a press, so each of the five presses alone has to count (per-file limit 85 %,
+///     user 2026-12-22).
 /// </summary>
 public class MountActionInputTests
 {

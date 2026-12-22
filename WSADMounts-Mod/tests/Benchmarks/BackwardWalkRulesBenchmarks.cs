@@ -5,9 +5,9 @@ namespace WSADMounts.Tests.Benchmarks;
 
 /// <summary>
 ///     BackwardWalkRules.NextPhase runs every frame on every mount that steps back (BackwardWalkPlayer.Update,
-///     PROJECT_RULES 30: hot path);
-///     PickLook runs once per back step (D-035: three styles). Inputs live in fields so the JIT cannot fold them; every
-///     method returns its result. Comparison axis: builds (before / after a change of BackwardWalkRules).
+///     PROJECT_RULES 30: hot path); PickLook runs once per back step (D-035: three styles). Inputs live in fields so
+///     the JIT cannot fold them; every method returns its result. Comparison axis: builds (before / after a change of
+///     BackwardWalkRules).
 /// </summary>
 [MemoryDiagnoser]
 public class BackwardWalkRulesBenchmarks
