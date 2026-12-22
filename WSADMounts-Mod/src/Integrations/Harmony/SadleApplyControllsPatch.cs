@@ -40,9 +40,8 @@ internal static class SadleApplyControllsPatch
             if (ModLog.IsDue("SadleApplyControllsPatch.vanilla", LogPace.Seldom))
             {
                 ModLog.Verbose(
-                    $"SadleApplyControllsPatch: vanilla controls (steering on {steering}, " +
-                    $"player {Player.m_localPlayer != null}, view " +
-                    $"valid {nview != null && nview.IsValid()})");
+                    $"SadleApplyControllsPatch: vanilla controls (steering on {steering}, player " +
+                    $"{Player.m_localPlayer != null}, view valid {nview != null && nview.IsValid()})");
             }
 
             return runOriginal;

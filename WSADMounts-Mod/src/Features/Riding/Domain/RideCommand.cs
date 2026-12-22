@@ -25,8 +25,8 @@ internal readonly record struct RideCommand
         if (RuleLog.Due("RideCommand.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
-                $"RideCommand: face=({face.X},{face.Z}), move=({move.X},{move.Z}), speed={speed}, " +
-                $"back={back}, cruising={cruising}, reason={reason} (one sample every 2 s)");
+                $"RideCommand: face=({face.X},{face.Z}), move=({move.X},{move.Z}), speed={speed}, back={back}, " +
+                $"cruising={cruising}, reason={reason} (one sample every 2 s)");
         }
     }
 

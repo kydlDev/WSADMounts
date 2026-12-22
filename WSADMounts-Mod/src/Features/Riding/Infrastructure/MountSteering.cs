@@ -139,8 +139,7 @@ internal static class MountSteering
         {
             ModLog.Verbose(
                 $"MountSteering: auto-run key still held for {Name(state.Mount)} (autoRun {autoRun}, counted as a " +
-                $"new press {autoRunPress}) - not toggled again; the game hands one press to several control " +
-                $"ticks");
+                $"new press {autoRunPress}) - not toggled again; the game hands one press to several control ticks");
         }
 
         return autoRunPress;
@@ -164,8 +163,8 @@ internal static class MountSteering
         if (!string.Equals(command.Reason, state.LastReason, StringComparison.Ordinal))
         {
             ModLog.Decision($"steering of {Name(state.Mount)}", command.Reason,
-                $"move=({moveDir.x:0.##},{moveDir.z:0.##}) run={run} block={block} owner={isOwner} -> " +
-                $"speed {command.Speed}, back {back}");
+                $"move=({moveDir.x:0.##},{moveDir.z:0.##}) run={run} block={block} owner={isOwner} -> speed " +
+                $"{command.Speed}, back {back}");
             state.LastReason = command.Reason;
         }
 
@@ -197,8 +196,8 @@ internal static class MountSteering
 
         bool stopped = state == null || !state.Back;
         ModLog.Verbose(
-            $"MountSteering.Reset: {(state == null ? "unknown saddle" : Name(state.Mount))}, stepping back " +
-            $"now {!stopped}");
+            $"MountSteering.Reset: {(state == null ? "unknown saddle" : Name(state.Mount))}, stepping back now " +
+            $"{!stopped}");
         return stopped;
     }
 

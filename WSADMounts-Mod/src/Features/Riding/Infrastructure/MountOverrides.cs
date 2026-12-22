@@ -120,14 +120,13 @@ internal static class MountOverrides
         {
             All = _config.Bind(section, MountOverrideKeys.DisableAllKey, true,
                 Described("On: WSADMounts leaves " + prefab + " alone, it rides exactly as in the normal game, " +
-                          "whatever the boxes below say. Off: the boxes below decide which parts of WSADMounts " +
-                          "still work on " + prefab + ".", 0)),
+                          "whatever the boxes below say. Off: the boxes below decide which parts of WSADMounts still " +
+                          "work on " + prefab + ".", 0)),
             Controls = _config.Bind(section, MountOverrideKeys.ControlsKey, false,
-                Described(after + "On: " + prefab + " is steered as in the normal game (W goes, S stops, no " +
-                          "walking backwards) and keeps the game's own acceleration, turning and stopping.", 1)),
+                Described(after + "On: " + prefab + " is steered as in the normal game (W goes, S stops, no walking " +
+                          "backwards) and keeps the game's own acceleration, turning and stopping.", 1)),
             Jump = _config.Bind(section, MountOverrideKeys.JumpKey, false,
-                Described(after + "On: Space gets you off " + prefab + " as in the normal game, it does not " +
-                          "jump.", 2)),
+                Described(after + "On: Space gets you off " + prefab + " as in the normal game, it does not jump.", 2)),
             Attack = _config.Bind(section, MountOverrideKeys.AttackKey, false,
                 Described(after + "On: attacking gets you off " + prefab + " as in the normal game, it does not " +
                           "attack.", 3)),

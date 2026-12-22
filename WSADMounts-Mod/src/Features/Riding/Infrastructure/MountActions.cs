@@ -75,8 +75,8 @@ internal static class MountActions
         if (ModLog.IsDue("MountActions.Register", LogPace.Rare))
         {
             ModLog.Verbose(
-                $"MountActions.Register: {(mount != null ? mount.m_name : "<none>")} view " +
-                $"valid {view != null && view.IsValid()} -> {ok}");
+                $"MountActions.Register: {(mount != null ? mount.m_name : "<none>")} view valid " +
+                $"{view != null && view.IsValid()} -> {ok}");
         }
 
         return ok;
@@ -91,8 +91,8 @@ internal static class MountActions
         if (kind == MountActionKind.None || mount == null || view == null || !view.IsValid())
         {
             ModLog.Verbose(
-                $"MountActions.Request: nothing to do (kind {kind}, mount {mount != null}, view " +
-                $"valid {view != null && view.IsValid()})");
+                $"MountActions.Request: nothing to do (kind {kind}, mount {mount != null}, view valid " +
+                $"{view != null && view.IsValid()})");
             return kind == MountActionKind.None;
         }
 
@@ -120,8 +120,8 @@ internal static class MountActions
         else
         {
             ModLog.Warn(
-                $"MountActions.OnRpc: ignored kind {kind} from {sender} (known {known}, owner here {owner}, " +
-                $"mount {(mount != null ? mount.m_name : "<none>")})");
+                $"MountActions.OnRpc: ignored kind {kind} from {sender} (known {known}, owner here {owner}, mount " +
+                $"{(mount != null ? mount.m_name : "<none>")})");
         }
     }
 
@@ -152,8 +152,8 @@ internal static class MountActions
         }
 
         ModLog.Verbose(
-            $"MountActions.DoJump: {mount.m_name} on ground {onGround}, no jump under way {free} -> push " +
-            $"in {ModSettings.RideJumpPushDelay.Value:0.##} s {start}");
+            $"MountActions.DoJump: {mount.m_name} on ground {onGround}, no jump under way {free} -> push in " +
+            $"{ModSettings.RideJumpPushDelay.Value:0.##} s {start}");
         return start;
     }
 
@@ -230,8 +230,8 @@ internal static class MountActions
         if (humanoid == null || index < 0)
         {
             ModLog.Warn(
-                $"MountActions.DoAttack: {mount.m_name} has no attack (humanoid {humanoid != null}, " +
-                $"attacks {attacks.Count})");
+                $"MountActions.DoAttack: {mount.m_name} has no attack (humanoid {humanoid != null}, attacks " +
+                $"{attacks.Count})");
             return index >= 0 && humanoid != null;
         }
 
@@ -283,8 +283,8 @@ internal static class MountActions
         if (humanoid == null || humanoid.m_defaultItems == null)
         {
             ModLog.Verbose(
-                $"MountActions.AttacksOf: no attacks (humanoid {humanoid != null}, default " +
-                $"items {humanoid?.m_defaultItems != null})");
+                $"MountActions.AttacksOf: no attacks (humanoid {humanoid != null}, default items " +
+                $"{humanoid?.m_defaultItems != null})");
             return result;
         }
 

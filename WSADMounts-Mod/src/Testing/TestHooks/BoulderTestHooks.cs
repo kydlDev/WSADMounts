@@ -93,9 +93,9 @@ internal static class BoulderTestHooks
         watch.Begin(PlacedBounds);
         float nearEdge = Vector3.Dot(rockBounds.center - mount.transform.position, forward) - rockBounds.size.z / 2f;
         string answer =
-            $"boulder {PlacedBounds.Count} {name} top {rockBounds.max.y - ground:0.00} m, " +
-            $"{rockBounds.size.x:0.0} x {rockBounds.size.z:0.0} m, near edge {nearEdge:0.0} m ahead of the mount, " +
-            $"side {side:0.0} m, behind the last {behind}";
+            $"boulder {PlacedBounds.Count} {name} top {rockBounds.max.y - ground:0.00} m, {rockBounds.size.x:0.0} x " +
+            $"{rockBounds.size.z:0.0} m, near edge {nearEdge:0.0} m ahead of the mount, side {side:0.0} m, behind " +
+            $"the last {behind}";
         ModLog.Info($"BoulderTestHooks.BoulderSpawn: {answer} (raw size {rawSize}, ground {ground:0.00})");
         return answer;
     }
@@ -258,8 +258,8 @@ internal static class BoulderTestHooks
             Vector3 seen = Visible(_rock).size, solid = BoundsOf(_rock).size;
             bool fits = seen.y > 0.1f && Close(seen.x, solid.x) && Close(seen.y, solid.y) && Close(seen.z, solid.z);
             ModLog.Info(
-                $"BoulderTestHooks.PickRock: {rock} visible {seen}, colliders {solid} " +
-                $"-> {(fits ? "used" : "skipped")}");
+                $"BoulderTestHooks.PickRock: {rock} visible {seen}, colliders {solid} -> " +
+                $"{(fits ? "used" : "skipped")}");
             if (fits)
             {
                 return rock;

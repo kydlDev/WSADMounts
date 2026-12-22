@@ -44,8 +44,8 @@ internal static class MountStop
             if (ModLog.IsDue("MountStop.moving", LogPace.Seldom))
             {
                 ModLog.Verbose(
-                    $"MountStop: {mount.m_name} not held (saddle speed {speed}, stop {stop}, on " +
-                    $"ground {mount.IsOnGround()})");
+                    $"MountStop: {mount.m_name} not held (saddle speed {speed}, stop {stop}, on ground " +
+                    $"{mount.IsOnGround()})");
             }
 
             return hold;
@@ -65,8 +65,7 @@ internal static class MountStop
         {
             ModLog.Every("MountStop.hold", LogPace.Often,
                 $"MountStop: {mount.m_name} held still (was {new Vector2(before.x, before.z).magnitude:0.00} m/s on " +
-                $"the " +
-                $"ground)");
+                $"the ground)");
         }
 
         return hold;

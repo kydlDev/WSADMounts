@@ -151,8 +151,8 @@ internal static class RideSteeringRules
         if (next != latched)
         {
             RuleLog.Verbose(
-                $"RideSteeringRules.BackLatch: {latched} -> {next} (stopped cruise {stoppedCruise}, " +
-                $"moveZ {moveZ:0.##})");
+                $"RideSteeringRules.BackLatch: {latched} -> {next} (stopped cruise {stoppedCruise}, moveZ " +
+                $"{moveZ:0.##})");
         }
 
         return next;
@@ -186,8 +186,8 @@ internal static class RideSteeringRules
         if (RuleLog.Due("RideSteeringRules.NoMove", LogEverySeconds))
         {
             RuleLog.Verbose(
-                $"RideSteeringRules.NoMove: cruising={cruising} run={input.Run} block={input.Block} " +
-                $"-> {result.Reason}");
+                $"RideSteeringRules.NoMove: cruising={cruising} run={input.Run} block={input.Block} -> " +
+                $"{result.Reason}");
         }
 
         return result;

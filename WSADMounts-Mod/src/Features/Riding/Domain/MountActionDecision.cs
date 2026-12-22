@@ -27,8 +27,8 @@ internal readonly record struct MountActionDecision
         {
             RuleLog.Verbose(
                 $"MountActionDecision: action={action}, takeJump={takeJump}, takeAttack={takeAttack}, " +
-                $"takeSecondary={takeSecondary}, takeDodge={takeDodge}, reason={reason}, " +
-                $"takeTertiary={takeTertiary} (one sample every 2 s)");
+                $"takeSecondary={takeSecondary}, takeDodge={takeDodge}, reason={reason}, takeTertiary={takeTertiary} " +
+                $"(one sample every 2 s)");
         }
     }
 

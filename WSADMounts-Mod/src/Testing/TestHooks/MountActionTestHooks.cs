@@ -24,8 +24,8 @@ internal static class MountActionTestHooks
         Player p = Player.m_localPlayer;
         bool riding = p != null && p.IsRiding();
         ModLog.Info(
-            $"MountActionTestHooks.Riding: player {p != null}, riding {riding}, " +
-            $"attached {p != null && p.IsAttached()}");
+            $"MountActionTestHooks.Riding: player {p != null}, riding {riding}, attached " +
+            $"{p != null && p.IsAttached()}");
         return $"riding {riding}";
     }
 
@@ -159,11 +159,11 @@ internal static class MountActionTestHooks
         bool ok = c != null && ground >= min && ground <= max;
         string answer = ok
             ? "ok"
-            : $"bad: {ground:0.00} m/s, {min:0.##}..{max:0.##} m/s expected (mount {c != null}, " +
-              $"run {c != null && c.IsRunning()})";
+            : $"bad: {ground:0.00} m/s, {min:0.##}..{max:0.##} m/s expected (mount {c != null}, run " +
+              $"{c != null && c.IsRunning()})";
         ModLog.Info(
-            $"MountActionTestHooks.Speed({min:0.##}..{max:0.##}): {ground:0.00} m/s, " +
-            $"running {c != null && c.IsRunning()} -> {(ok ? "ok" : "bad")}");
+            $"MountActionTestHooks.Speed({min:0.##}..{max:0.##}): {ground:0.00} m/s, running " +
+            $"{c != null && c.IsRunning()} -> {(ok ? "ok" : "bad")}");
         return answer;
     }
 }

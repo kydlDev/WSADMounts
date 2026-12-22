@@ -60,8 +60,8 @@ internal static class ModTestHooks
     {
         bool running = ModInstaller.Current != null && ModInstaller.Current.Features.IsRunning(id);
         ModLog.Verbose(
-            $"ModTestHooks.FeatureRunning: '{id}' running {running} " +
-            $"(installer {(ModInstaller.Current != null ? "present" : "missing")})");
+            $"ModTestHooks.FeatureRunning: '{id}' running {running} (installer " +
+            $"{(ModInstaller.Current != null ? "present" : "missing")})");
         return running;
     }
 }

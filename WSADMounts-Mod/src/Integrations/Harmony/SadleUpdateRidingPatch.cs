@@ -55,8 +55,8 @@ internal static class SadleUpdateRidingPatch
         if (state == null && ModLog.IsDue("SadleUpdateRidingPatch.vanilla", LogPace.Rare))
         {
             ModLog.Verbose(
-                $"SadleUpdateRidingPatch: no back step (riding {riding}, any mount " +
-                $"backing {MountSteering.AnyBacking}) - the game walks the mount");
+                $"SadleUpdateRidingPatch: no back step (riding {riding}, any mount backing " +
+                $"{MountSteering.AnyBacking}) - the game walks the mount");
         }
     }
 
@@ -70,8 +70,8 @@ internal static class SadleUpdateRidingPatch
         {
             ModLog.Every("SadleUpdateRidingPatch.back", LogPace.Often,
                 $"SadleUpdateRidingPatch: {mount.m_name} steps back - face=({state.Face.x:0.##},{state.Face.z:0.##}) " +
-                $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, " +
-                $"velocity {mount.GetVelocity().magnitude:0.##} m/s");
+                $"move=({state.Move.x:0.##},{state.Move.z:0.##}) x{factor:0.##} of walk, velocity " +
+                $"{mount.GetVelocity().magnitude:0.##} m/s");
         }
     }
 }

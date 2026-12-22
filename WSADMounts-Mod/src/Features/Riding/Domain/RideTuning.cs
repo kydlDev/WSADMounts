@@ -25,8 +25,8 @@ internal readonly record struct RideTuning
         {
             RuleLog.Verbose(
                 $"RideTuning: acceleration={acceleration}, turnSpeed={turnSpeed}, runTurnSpeed={runTurnSpeed}, " +
-                $"runSpeed={runSpeed}, runStaminaDrain={runStaminaDrain}, jumpForce={jumpForce} (one sample " +
-                $"every 2 s)");
+                $"runSpeed={runSpeed}, runStaminaDrain={runStaminaDrain}, jumpForce={jumpForce} (one sample every 2 " +
+                $"s)");
         }
     }
 

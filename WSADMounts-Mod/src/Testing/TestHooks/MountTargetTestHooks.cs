@@ -71,8 +71,8 @@ internal static class MountTargetTestHooks
         bool hit = gone || now < _targetStart - 0.01f;
         string answer = hit ? "ok" : $"bad: target health {now:0.#} of {_targetStart:0.#}, not hit";
         ModLog.Info(
-            $"MountTargetTestHooks.TargetHit: health {_targetStart:0.#} -> {now:0.#} (dead or removed {gone}) " +
-            $"-> {(hit ? "ok" : "bad")}");
+            $"MountTargetTestHooks.TargetHit: health {_targetStart:0.#} -> {now:0.#} (dead or removed {gone}) -> " +
+            $"{(hit ? "ok" : "bad")}");
         return answer;
     }
 

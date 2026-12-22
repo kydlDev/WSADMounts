@@ -29,8 +29,7 @@ internal static class CharacterUpdateRotationPatch
             {
                 ModLog.Every("CharacterUpdateRotationPatch.hide", LogPace.Often,
                     $"CharacterUpdateRotationPatch: {__instance.m_name} turns by its look direction while stepping " +
-                    $"back " +
-                    $"(move ({__state.x:0.##},{__state.z:0.##}) hidden for the turn)");
+                    $"back (move ({__state.x:0.##},{__state.z:0.##}) hidden for the turn)");
             }
         }
     }
@@ -44,8 +43,7 @@ internal static class CharacterUpdateRotationPatch
             {
                 ModLog.Every("CharacterUpdateRotationPatch.restore", LogPace.Often,
                     $"CharacterUpdateRotationPatch: move direction ({__state.x:0.##},{__state.z:0.##}) restored " +
-                    $"after " +
-                    $"the turn");
+                    $"after the turn");
             }
         }
     }

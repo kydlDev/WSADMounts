@@ -21,8 +21,8 @@ internal sealed class MountSteerState
         Mount = mount;
         Anim = mount != null ? mount.GetComponent<ZSyncAnimation>() : null;
         ModLog.Verbose(
-            $"MountSteerState: made for {(mount != null ? mount.m_name : "<none>")} " +
-            $"(saddle {(saddle != null ? saddle.name : "<none>")}, animation sync {Anim != null})");
+            $"MountSteerState: made for {(mount != null ? mount.m_name : "<none>")} (saddle " +
+            $"{(saddle != null ? saddle.name : "<none>")}, animation sync {Anim != null})");
     }
 
     internal Sadle Saddle { get; }

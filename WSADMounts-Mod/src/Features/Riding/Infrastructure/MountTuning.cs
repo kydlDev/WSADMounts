@@ -48,8 +48,8 @@ internal static class MountTuning
             if (ModLog.IsDue("MountTuning.noMount", LogPace.Rare))
             {
                 ModLog.Verbose(
-                    $"MountTuning: saddle {(saddle != null ? saddle.name : "<none>")} has no character yet " +
-                    $"(ridden {ridden}) - nothing to tune this frame");
+                    $"MountTuning: saddle {(saddle != null ? saddle.name : "<none>")} has no character yet (ridden " +
+                    $"{ridden}) - nothing to tune this frame");
             }
 
             result = true;

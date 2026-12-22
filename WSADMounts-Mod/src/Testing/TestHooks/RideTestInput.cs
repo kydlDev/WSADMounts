@@ -47,8 +47,8 @@ internal static class RideTestInput
             moveDir = _move;
             run = _run;
             ModLog.Every("RideTestInput.Apply", 1d,
-                $"RideTestInput: test input move=({_move.x:0.##},{_move.z:0.##}) " +
-                $"run={_run}, {_until - Time.time:0.0} s left");
+                $"RideTestInput: test input move=({_move.x:0.##},{_move.z:0.##}) run={_run}, " +
+                $"{_until - Time.time:0.0} s left");
         }
 
         return armed;

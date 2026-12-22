@@ -95,9 +95,9 @@ internal sealed class JumpClipPlayer : MonoBehaviour
             if (RuleLog.IsOn())
             {
                 ModLog.Every("JumpClipPlayer.LateUpdate.idle", LogPace.Seldom,
-                    $"JumpClipPlayer.LateUpdate: {name} drew nothing - graph valid {_graph.IsValid()}, " +
-                    $"animator {(_animator != null ? "present" : "missing")} (no jump clip is playing, the game's " +
-                    $"own pose stays)");
+                    $"JumpClipPlayer.LateUpdate: {name} drew nothing - graph valid {_graph.IsValid()}, animator " +
+                    $"{(_animator != null ? "present" : "missing")} (no jump clip is playing, the game's own pose " +
+                    $"stays)");
             }
 
             return;
@@ -111,8 +111,7 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         {
             ModLog.Every("JumpClipPlayer.LateUpdate", LogPace.Quick,
                 $"JumpClipPlayer.LateUpdate: {name} drew the jump clip at {_time:0.00}/{JumpClipRules.EndTime:0.00} " +
-                $"s " +
-                $"after the game's animator ran (a pose written in Update is replaced by the animator)");
+                $"s after the game's animator ran (a pose written in Update is replaced by the animator)");
         }
 
         _poseAfterEvaluate = PoseSum();
@@ -143,8 +142,8 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         if (clip == null || animator == null)
         {
             ModLog.Verbose(
-                $"JumpClipPlayer.StartOn: {(mount != null ? mount.name : "<none>")} keeps the game's pose " +
-                $"(clip {clip != null}, animator {animator != null})");
+                $"JumpClipPlayer.StartOn: {(mount != null ? mount.name : "<none>")} keeps the game's pose (clip " +
+                $"{clip != null}, animator {animator != null})");
             return clip != null && animator != null;
         }
 
@@ -196,8 +195,8 @@ internal sealed class JumpClipPlayer : MonoBehaviour
             ? _animator.runtimeAnimatorController.name
             : "none";
         ModLog.Info(
-            $"JumpClipPlayer.Pose: {name} at {_time:0.00} s pose after our graph {_poseAfterEvaluate:0.0000}, " +
-            $"end of frame {late:0.0000} -> {verdict} (controller {controller}, enabled {_animator.enabled})");
+            $"JumpClipPlayer.Pose: {name} at {_time:0.00} s pose after our graph {_poseAfterEvaluate:0.0000}, end of " +
+            $"frame {late:0.0000} -> {verdict} (controller {controller}, enabled {_animator.enabled})");
     }
 
     private float PoseSum()
@@ -215,9 +214,8 @@ internal sealed class JumpClipPlayer : MonoBehaviour
         {
             ModLog.Every("JumpClipPlayer.PoseSum", LogPace.Often,
                 $"JumpClipPlayer.PoseSum: {name} {bones} bone(s), rotation sum {sum:0.0000} (compared before and " +
-                $"after " +
-                $"the end of the frame to see whether something replaced our pose; 0 bones means that check can tell " +
-                $"nothing)");
+                $"after the end of the frame to see whether something replaced our pose; 0 bones means that check " +
+                $"can tell nothing)");
         }
 
         return sum;
@@ -245,8 +243,8 @@ internal sealed class JumpClipPlayer : MonoBehaviour
     private void End(string why)
     {
         LastReport =
-            $"{(_clip.IsValid() ? _clip.GetAnimationClip().name : "?")}: left the ground {_leftGround}, " +
-            $"held {_held:0.00} s, {_elapsed:0.00} s, ended ({why})";
+            $"{(_clip.IsValid() ? _clip.GetAnimationClip().name : "?")}: left the ground {_leftGround}, held " +
+            $"{_held:0.00} s, {_elapsed:0.00} s, ended ({why})";
         if (_graph.IsValid())
         {
             _graph.Destroy();

@@ -38,8 +38,8 @@ internal sealed class PeerSeat : MonoBehaviour
         if (_saddle == null || _saddle.m_attachPoint == null || rider == null || Time.time > _until)
         {
             ModLog.Info(
-                $"PeerSeat: stops (saddle {_saddle != null}, rider {_riderId} live {rider != null}, " +
-                $"expired {Time.time > _until})");
+                $"PeerSeat: stops (saddle {_saddle != null}, rider {_riderId} live {rider != null}, expired " +
+                $"{Time.time > _until})");
             Rider = rider; // null when she is gone: OnDestroy then leaves her ZDO alone
             Destroy(this);
             return;
@@ -66,8 +66,8 @@ internal sealed class PeerSeat : MonoBehaviour
         }
 
         ModLog.Info(
-            $"PeerSeat.OnDestroy: rider {_riderId} off the saddle of {name} (riding animation " +
-            $"cleared {rider != null && _animKey != 0})");
+            $"PeerSeat.OnDestroy: rider {_riderId} off the saddle of {name} (riding animation cleared " +
+            $"{rider != null && _animKey != 0})");
     }
 
     /// <summary>
@@ -88,10 +88,10 @@ internal sealed class PeerSeat : MonoBehaviour
         }
 
         ModLog.Info(
-            $"PeerSeat.Begin: saddle {_saddle != null}, attach " +
-            $"point {_saddle != null && _saddle.m_attachPoint != null}, " +
-            $"rider {Rider?.m_uid.ToString() ?? "<none>"}, rider object {_riderObject != null}, animation " +
-            $"'{(_saddle != null ? _saddle.m_attachAnimation : "<none>")}' -> {ready}");
+            $"PeerSeat.Begin: saddle {_saddle != null}, attach point " +
+            $"{_saddle != null && _saddle.m_attachPoint != null}, rider {Rider?.m_uid.ToString() ?? "<none>"}, rider " +
+            $"object {_riderObject != null}, animation '{(_saddle != null ? _saddle.m_attachAnimation : "<none>")}' " +
+            $"-> {ready}");
         return ready;
     }
 
@@ -120,8 +120,8 @@ internal sealed class PeerSeat : MonoBehaviour
         if (live == null && ModLog.IsDue("PeerSeat.LiveRider", LogPace.Often))
         {
             ModLog.Verbose(
-                $"PeerSeat.LiveRider: rider {_riderId} gone (ZNet {ZNet.instance != null}, " +
-                $"ZDOMan {ZDOMan.instance != null}, found {current != null}, same object {current == Rider})");
+                $"PeerSeat.LiveRider: rider {_riderId} gone (ZNet {ZNet.instance != null}, ZDOMan " +
+                $"{ZDOMan.instance != null}, found {current != null}, same object {current == Rider})");
         }
 
         return live;

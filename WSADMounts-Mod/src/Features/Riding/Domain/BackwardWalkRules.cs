@@ -103,8 +103,8 @@ internal static class BackwardWalkRules
         if (RuleLog.IsOn())
         {
             RuleLog.Verbose(
-                $"BackwardWalkRules.PickWalkClip({clipNames?.Count ?? 0} clips): exact {exact}, loose {loose} " +
-                $"-> {result}");
+                $"BackwardWalkRules.PickWalkClip({clipNames?.Count ?? 0} clips): exact {exact}, loose {loose} -> " +
+                $"{result}");
         }
 
         return result;
@@ -174,8 +174,8 @@ internal static class BackwardWalkRules
         if (RuleLog.Due("BackwardWalkRules.NextPhase", LogPace.Often))
         {
             RuleLog.Verbose(
-                $"BackwardWalkRules.NextPhase: {phase:0.###} - {deltaSeconds:0.###} s x {rate:0.##} " +
-                $"in {clipLength:0.###} s -> {result:0.###}");
+                $"BackwardWalkRules.NextPhase: {phase:0.###} - {deltaSeconds:0.###} s x {rate:0.##} in " +
+                $"{clipLength:0.###} s -> {result:0.###}");
         }
 
         return result;

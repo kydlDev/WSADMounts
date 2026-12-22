@@ -92,8 +92,8 @@ internal static class JumpClipRules
         if (RuleLog.Due("JumpClipRules.NextTime", 1d))
         {
             RuleLog.Verbose(
-                $"JumpClipRules.NextTime: {time:0.000} +{dt:0.000} s (on ground {onGround}, left " +
-                $"ground {leftGround}, {elapsed:0.00} s) -> {next:0.000} ({why})");
+                $"JumpClipRules.NextTime: {time:0.000} +{dt:0.000} s (on ground {onGround}, left ground " +
+                $"{leftGround}, {elapsed:0.00} s) -> {next:0.000} ({why})");
         }
 
         return next;

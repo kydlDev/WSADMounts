@@ -28,8 +28,8 @@ internal static class ModSync
     {
         bool required = Sync.ModRequired;
         ModLog.Verbose(
-            $"ModSync.Start: version check active for {Sync.Name} {Sync.CurrentVersion} (required on every " +
-            $"player: {required}; no setting is shared with the server)");
+            $"ModSync.Start: version check active for {Sync.Name} {Sync.CurrentVersion} (required on every player: " +
+            $"{required}; no setting is shared with the server)");
         return !required;
     }
 }

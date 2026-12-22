@@ -144,34 +144,31 @@ internal static class ModSettings
         MountAttackEnable = c.Bind("General", "Enable Mount Attack", true,
             "Your own choice: on = attack makes your mount do its light attack (Lox, Asksvin: Bite; Moose: Horns) " +
             "and secondary attack does its other attacks (Mount Attack Keys sets how; Lox: Stomp; Moose: Hooves, " +
-            "Horn sweep; Asksvin: Headbutt, Pounce); off = attacking gets you off the mount, as in the " +
-            "normal game.");
+            "Horn sweep; Asksvin: Headbutt, Pounce); off = attacking gets you off the mount, as in the normal game.");
         AttackKeys = c.Bind("General", "Mount Attack Keys", MountAttackStyle.Cycle,
             "Your own choice, for mounts with more than one attack. Cycle: the attack key is the light attack and " +
             "the secondary attack key does the other attacks one after the other, one per press. OwnKeys: every " +
-            "attack has its own key: attack = light attack, secondary attack = the second attack, the " +
-            "Tertiary Attack Key = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has no " +
-            "third attack). Only used while Enable Mount Attack is on.");
+            "attack has its own key: attack = light attack, secondary attack = the second attack, the Tertiary " +
+            "Attack Key = the third attack (Moose: Horn sweep; Asksvin: Pounce; the Lox has no third attack). Only " +
+            "used while Enable Mount Attack is on.");
         TertiaryAttackKey = KyKey.Bind(c, "General", "Tertiary Attack Key", KeyboardShortcut.Empty,
             "Your own choice: the key that makes your mount do its third attack while Mount Attack Keys is OwnKeys " +
-            "(empty = no key, the third attack is not available). Pick a key the game does not use while you " +
-            "ride");
+            "(empty = no key, the third attack is not available). Pick a key the game does not use while you ride");
         MountSprintEnable = c.Bind("General", "Enable Mount Sprint", true,
             "Your own choice: on = the sprint key makes your mount run faster than in the normal game and use less " +
             "saddle stamina; off = your mount does not run at all, it only walks.");
         BackwardAnimationStyle = c.Bind("Animation", "Backward Animation", BackwardAnimation.BackwardWalk,
             "How your mount looks while it walks backwards, for you and for every other player. BackwardWalk: a real " +
-            "backward walk, made for the Lox, Asksvin and Moose (other mounts use ReversedWalk). ReversedWalk: " +
-            "the mount's own walk played in reverse. Moonwalk: the mount keeps its forward walk while it " +
-            "moves backwards.");
+            "backward walk, made for the Lox, Asksvin and Moose (other mounts use ReversedWalk). ReversedWalk: the " +
+            "mount's own walk played in reverse. Moonwalk: the mount keeps its forward walk while it moves backwards.");
         AdjustedMounts = c.Bind("Mounts", "AdjustedMounts", string.Empty,
             "The mount prefabs WSADMounts must leave alone, separated by commas (for example: Lox, Asksvin). Every " +
             "prefab in this list gets its own section 'Mount - <prefab>' in this file and its own tab in the F6 menu " +
             "with Disable All (on from the start: that mount rides exactly as in the normal game) and one Disable " +
-            "box for each part of the mod (custom controls, mount jump, mount attack, mount sprint) that you can " +
-            "use instead after switching Disable All off. The prefab name is the game's name of the creature " +
-            "(Lox, Asksvin, a modded mount's own name); the letter case does not matter. Removing a name removes " +
-            "its section.");
+            "box for each part of the mod (custom controls, mount jump, mount attack, mount sprint) that you can use " +
+            "instead after switching Disable All off. The prefab name is the game's name of the creature (Lox, " +
+            "Asksvin, a modded mount's own name); the letter case does not matter. Removing a name removes its " +
+            "section.");
         MountOverrides.Initialize(c); // before DropRemoved below: the sections of the listed mounts are bound first
         DebugLog = c.Bind("DebugLog", "Enable", false,
             "Writes detailed lines about everything the mod does to the BepInEx log (for bug reports). Leave off " +
@@ -198,10 +195,10 @@ internal static class ModSettings
         BackwardAnimationStyle.SettingChanged += (s, e) =>
             ModLog.Info($"Config: Backward Animation = {BackwardAnimationStyle.Value}");
         ModLog.Verbose(
-            $"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount " +
-            $"jump {MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, " +
-            $"attack keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Shown}, backward " +
-            $"animation {BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
+            $"Config: bound (Enable Mod {EnableMod.Value}, custom controls {CustomControlsEnable.Value}, mount jump " +
+            $"{MountJumpEnable.Value}, attack {MountAttackEnable.Value}, sprint {MountSprintEnable.Value}, attack " +
+            $"keys {AttackKeys.Value}, tertiary key {TertiaryAttackKey.Shown}, backward animation " +
+            $"{BackwardAnimationStyle.Value}, debug log {DebugLog.Value})");
         return AllBound();
     }
 

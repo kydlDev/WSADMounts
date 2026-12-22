@@ -27,8 +27,7 @@ internal readonly record struct RideFactors
         {
             RuleLog.Verbose(
                 $"RideFactors: sprintSpeed={sprintSpeed}, sprintStamina={sprintStamina}, " +
-                $"acceleration={acceleration}, turn={turn}, jump={jump}, sprintOn={sprintOn} (one sample every 2 " +
-                $"s)");
+                $"acceleration={acceleration}, turn={turn}, jump={jump}, sprintOn={sprintOn} (one sample every 2 s)");
         }
     }
 

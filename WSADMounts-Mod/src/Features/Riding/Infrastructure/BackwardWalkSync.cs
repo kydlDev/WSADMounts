@@ -50,8 +50,8 @@ internal static class BackwardWalkSync
         else
         {
             ModLog.Verbose(
-                $"BackwardWalkSync.Broadcast: not sent (rpc {ZRoutedRpc.instance != null}, view " +
-                $"valid {view != null && view.IsValid()})");
+                $"BackwardWalkSync.Broadcast: not sent (rpc {ZRoutedRpc.instance != null}, view valid " +
+                $"{view != null && view.IsValid()})");
         }
     }
 
@@ -72,9 +72,9 @@ internal static class BackwardWalkSync
             if (RuleLog.IsOn())
             {
                 ModLog.Every("BackwardWalkSync.ApplyFromZdo", LogPace.Rare,
-                    $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO " +
-                    $"says {MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it " +
-                    $"is not shown stepping back");
+                    $"BackwardWalkSync: {(mount != null ? mount.m_name : "<none>")} loaded here, its ZDO says " +
+                    $"{MountSteering.ZdoBack} = false (ZDO {(zdo != null ? "read" : "not available")}), so it is not " +
+                    $"shown stepping back");
             }
         }
     }

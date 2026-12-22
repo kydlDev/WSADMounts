@@ -63,8 +63,8 @@ internal sealed class RidingFeature : IFeature
     {
         Running = this;
         ModLog.State("riding feature", "stopped", "started",
-            $"Enable Mod on, custom controls {ModSettings.CustomControlsEnable?.Value}, backward " +
-            $"animation {ModSettings.BackwardAnimationStyle?.Value}");
+            $"Enable Mod on, custom controls {ModSettings.CustomControlsEnable?.Value}, backward animation " +
+            $"{ModSettings.BackwardAnimationStyle?.Value}");
         return Running == this;
     }
 

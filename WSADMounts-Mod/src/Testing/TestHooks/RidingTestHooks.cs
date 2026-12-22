@@ -274,11 +274,11 @@ internal static class RidingTestHooks
         float ratio = _forwardSpeed > 0.01f ? back / _forwardSpeed : 0f;
         string answer = ratio >= lo && ratio <= hi
             ? "ok"
-            : $"bad: ratio {ratio:0.00} (back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s), " +
-              $"expected {lo:0.##}-{hi:0.##}";
+            : $"bad: ratio {ratio:0.00} (back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s), expected " +
+              $"{lo:0.##}-{hi:0.##}";
         ModLog.Info(
-            $"RidingTestHooks.BackSpeedRatio: back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s, " +
-            $"ratio {ratio:0.00} (factor {ModSettings.BackStepSpeedFactor.Value:0.##}) -> {answer}");
+            $"RidingTestHooks.BackSpeedRatio: back {back:0.00} m/s, forward {_forwardSpeed:0.00} m/s, ratio " +
+            $"{ratio:0.00} (factor {ModSettings.BackStepSpeedFactor.Value:0.##}) -> {answer}");
         return answer;
     }
 

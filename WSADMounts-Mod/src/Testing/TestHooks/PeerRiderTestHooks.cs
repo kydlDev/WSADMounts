@@ -30,8 +30,8 @@ internal static class PeerRiderTestHooks
         if (view == null || !view.IsValid() || me == null || ZNet.instance == null)
         {
             ModLog.Warn(
-                $"PeerRiderTestHooks.PeerRider: mount {view != null && view.IsValid()}, player {me != null}, " +
-                $"ZNet {ZNet.instance != null}");
+                $"PeerRiderTestHooks.PeerRider: mount {view != null && view.IsValid()}, player {me != null}, ZNet " +
+                $"{ZNet.instance != null}");
             return "no mount or no player";
         }
 
@@ -87,8 +87,8 @@ internal static class PeerRiderTestHooks
         if (saddle == null || ai == null || character == null)
         {
             ModLog.Warn(
-                $"PeerRiderTestHooks.TrackMount: saddle {saddle != null}, MonsterAI {ai != null}, " +
-                $"character {character != null} - not tracked");
+                $"PeerRiderTestHooks.TrackMount: saddle {saddle != null}, MonsterAI {ai != null}, character " +
+                $"{character != null} - not tracked");
             return saddle != null && ai != null && character != null;
         }
 

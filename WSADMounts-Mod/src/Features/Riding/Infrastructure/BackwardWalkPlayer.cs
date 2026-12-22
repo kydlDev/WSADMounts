@@ -53,8 +53,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             if (RuleLog.IsOn())
             {
                 ModLog.Every("BackwardWalkPlayer.Update", LogPace.Often,
-                    $"BackwardWalkPlayer: {name} {Look} clip {ClipName} at {Phase:0.00}/{Length:0.00} s " +
-                    $"(rate {_rate:0.##})");
+                    $"BackwardWalkPlayer: {name} {Look} clip {ClipName} at {Phase:0.00}/{Length:0.00} s (rate " +
+                    $"{_rate:0.##})");
             }
         }
     }
@@ -70,9 +70,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
             {
                 ModLog.Every("BackwardWalkPlayer.LateUpdate", LogPace.Often,
                     $"BackwardWalkPlayer.LateUpdate: {name} drew {ClipName} at {Phase:0.00}/{Length:0.00} s after " +
-                    $"the " +
-                    $"game's animator ran (a pose written in Update is replaced by the animator, so the clip would " +
-                    $"not show)");
+                    $"the game's animator ran (a pose written in Update is replaced by the animator, so the clip " +
+                    $"would not show)");
             }
         }
     }
@@ -120,8 +119,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
 
         bool playing = player.Playing;
         ModLog.Verbose(
-            $"BackwardWalkPlayer.StartOn: {mount.name} style {style} -> {look}, playing {playing} " +
-            $"(clip {player.ClipName})");
+            $"BackwardWalkPlayer.StartOn: {mount.name} style {style} -> {look}, playing {playing} (clip " +
+            $"{player.ClipName})");
         return playing;
     }
 
@@ -136,8 +135,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         }
 
         ModLog.Verbose(
-            $"BackwardWalkPlayer.StopOn: {(mount != null ? mount.name : "<none>")} - {why} (was " +
-            $"playing {player != null})");
+            $"BackwardWalkPlayer.StopOn: {(mount != null ? mount.name : "<none>")} - {why} (was playing " +
+            $"{player != null})");
         return player == null || !player.Playing;
     }
 
@@ -149,8 +148,8 @@ internal sealed class BackwardWalkPlayer : MonoBehaviour
         if (animator == null || clip == null)
         {
             ModLog.Warn(
-                $"BackwardWalkPlayer: nothing to play on {name} for {look} (animator {animator != null}, " +
-                $"clips: {string.Join(", ", Names)})");
+                $"BackwardWalkPlayer: nothing to play on {name} for {look} (animator {animator != null}, clips: " +
+                $"{string.Join(", ", Names)})");
         }
         else
         {
