@@ -3,7 +3,7 @@
 ## 1.0.6
 
 ### Fixed
-- Together with the mod FiresFixes, a mount that steps back did not move its legs properly (its walk animation got the wrong direction). WSADMounts now sets the animation before the other mod reads it.
+- Together with the mod FiresGhettoNetworking, a mount that steps back did not move its legs properly (its walk animation got the wrong direction). WSADMounts now sets the animation before the other mod reads it.
 
 ### Changed
 - Costs less while you play: log lines that are written every frame are no longer prepared while the debug log is off.
