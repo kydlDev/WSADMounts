@@ -25,7 +25,7 @@ Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and wa
 - Ride a tamed, saddled mount as usual; with the custom controls on, steer it with your movement keys.
 
 ## Configuration
-`BepInEx/config/com.kydldev.WSADMounts.cfg` (or the in-game config manager):
+Press **F6** to open the KY hub (KydlCore) and pick WSADMounts, or edit `BepInEx/config/com.kydldev.WSADMounts.cfg` (or use the in-game config manager):
 
 | Section | Setting | Default | What it does |
 |---------|---------|---------|--------------|
@@ -51,6 +51,9 @@ WSADMounts writes `config/WSADMounts/translation/English.json` the first time th
 
 ## Multiplayer
 Only you need the mod: you can join any server with it, and the server does not need it. Other players who also have it see your mount walk backwards and jump with the mod's animations; players without it see the game's normal forward walk while your mount moves backwards (like the Moonwalk style). When the server has the mod too, the versions must match.
+
+## Together with other mods
+WSADMounts is tested in the game together with the performance mods FiresFixes, FiresEasyBakeMeshes and FiresGhettoNetworking. With FiresGhettoNetworking older versions than 1.0.6 did not show the legs of a mount that walks backwards correctly.
 
 ## Bug reports
 Turn on `[DebugLog] Enable`, reproduce the problem, and attach `BepInEx/LogOutput.log`.

@@ -12,6 +12,9 @@
 - Every caught error is written to the log with its exact error, and the code was cleaned and checked with the same rules as KydlCore.
 - The Tertiary Attack Key is read through KydlCore's shared key helper: it only acts while you are riding and playing (not in chat, the console or a menu), a press is never lost between two frames, and the log warns when another KydlDev mod binds the same key. The key is keyboard-only; with a controller the game's own attack buttons work as before.
 
+### Docs
+- The README names the performance mods the mod is tested with and how to open the settings page. New FAQ entry about the legs of a mount that walks backwards.
+
 ### Testing
 - Unit tests: 204 passed.
 - Integration tests: 93 passed.
