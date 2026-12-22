@@ -113,11 +113,10 @@ internal static class PeerRiderTestHooks
         Character target = brain.Field("m_targetCreature").GetValue<Character>();
         return
             $"validUser={saddle.HaveValidUser()} speed={sad.Field("m_speed").GetValue()} " +
-            $"control=({control.x:0.##},{control.z:0.##}) "
-            + $"move=({move.x:0.##},{move.z:0.##}) run={character.IsRunning()} " +
-            $"follow={(follow != null ? follow.name : "none")} "
-            + $"target={(target != null ? target.m_name : "none")} alerted={ai.IsAlerted()} " +
-            $"randomTarget={brain.Field("m_randomMoveTarget").GetValue<Vector3>()} "
-            + $"reachedRandom={brain.Field("m_reachedRandomMoveTarget").GetValue<bool>()}";
+            $"control=({control.x:0.##},{control.z:0.##}) move=({move.x:0.##},{move.z:0.##}) " +
+            $"run={character.IsRunning()} follow={(follow != null ? follow.name : "none")} " +
+            $"target={(target != null ? target.m_name : "none")} alerted={ai.IsAlerted()} " +
+            $"randomTarget={brain.Field("m_randomMoveTarget").GetValue<Vector3>()} " +
+            $"reachedRandom={brain.Field("m_reachedRandomMoveTarget").GetValue<bool>()}";
     }
 }
