@@ -15,7 +15,7 @@
 ### Testing
 - Unit tests: 204 passed.
 - Integration tests: 93 passed.
-- TestLab tests (in game with DrakesTestLab): the full suite of 58 tests per run (3 more than before, among them the photographs of the settings pages in English and in French), run 6 times on the release build: 5 runs all green, 1 run with a single failed test (a jump-landing check that missed its input while the PC was busy with other work; it passed in the other 5 runs).
+- TestLab tests (in game with DrakesTestLab): the full suite of 59 tests per run, run 3 times in a row on the release build, all green, together with the performance mods FiresFixes, FiresEasyBakeMeshes and FiresGhettoNetworking.
 - Visual tests: 4 (pictures of the 4 settings pages General, Animation, Mounts and DebugLog, looked at in the test run: texts, values and drop-down lists are right and nothing is cut off).
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 96% of the mutants are caught by the tests.
 - Static analysis (SonarQube): no Medium or High issues.
