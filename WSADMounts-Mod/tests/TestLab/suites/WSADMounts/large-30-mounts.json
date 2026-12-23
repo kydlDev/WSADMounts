@@ -1,0 +1,379 @@
+{
+  "name": "large-30-mounts",
+  "description": "Thirty tame, saddled lox stand together; one of them is ridden backwards and at a run",
+  "timeout": 120,
+  "steps": [
+    {
+      "do": "hook",
+      "name": "WSADMounts.arena",
+      "contains": "arena at",
+      "label": "start on the arena spot"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 97.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 94.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 91.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 88.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 85.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 82.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 79.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 76.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 73.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 70.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 67.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 64.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 61.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 58.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 55.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 52.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 49.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 46.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 43.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 40.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 37.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 34.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 31.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 28.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 25.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 22.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 19.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 16.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 13.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountSpawn",
+      "args": {
+        "prefab": "Lox",
+        "dz": 10.0
+      },
+      "contains": "tamed True saddled True"
+    },
+    {
+      "do": "wait",
+      "seconds": 3
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.mountRide",
+      "expect": "riding True",
+      "stop": true
+    },
+    {
+      "do": "wait",
+      "seconds": 5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideInput",
+      "args": {
+        "x": 0,
+        "z": -1,
+        "seconds": 10
+      },
+      "expect": "armed",
+      "label": "step back between 29 others"
+    },
+    {
+      "do": "wait",
+      "seconds": 5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.speed",
+      "args": {
+        "min": 0.3,
+        "max": 10.5
+      },
+      "expect": "ok",
+      "label": "the mount steps back"
+    },
+    {
+      "do": "wait",
+      "seconds": 6
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideInput",
+      "args": {
+        "x": -1,
+        "z": 0,
+        "seconds": 8,
+        "run": true
+      },
+      "expect": "armed",
+      "label": "run to the side"
+    },
+    {
+      "do": "wait",
+      "seconds": 5
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.speed",
+      "args": {
+        "min": 5.0,
+        "max": 10.5
+      },
+      "expect": "ok",
+      "label": "the mount runs"
+    },
+    {
+      "do": "wait",
+      "seconds": 4
+    },
+    {
+      "do": "hook",
+      "name": "WSADMounts.rideReset",
+      "expect": "reset"
+    },
+    {
+      "do": "console",
+      "command": "killall"
+    },
+    {
+      "do": "cleanArena"
+    }
+  ],
+  "asserts": [
+    {
+      "check": "noErrors",
+      "source": "WSADMounts"
+    },
+    {
+      "check": "hook",
+      "name": "kc.errorsThisTest",
+      "expect": "errors 0"
+    }
+  ]
+}
