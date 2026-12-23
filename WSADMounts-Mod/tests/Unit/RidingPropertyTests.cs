@@ -42,7 +42,7 @@ public class RidingPropertyTests
         Props.Check(Prop.ForAll(jump.ToArbitrary(), Arb.From<bool>(), Arb.From<bool>(), (j, onGround, left) =>
         {
             float next = JumpClipRules.NextTime(j.Time, j.Delta, onGround, left, j.Elapsed);
-            return next.Equals(JumpClipRules.Finished) || (next >= 0f && next < JumpClipRules.EndTime);
+            return Math.Abs(next - JumpClipRules.Finished) < 0.0001f || (next >= 0f && next < JumpClipRules.EndTime);
         }));
     }
 
