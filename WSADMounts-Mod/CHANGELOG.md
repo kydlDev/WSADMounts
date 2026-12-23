@@ -16,9 +16,9 @@
 - The README names the performance mods the mod is tested with and how to open the settings page. New FAQ entry about the legs of a mount that walks backwards.
 
 ### Testing
-- Unit tests: 204 passed.
+- Unit tests: 209 passed.
 - Integration tests: 93 passed.
-- TestLab tests (in game with DrakesTestLab): the full suite of 59 tests per run, run 3 times in a row on the release build, all green, together with the performance mods FiresFixes, FiresEasyBakeMeshes and FiresGhettoNetworking.
+- TestLab tests (in game with DrakesTestLab): the full suite of 60 tests per run (new: thirty saddled lox stand together while one is ridden backwards and at a run), run 3 times in a row on the release build, all green, together with the performance mods FiresFixes, FiresEasyBakeMeshes and FiresGhettoNetworking.
 - Visual tests: 4 (pictures of the 4 settings pages General, Animation, Mounts and DebugLog, looked at in the test run: texts, values and drop-down lists are right and nothing is cut off).
 - Coverage of the testable code: 100%. Mutation testing (Stryker): 96% of the mutants are caught by the tests.
 - Static analysis (SonarQube): no Medium or High issues.
