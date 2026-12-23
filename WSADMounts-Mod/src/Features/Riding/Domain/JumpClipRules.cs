@@ -1,7 +1,6 @@
 // JumpClipRules.cs - which mount has a hand-made jump clip and where the clip is during a jump
 
 using System;
-using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
 
@@ -89,7 +88,7 @@ internal static class JumpClipRules
         }
 
         // Stryker restore String Stryker disable once all : only decides whether the debug line is written
-        if (RuleLog.Due("JumpClipRules.NextTime", 1d))
+        if (RuleLog.Take("JumpClipRules.NextTime", 1d))
         {
             RuleLog.Verbose(
                 $"JumpClipRules.NextTime: {time:0.000} +{dt:0.000} s (on ground {onGround}, left ground " +

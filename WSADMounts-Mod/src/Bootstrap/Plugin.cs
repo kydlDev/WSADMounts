@@ -70,7 +70,7 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         _cfgWatcher = new ConfigReloader(Config);
         Loc.Register(UiText.En); // Ui. = WSADMounts.Ui (the Unity project's views and texts, linked into the mod)
 
-        Bundle = LoadBundle();
+        Bundle = KyBundles.Load(BundleName);
         // Harmony patches live in src/Integrations/Harmony (MIGRATION_PLAN A5); each one asks the FeatureRegistry
         // whether its feature runs
         new Harmony(ModGuid).PatchAll(typeof(Plugin).Assembly);
@@ -134,107 +134,5 @@ public sealed class Plugin : BaseUnityPlugin, IDisposable
         {
             _installer.Refresh();
         }
-    }
-
-    // 1) embedded in the DLL (Kydl.Mod.targets embeds Assets\<bundle>; read fully into memory: LoadFromStream breaks
-    // once the stream
-    //    is disposed), 2) the file next to the DLL (the Gale test profile gets both). No bundle at all is normal for a
-    //    new mod.
-    private static AssetBundle LoadBundle()
-    {
-        Assembly asm = typeof(Plugin).Assembly;
-        AssetBundle result = LoadEmbeddedBundle(asm) ?? LoadBundleFile(asm);
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"Plugin.LoadBundle: returns {result}");
-        }
-
-        return result;
-    }
-
-    /// <summary>The bundle embedded in the DLL, or null when there is none or it cannot be loaded.</summary>
-    private static AssetBundle LoadEmbeddedBundle(Assembly asm)
-    {
-        AssetBundle found = null;
-        foreach (string res in asm.GetManifestResourceNames())
-        {
-            if (found == null && (res == BundleName || res.EndsWith("." + BundleName)))
-            {
-                found = ReadEmbeddedBundle(asm, res);
-            }
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"Plugin.LoadEmbeddedBundle: returns {found}");
-        }
-
-        return found;
-    }
-
-    /// <summary>Reads one embedded resource fully into memory and loads it as a bundle (null when it fails).</summary>
-    private static AssetBundle ReadEmbeddedBundle(Assembly asm, string res)
-    {
-        AssetBundle bundle;
-        using (Stream stream = asm.GetManifestResourceStream(res))
-        {
-            using (var ms = new MemoryStream())
-            {
-                if (stream != null)
-                {
-                    stream.CopyTo(ms);
-                }
-
-                bundle = AssetBundle.LoadFromMemory(ms.ToArray());
-            }
-        }
-
-        if (bundle != null)
-        {
-            ModLog.Verbose("Plugin: bundle '" + BundleName + "' loaded from the DLL (" +
-                           bundle.GetAllAssetNames().Length + " asset(s))");
-        }
-        else
-        {
-            ModLog.Warn("Plugin: the embedded bundle '" + res + "' could not be loaded");
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"Plugin.ReadEmbeddedBundle: {res} returns {bundle}");
-        }
-
-        return bundle;
-    }
-
-    /// <summary>The bundle file next to the DLL, or null when there is none or it cannot be loaded.</summary>
-    private static AssetBundle LoadBundleFile(Assembly asm)
-    {
-        string path = Path.Combine(Path.GetDirectoryName(asm.Location) ?? "", BundleName);
-        AssetBundle bundle = null;
-        if (File.Exists(path))
-        {
-            bundle = AssetBundle.LoadFromFile(path);
-            if (bundle == null)
-            {
-                ModLog.Warn("Plugin: bundle file " + path + " could not be loaded");
-            }
-            else
-            {
-                ModLog.Verbose("Plugin: bundle loaded from " + path);
-            }
-        }
-        else
-        {
-            ModLog.Verbose("Plugin: no bundle '" + BundleName + "' (not embedded, not at " + path +
-                           ") - fine until the mod has assets");
-        }
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"Plugin.LoadBundleFile: {path} returns {bundle}");
-        }
-
-        return bundle;
     }
 }

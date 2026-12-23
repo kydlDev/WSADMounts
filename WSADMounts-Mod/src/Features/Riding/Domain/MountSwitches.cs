@@ -18,7 +18,7 @@ internal readonly record struct MountSwitches
         ControlsOn = controls;
         AttackStyle = attackStyle;
 
-        if (RuleLog.Due("MountSwitches.ctor", LogPace.Often))
+        if (RuleLog.Take("MountSwitches.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"MountSwitches: jump={jump}, attack={attack}, controls={controls}, attackStyle={attackStyle} (one " +

@@ -21,7 +21,7 @@ internal readonly record struct MountActionInput
         Switches = switches;
         Tertiary = tertiary;
 
-        if (RuleLog.Due("MountActionInput.ctor", LogPace.Often))
+        if (RuleLog.Take("MountActionInput.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"MountActionInput: jump={jump}, attack={attack}, secondary={secondary}, dodge={dodge}, " +

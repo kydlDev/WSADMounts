@@ -21,7 +21,7 @@ internal readonly record struct RideTuning
         RunStaminaDrain = runStaminaDrain;
         JumpForce = jumpForce;
 
-        if (RuleLog.Due("RideTuning.ctor", LogPace.Often))
+        if (RuleLog.Take("RideTuning.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideTuning: acceleration={acceleration}, turnSpeed={turnSpeed}, runTurnSpeed={runTurnSpeed}, " +

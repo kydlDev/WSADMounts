@@ -1,6 +1,5 @@
 // MountActionRules.cs - which mount action a rider's press starts, and which presses no longer dismount
 
-using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
 

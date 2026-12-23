@@ -48,7 +48,7 @@ internal static class RideTuningRules
     {
         bool hold = ridden && stopCommand && onGround;
         // Stryker disable once all : only decides whether the debug line is written
-        if (RuleLog.Due("RideTuningRules.HoldStill", LogPace.Often))
+        if (RuleLog.Take("RideTuningRules.HoldStill", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideTuningRules.HoldStill(ridden={ridden}, stop={stopCommand}, onGround={onGround}) -> {hold}");

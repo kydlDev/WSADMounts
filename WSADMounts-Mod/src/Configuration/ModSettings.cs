@@ -6,7 +6,6 @@ using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
-using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 using WSADMounts.Features.Riding.Infrastructure;
 
@@ -22,9 +21,6 @@ namespace WSADMounts.Configuration;
 /// </summary>
 internal static class ModSettings
 {
-    /// <summary>The (section, key) pairs of Old: two strings each.</summary>
-    private const int PairSize = 2;
-
     // --- dev-only fixed values (Tunables): not in the config file, KydlTools changes them for testing
     // -----------------------------------
 
@@ -132,7 +128,8 @@ internal static class ModSettings
             savedLines =
                 ConfigTools.Capture(c); // before the first Bind: every Bind saves the file with what BepInEx parsed
 
-        EnableMod = c.Bind("General", "Enable Mod", Old(c, "General", "Enable mod", "General", "EnableAll"),
+        EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
+            "EnableAll"),
             ConfigOrder.First(
                 "Your own choice: switches the whole mod on / off for you. Off: mounts ride as in the normal game."));
         CustomControlsEnable = c.Bind("General", "Enable Custom Controls", true,
@@ -216,48 +213,6 @@ internal static class ModSettings
         }
 
         return all;
-    }
-
-    /// <summary>
-    ///     The value the player had in an entry that moved (still in the file as an orphan before DropRemoved deletes
-    ///     it): the first of the given (section, key, section, key, ...) pairs that holds a bool; true when there is
-    ///     none.
-    /// </summary>
-    private static bool Old(ConfigFile c, params string[] sectionAndKey)
-    {
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old(c={RuleLog.Shown(c)}, pairs={sectionAndKey.Length / PairSize})");
-        }
-
-        IDictionary dict = OrphanedEntries(c);
-        bool found = false;
-        bool value = true;
-        for (int i = 0; dict != null && !found && i + 1 < sectionAndKey.Length; i += PairSize)
-        {
-            found = TryOrphan(dict, sectionAndKey[i], sectionAndKey[i + 1], out value);
-        }
-
-        bool result = !found || value;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.Old: returns {result} (orphan found {found})");
-        }
-
-        return result;
-    }
-
-    // OrphanedEntries is not a public member of every BepInEx 5 build (ConfigTools.DropRemoved reaches it the same way)
-    private static IDictionary OrphanedEntries(ConfigFile c)
-    {
-        PropertyInfo orphans = AccessTools.Property(typeof(ConfigFile), "OrphanedEntries");
-        var dict = orphans?.GetValue(c, null) as IDictionary;
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.OrphanedEntries: returns {RuleLog.Shown(dict)}");
-        }
-
-        return dict;
     }
 
     // One (section, key) pair: found when the orphan list holds it as a bool, which is then given back in value

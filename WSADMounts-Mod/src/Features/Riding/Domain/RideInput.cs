@@ -22,7 +22,7 @@ internal readonly record struct RideInput
         Block = block;
         Cruising = cruising;
 
-        if (RuleLog.Due("RideInput.ctor", LogPace.Often))
+        if (RuleLog.Take("RideInput.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideInput: move=({move.X},{move.Z}), look=({look.X},{look.Z}), run={run}, " +

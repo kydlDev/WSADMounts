@@ -7,7 +7,6 @@ using KydlCore.Common;
 using WSADMounts.Configuration;
 using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
-using ConfigurationManagerAttributes = WSADMounts.Configuration.ConfigurationManagerAttributes;
 
 namespace WSADMounts.Features.Riding.Infrastructure;
 

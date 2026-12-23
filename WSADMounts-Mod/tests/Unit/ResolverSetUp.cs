@@ -1,7 +1,6 @@
 // ResolverSetUp.cs - installs the assembly resolver and the debug log for every test of this project
 
 using System;
-using WSADMounts.Core;
 using WSADMounts.Tests.Common;
 
 namespace WSADMounts.Tests.Unit;

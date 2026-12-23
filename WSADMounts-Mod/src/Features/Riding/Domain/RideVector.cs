@@ -12,7 +12,7 @@ internal readonly record struct RideVector
         X = x;
         Z = z;
 
-        if (RuleLog.Due("RideVector.ctor", LogPace.Often))
+        if (RuleLog.Take("RideVector.ctor", LogPace.Often))
         {
             RuleLog.Verbose($"RideVector: x={x}, z={z} (one sample every 2 s)");
         }

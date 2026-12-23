@@ -23,7 +23,7 @@ internal readonly record struct RideFactors
         Jump = jump;
         SprintOn = sprintOn;
 
-        if (RuleLog.Due("RideFactors.ctor", LogPace.Often))
+        if (RuleLog.Take("RideFactors.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideFactors: sprintSpeed={sprintSpeed}, sprintStamina={sprintStamina}, " +

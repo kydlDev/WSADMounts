@@ -22,7 +22,7 @@ internal readonly record struct RideCommand
         Cruising = cruising;
         Reason = reason;
 
-        if (RuleLog.Due("RideCommand.ctor", LogPace.Often))
+        if (RuleLog.Take("RideCommand.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"RideCommand: face=({face.X},{face.Z}), move=({move.X},{move.Z}), speed={speed}, back={back}, " +

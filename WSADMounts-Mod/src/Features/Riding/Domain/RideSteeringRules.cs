@@ -1,7 +1,6 @@
 // RideSteeringRules.cs - the steering rule of a ridden mount with the custom controls on
 
 using System;
-using WSADMounts.Core;
 
 namespace WSADMounts.Features.Riding.Domain;
 
@@ -82,7 +81,7 @@ internal static class RideSteeringRules
         // Stryker disable all : the lines down to the return only decide what the debug log says
         bool changed = !string.Equals(result.Reason, _lastReason, StringComparison.Ordinal);
         _lastReason = result.Reason;
-        if (changed || RuleLog.Due("RideSteeringRules.Decide", LogEverySeconds))
+        if (changed || RuleLog.Take("RideSteeringRules.Decide", LogEverySeconds))
         {
             RuleLog.Verbose(
                 $"RideSteeringRules.Decide: {(changed ? $"branch {_lastReason} -> {result.Reason}" : "same branch")} " +
@@ -130,7 +129,7 @@ internal static class RideSteeringRules
             ? new RideCommand(new RideVector(fx, fz), new RideVector(wx, wz), speed, true, false, StepBack)
             : new RideCommand(new RideVector(wx, wz), new RideVector(wx, wz), speed, false, cruising,
                 MoveCameraRelative);
-        if (RuleLog.Due("RideSteeringRules.WithMove", LogEverySeconds))
+        if (RuleLog.Take("RideSteeringRules.WithMove", LogEverySeconds))
         {
             RuleLog.Verbose(
                 $"RideSteeringRules.WithMove: world move ({wx:0.###},{wz:0.###}) from length {worldLength:0.###}, " +
@@ -183,7 +182,7 @@ internal static class RideSteeringRules
                 Stopped);
         }
 
-        if (RuleLog.Due("RideSteeringRules.NoMove", LogEverySeconds))
+        if (RuleLog.Take("RideSteeringRules.NoMove", LogEverySeconds))
         {
             RuleLog.Verbose(
                 $"RideSteeringRules.NoMove: cruising={cruising} run={input.Run} block={input.Block} -> " +

@@ -135,7 +135,7 @@ internal static class BackwardWalkRules
     private static bool IsExactWalk(string lowerName)
     {
         bool result = lowerName == "walk" || IsCopyOfWalk(lowerName);
-        if (RuleLog.Due("BackwardWalkRules.IsExactWalk", LogPace.Seldom))
+        if (RuleLog.Take("BackwardWalkRules.IsExactWalk", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsExactWalk({lowerName}) -> {result}");
         }
@@ -147,7 +147,7 @@ internal static class BackwardWalkRules
     {
         bool variant = lowerName.Contains("left") || lowerName.Contains("right") || lowerName.Contains("turn");
         bool result = lowerName.StartsWith("walk", StringComparison.Ordinal) && !variant;
-        if (RuleLog.Due("BackwardWalkRules.IsLooseWalk", LogPace.Seldom))
+        if (RuleLog.Take("BackwardWalkRules.IsLooseWalk", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsLooseWalk({lowerName}) -> {result}");
         }
@@ -171,7 +171,7 @@ internal static class BackwardWalkRules
             }
         }
 
-        if (RuleLog.Due("BackwardWalkRules.NextPhase", LogPace.Often))
+        if (RuleLog.Take("BackwardWalkRules.NextPhase", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"BackwardWalkRules.NextPhase: {phase:0.###} - {deltaSeconds:0.###} s x {rate:0.##} in " +
@@ -187,7 +187,7 @@ internal static class BackwardWalkRules
         string n = (name ?? string.Empty).Trim();
         int clone = n.IndexOf("(Clone)", StringComparison.Ordinal);
         string result = clone >= 0 ? n.Substring(0, clone).Trim() : n;
-        if (RuleLog.Due("BackwardWalkRules.PrefabName", LogPace.Seldom))
+        if (RuleLog.Take("BackwardWalkRules.PrefabName", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.PrefabName: {name} -> {result}");
         }
@@ -201,7 +201,7 @@ internal static class BackwardWalkRules
         // 4 agree
         bool result = lowerName.Length > 4 && lowerName.StartsWith("walk", StringComparison.Ordinal) &&
                       IsCopySuffix(lowerName.Substring(4));
-        if (RuleLog.Due("BackwardWalkRules.IsCopyOfWalk", LogPace.Seldom))
+        if (RuleLog.Take("BackwardWalkRules.IsCopyOfWalk", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsCopyOfWalk({lowerName}) -> {result}");
         }
@@ -214,7 +214,7 @@ internal static class BackwardWalkRules
         string digits = rest.Trim().TrimStart('_', '(', ' ').TrimEnd(')');
         // Stryker disable once Equality : an empty text never parses as a number, so > 0 and >= 0 agree
         bool result = digits.Length > 0 && digits.Length <= 3 && int.TryParse(digits, out _);
-        if (RuleLog.Due("BackwardWalkRules.IsCopySuffix", LogPace.Seldom))
+        if (RuleLog.Take("BackwardWalkRules.IsCopySuffix", LogPace.Seldom))
         {
             RuleLog.Verbose($"BackwardWalkRules.IsCopySuffix({rest}) -> {result}");
         }

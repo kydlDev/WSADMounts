@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using WSADMounts.Core;
 using WSADMounts.Features.Riding.Domain;
 
 namespace WSADMounts.Tests.Unit;

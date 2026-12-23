@@ -23,7 +23,7 @@ internal readonly record struct MountActionDecision
         Reason = reason;
         TakeTertiary = takeTertiary;
 
-        if (RuleLog.Due("MountActionDecision.ctor", LogPace.Often))
+        if (RuleLog.Take("MountActionDecision.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"MountActionDecision: action={action}, takeJump={takeJump}, takeAttack={takeAttack}, " +

@@ -19,7 +19,7 @@ internal readonly record struct MountOverride
         NoAttack = noAttack;
         NoSprint = noSprint;
 
-        if (RuleLog.Due("MountOverride.ctor", LogPace.Often))
+        if (RuleLog.Take("MountOverride.ctor", LogPace.Often))
         {
             RuleLog.Verbose(
                 $"MountOverride: disableAll={disableAll}, controls off={noControls}, jump off={noJump}, attack " +
