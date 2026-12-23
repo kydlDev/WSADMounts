@@ -8,6 +8,7 @@ namespace WSADMounts.Tests.Benchmarks;
 ///     inputs live in fields so the JIT cannot fold them; every method returns a value of its result (RideCommand is
 ///     internal, a public benchmark cannot return it). Comparison axis: builds (before / after a change of
 ///     RideSteeringRules).
+///     Runs: every frame
 /// </summary>
 [MemoryDiagnoser]
 public class RideSteeringRulesBenchmarks

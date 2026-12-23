@@ -8,6 +8,7 @@ namespace WSADMounts.Tests.Benchmarks;
 ///     PROJECT_RULES 30: hot path); PickLook runs once per back step (D-035: three styles). Inputs live in fields so
 ///     the JIT cannot fold them; every method returns its result. Comparison axis: builds (before / after a change of
 ///     BackwardWalkRules).
+///     Runs: every frame
 /// </summary>
 [MemoryDiagnoser]
 public class BackwardWalkRulesBenchmarks
@@ -44,6 +45,7 @@ public class BackwardWalkRulesBenchmarks
         return BackwardWalkRules.NextPhase(_phase, _delta, _length, _handMadeRate);
     }
 
+    // Runs: key press
     [Benchmark]
     public int PickLookFallback()
     {
