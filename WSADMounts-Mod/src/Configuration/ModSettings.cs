@@ -6,6 +6,7 @@ using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
+using KydlCore.Core;
 using WSADMounts.Features.Riding.Domain;
 using WSADMounts.Features.Riding.Infrastructure;
 
@@ -118,7 +119,7 @@ internal static class ModSettings
             ModLog.Verbose($"ModSettings.FeatureOn(ownEnable={ownEnable})");
         }
 
-        return On && (ownEnable == null || ownEnable.Value);
+        return FeatureRules.IsOn(On, ownEnable == null || ownEnable.Value);
     }
 
     /// <summary>Expected outcome: every player entry is bound (returns that check).</summary>
