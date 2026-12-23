@@ -10,14 +10,22 @@ internal static class ConfigTextTestHooks
 {
     /// <summary>How many texts are missing (0 = all there).</summary>
     [TestHook("WSADMounts.cfgTextMissing")]
-    private static int CfgTextMissing() => TestLabSupport.ConfigTextsMissing(Plugin.Instance.Config);
+    private static int CfgTextMissing()
+    {
+        return TestLabSupport.ConfigTextsMissing(Plugin.Instance.Config);
+    }
 
     /// <summary>True when the mod's settings have at least `min` texts.</summary>
     [TestHook("WSADMounts.cfgTextCountAtLeast")]
-    private static bool CfgTextCountAtLeast(int min) => TestLabSupport.ConfigTextCount(Plugin.Instance.Config) >= min;
+    private static bool CfgTextCountAtLeast(int min)
+    {
+        return TestLabSupport.ConfigTextCount(Plugin.Instance.Config) >= min;
+    }
 
     /// <summary>The text shown for a part of a setting: kind = section, name or desc.</summary>
     [TestHook("WSADMounts.cfgTextShown")]
-    private static string CfgTextShown(string section, string key, string kind) =>
-        TestLabSupport.ConfigTextShown(Plugin.Instance.Config, section, key, kind);
+    private static string CfgTextShown(string section, string key, string kind)
+    {
+        return TestLabSupport.ConfigTextShown(Plugin.Instance.Config, section, key, kind);
+    }
 }

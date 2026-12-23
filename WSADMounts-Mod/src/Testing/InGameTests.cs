@@ -1,8 +1,6 @@
 // InGameTests.cs - in-game tests that the user's Kydl.GameProbe finds and runs by name
 
-using BepInEx.Bootstrap;
 using KydlCore.Common;
-using KydlCore.Core;
 using WSADMounts.Bootstrap;
 using WSADMounts.Configuration;
 
@@ -19,15 +17,27 @@ namespace WSADMounts.Testing;
 internal static class InGameTests
 {
     /// The player config is bound and the mod is switched on.
-    internal static string Startup_ConfigBound() => TestLabSupport.ConfigBound(ModSettings.EnableMod,
-        ModSettings.DebugLog);
+    internal static string Startup_ConfigBound()
+    {
+        return TestLabSupport.ConfigBound(ModSettings.EnableMod,
+            ModSettings.DebugLog);
+    }
 
     /// The installer ran and the feature registry holds the mod's features (each started per its Enable switch).
-    internal static string Startup_FeaturesInstalled() => TestLabSupport.FeaturesInstalled(ModInstaller.Current);
+    internal static string Startup_FeaturesInstalled()
+    {
+        return TestLabSupport.FeaturesInstalled(ModInstaller.Current);
+    }
 
     /// KydlCore (hard dependency, T-070) is loaded: it owns the KY hub (F6) with this mod's tabs.
-    internal static string Startup_CoreLoaded() => TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    internal static string Startup_CoreLoaded()
+    {
+        return TestLabSupport.PluginLoaded("com.kydldev.KydlCore");
+    }
 
     /// The local player exists once a world is loaded (example of a World_ test; replace with the mod's own checks).
-    internal static string World_PlayerPresent() => TestLabSupport.PlayerPresent();
+    internal static string World_PlayerPresent()
+    {
+        return TestLabSupport.PlayerPresent();
+    }
 }

@@ -2,9 +2,7 @@
 
 using System.Collections;
 using System.Linq;
-using System.Reflection;
 using BepInEx.Configuration;
-using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Core;
 using WSADMounts.Features.Riding.Domain;
@@ -130,7 +128,7 @@ internal static class ModSettings
                 ConfigTools.Capture(c); // before the first Bind: every Bind saves the file with what BepInEx parsed
 
         EnableMod = c.Bind("General", "Enable Mod", KyMovedSettings.Old(c, true, "General", "Enable mod", "General",
-            "EnableAll"),
+                "EnableAll"),
             ConfigOrder.First(
                 "Your own choice: switches the whole mod on / off for you. Off: mounts ride as in the normal game."));
         CustomControlsEnable = c.Bind("General", "Enable Custom Controls", true,

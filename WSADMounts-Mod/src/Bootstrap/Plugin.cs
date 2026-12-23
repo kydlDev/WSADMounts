@@ -1,10 +1,8 @@
 // Plugin.cs - the BepInEx entry point of the mod: binds the config, installs the patches, loads the bundle
 
-using System;
 using System.IO;
 using System.Reflection;
 using BepInEx;
-using BepInEx.Configuration;
 using HarmonyLib;
 using KydlCore.Common;
 using KydlCore.Integrations.Harmony;
