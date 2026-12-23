@@ -213,20 +213,4 @@ internal static class ModSettings
 
         return all;
     }
-
-    // One (section, key) pair: found when the orphan list holds it as a bool, which is then given back in value
-    private static bool TryOrphan(IDictionary dict, string section, string key, out bool value)
-    {
-        var def = new ConfigDefinition(section, key);
-        bool parsed = true;
-        bool found = dict.Contains(def) && bool.TryParse((dict[def] as string ?? string.Empty).Trim(), out parsed);
-        value = parsed;
-
-        if (RuleLog.IsOn())
-        {
-            ModLog.Verbose($"ModSettings.TryOrphan({section}/{key}): returns {found}");
-        }
-
-        return found;
-    }
 }
