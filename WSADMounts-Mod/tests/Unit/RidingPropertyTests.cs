@@ -1,5 +1,6 @@
 // RidingPropertyTests.cs - Property tests (FsCheck) of the clip times, the attack order and the clip search
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using FsCheck;
@@ -74,14 +75,14 @@ public class RidingPropertyTests
     [Test]
     public void PickWalkClip_IsAWalkClipOrNone_InAnyList()
     {
-        Gen<string> name = Gen.OneOf(Gen.Elements("Walk", "walk_2", "Walk left", "Walk turn", "WalkSlow", "Idle", null),
+        var name = Gen.OneOf(Gen.Elements("Walk", "walk_2", "Walk left", "Walk turn", "WalkSlow", "Idle", null),
             Props.TextFrom("walkWALK_ ()123", 8));
         Props.Check(Prop.ForAll(Gen.ListOf(name).Select(l => l.ToList()).ToArbitrary(), names =>
         {
             int found = BackwardWalkRules.PickWalkClip(names);
             return found == -1
                 ? !names.Any(n => n != null && n.Trim().ToLowerInvariant() == "walk")
-                : names[found].Trim().ToLowerInvariant().StartsWith("walk", System.StringComparison.Ordinal);
+                : names[found].Trim().ToLowerInvariant().StartsWith("walk", StringComparison.Ordinal);
         }));
     }
 }
