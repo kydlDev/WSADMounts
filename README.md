@@ -1,54 +1,37 @@
 # WSADMounts
 
-Ride tamed mounts with all movement keys: W/A/S/D (your own key bindings) and walking backwards, on keyboard and controller.
+Ride tamed mounts with all movement keys, walk backwards, jump and attack, on keyboard and controller. For the Lox, the Asksvin, the Moose and modded mounts that use the game's saddle.
 
 ## Features
-- **Steer with all movement keys**: W/A/S/D (your own key bindings) move your mount relative to the camera, like walking on foot - diagonals included. The mouse still aims.
-- **Walk backwards**: S (or the stick pulled back) makes the mount step backwards at half its walk speed while it keeps facing ahead.
-- **Stops on the spot**: let go of the keys and the mount stops at once and stays where it is - park it exactly where you want.
-- **Auto-run**: the auto-run key keeps the mount walking with no key held; steer it with A / D, press S to stop.
-- **Jump** (Space): the mount jumps with a hand-made jump for the Lox, Asksvin and Moose - front legs first, then the push from the hind legs, landing on the front feet. Jump onto rocks and climb ledges in a few jumps.
-- **Attack** with your mount: attack = its light attack (Lox and Asksvin: Bite, Moose: Horns), secondary attack = its other attacks in turn (Lox: Stomp; Moose: Hooves, Horn sweep; Asksvin: Headbutt, Pounce). With `Mount Attack Keys = OwnKeys` every attack has its own key instead: attack = light, secondary attack = the second attack, `Tertiary Attack Key` = the third attack (Moose: Horn sweep; Asksvin: Pounce).
-- **Faster sprint**: the sprint key runs faster than in the normal game and uses less saddle stamina.
-- **Better handling**: the ridden mount speeds up, slows down and turns much faster than in the normal game.
-- **Get off with Use (E)**: Space, attack and dodge no longer throw you off the mount.
-- **Three backward looks** (your choice, other players see it too):
-  - **BackwardWalk** (default): a hand-made backward walk for the Lox, Asksvin and Moose (other mounts use ReversedWalk).
-  - **ReversedWalk**: the mount's own walk played in reverse.
-  - **Moonwalk**: the mount keeps its forward walk while it moves backwards.
-- Works on every mount the game rides through its saddle (Lox, Asksvin, Moose) and on modded mounts that use the same saddle code.
-- Keyboard and controller.
+- **Steer with W/A/S/D** (your own key bindings), relative to the camera, diagonals included. Let go and the mount stops on the spot.
+- **Walk backwards** with S, in one of three looks: a hand-made backward walk, the normal walk in reverse, or a moonwalk.
+- **Auto-run:** keep walking, steer with A / D, stop with S.
+- **Jump** with Space, with an own animation, up rocks and ledges.
+- **Attack:** light attack and secondary attack, or one key for each of its attacks.
+- **Faster sprint** that costs less stamina, and quicker turning and stopping.
+- **Get off with Use (E)** only: Space, attack and dodge no longer throw you off.
+- **Leave a mount alone:** add its prefab name to `AdjustedMounts` and switch off everything or single parts for it.
 
-## How to use
-- Requires **KydlCore** (installed automatically by the mod manager).
-- Ride a tamed, saddled mount as usual; with the custom controls on, steer it with your movement keys.
+## Settings
+Press **F6** and pick WSADMounts, or edit `BepInEx/config/com.kydldev.WSADMounts.cfg`. Everything is your own choice; the server does not decide it.
 
-## Configuration
-`BepInEx/config/com.kydldev.WSADMounts.cfg` (or the in-game config manager):
-
-| Section | Setting | Default | What it does |
-|---------|---------|---------|--------------|
-| General | Enable Mod | true | Your own choice: switches the whole mod on / off for you |
-| General | Enable Custom Controls | true | Your own choice: on = all movement keys and walking backwards; off = the normal game's riding |
-| General | Enable Mount Jump | true | Your own choice: on = Space makes your mount jump; off = Space gets you off, as in the normal game |
-| General | Enable Mount Attack | true | Your own choice: on = attack / secondary attack make your mount attack; off = attacking gets you off, as in the normal game |
-| General | Mount Attack Keys | Cycle | Your own choice, for mounts with several attacks. Cycle: secondary attack does the other attacks in turn. OwnKeys: attack = light, secondary attack = second attack, Tertiary Attack Key = third attack |
-| General | Tertiary Attack Key | (empty) | Your own choice: the key for the third attack while Mount Attack Keys is OwnKeys (empty = none) |
-| General | Enable Mount Sprint | true | Your own choice: on = faster sprint with less stamina; off = your mount does not run at all |
-| Animation | Backward Animation | BackwardWalk | How your mount looks while it walks backwards: BackwardWalk / ReversedWalk / Moonwalk |
-| DebugLog | Enable | false | Detailed lines in the BepInEx log for bug reports |
-
-Edits to the file are picked up while the game runs.
-
-## Translation
-
-WSADMounts writes `config/WSADMounts/translation/English.json` the first time the game starts (KydlCore 1.2.4). To play it in your language, copy that file to `German.json`, `French.json` or the name of your language, and translate the right-hand side of each line. A line you leave out stays English.
+| Setting | Default | What it does |
+|---|---|---|
+| Enable Mod | true | The whole mod |
+| Enable Custom Controls | true | Off: ride as in the normal game |
+| Enable Mount Jump, Enable Mount Attack | true | Off: these keys get you off, as in the normal game |
+| Enable Mount Sprint | true | Off: your mount does not run at all |
+| Mount Attack Keys | Cycle | Cycle: secondary attack does the other attacks in turn. OwnKeys: every attack has its own key |
+| Tertiary Attack Key | empty | Key for the third attack with OwnKeys (keyboard only) |
+| Backward Animation | BackwardWalk | BackwardWalk, ReversedWalk or Moonwalk |
+| AdjustedMounts | empty | Mounts the mod leaves alone, each with its own section |
+| DebugLog / Enable | false | Detailed log lines for bug reports |
 
 ## Multiplayer
-Only you need the mod: you can join any server with it, and the server does not need it. Other players who also have it see your mount walk backwards and jump with the mod's animations; players without it see the game's normal forward walk while your mount moves backwards (like the Moonwalk style). When the server has the mod too, the versions must match.
+Only you need it, together with KydlCore, on any server. Players who have it see your mount's backward walk and jump; others see the normal walk. If the server has it too, both need the same version.
 
-## Bug reports
-Turn on `[DebugLog] Enable`, reproduce the problem, and attach `BepInEx/LogOutput.log`.
+## Thanks
+To `NomaT` for asking for the settings per mount and the keys for the second and third attack.
 
 ---
 
