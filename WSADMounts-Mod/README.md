@@ -27,6 +27,8 @@ Press **F6** and pick WSADMounts, or edit `BepInEx/config/com.kydldev.WSADMounts
 | AdjustedMounts | empty | Mounts the mod leaves alone, each with its own section |
 | DebugLog / Enable | false | Detailed log lines for bug reports |
 
+The FAQ on the mod page explains every setting and answers the how-to and troubleshooting questions.
+
 ## Multiplayer
 Only you need it, together with KydlCore, on any server. Players who have it see your mount's backward walk and jump; others see the normal walk. If the server has it too, both need the same version.
 
